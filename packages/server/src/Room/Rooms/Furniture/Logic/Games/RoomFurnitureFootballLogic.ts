@@ -16,7 +16,7 @@ export default class RoomFurnitureFootballLogic implements RoomFurnitureLogic {
     private travelingInterval: NodeJS.Timeout | null = null;
 
     constructor(public readonly roomFurniture: RoomFurniture) {
-
+        this.roomFurniture.setAnimation(0);
     }
 
     async handleBeforeActorWalksOn(roomActor: RoomActor, previousRoomFurniture: RoomFurniture[]): Promise<void> {
