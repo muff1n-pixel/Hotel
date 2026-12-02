@@ -1,16 +1,32 @@
 import NodeSpriteGenerator from "node-sprite-generator";
-import { writeFileSync } from "fs";
+import { readdirSync, writeFileSync } from "fs";
+import path from "path";
 
 export function createSpritesheet() {
     // sprite generator is having issues creating the file
     writeFileSync("spritesheet.png", "");
 
+    const files = readdirSync("./src/UserInterface/images/", {
+        recursive: true,
+        withFileTypes: true
+    });
+
+
+    const filteredFiles = files.filter((file) => {
+        if(!file.isFile() || !file.name.toLowerCase().endsWith(".png")) {
+            return false;
+        }
+
+        return true;
+    });
+
+    const mappedFiles = filteredFiles.map((file) => path.join(file.parentPath, file.name));
+
+    const sortedFiles = mappedFiles.sort((a, b) => b.localeCompare(a));
+
     NodeSpriteGenerator({
         compositor: "jimp",
-        src: [
-            "./src/UserInterface/images/*.png",
-            "./src/UserInterface/images/**/*.png",
-        ],
+        src: sortedFiles,
         layout: "packed",
         stylesheet: "css",
         spritePath: "./src/UserInterface/Styles/spritesheet.png",
