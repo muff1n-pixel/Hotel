@@ -41,17 +41,19 @@ export default class RoomFurnitureItem extends RoomItem {
 
                 if(sprite) {
                     if(upmostFurniture?.item.position && upmostFurniture.furnitureData.flags?.walkable) {
+                        sprite.alpha = 1;
+    
+                        sprite.update();
+                        
                         sprite.offset.top = sprite.defaultOffset.top;
                         sprite.offset.top += -((upmostFurniture.item.position.depth + upmostFurniture.getDimensionDepth()) * 32);
                         sprite.offset.top += this.position.depth * 32;
-                    
-                        sprite.alpha = 1;
                     }
                     else {
                         sprite.alpha = 0;
+    
+                        sprite.update();
                     }
-
-                    sprite.update();
                 }
             }
         }

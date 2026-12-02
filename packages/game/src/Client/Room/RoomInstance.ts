@@ -414,8 +414,8 @@ export default class RoomInstance {
     
     public getFurnitureAtUpmostPosition(position: Omit<RoomPositionData, "depth">, dimensions: RoomPositionData = RoomPositionData.create({ row: 1, column: 1, depth: 0 }), ignoreRoomFurnitureItemId?: number) {
         const furniture = this.furnitures
-            .filter((furniture) => furniture.item.id !== ignoreRoomFurnitureItemId)
-            .filter((furniture) => furniture.isPositionInside(position, dimensions));
+            .filter((furniture) => furniture.isPositionInside(position, dimensions))
+            .filter((furniture) => furniture.item.id !== ignoreRoomFurnitureItemId);
 
         const stackHelperFurniture = furniture.find((furniture) => furniture.getLogic() instanceof RoomFurnitureStackHelperLogic);
 
