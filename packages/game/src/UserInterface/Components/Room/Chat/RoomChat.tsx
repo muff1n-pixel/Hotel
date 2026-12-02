@@ -1,22 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import RoomChatRenderer from "@Client/Room/Chat/RoomChatRenderer";
 import { useRoomInstance } from "../../../Hooks/useRoomInstance";
-import { webSocketClient } from "../../../..";
 import OffscreenCanvasRender from "../../../Common/OffscreenCanvas/OffscreenCanvasRender";
-import { RoomActorChatData } from "@pixel63/events";
-import RoomFigureItem from "@Client/Room/Items/Figure/RoomFigureItem";
+import { RoomActorChatData, RoomActorIdentifierData } from "@pixel63/events";
 import { useTranslation } from "react-i18next";
+import RoomCoordinateMapper from "@Client/Room/Renderer/RoomCoordinateMapper";
 
 import "./RoomChat.css";
-import RoomRenderer from "@Client/Room/Renderer/RoomRenderer";
-import RoomCoordinateMapper from "@Client/Room/Renderer/RoomCoordinateMapper";
 
 type RoomChatMessage = {
     id: number;
     image: ImageBitmap;
     left: number;
     index: number;
-    userId?: string;
+    actor?: RoomActorIdentifierData;
 };
 
 function moveMessagesUp(messages: RoomChatMessage[], bottomMessage: RoomChatMessage) {
@@ -98,7 +95,7 @@ export default function RoomChat() {
                     image,
                     left,
                     index: -1,
-                    userId: payload.actor?.user?.userId
+                    actor: payload.actor
                 };
 
                 moveMessagesUp(messages.current, newMessage);
@@ -167,14 +164,26 @@ export default function RoomChat() {
             return;
         }
 
-        if(!message.userId) {
-            return;
+        if(message.actor?.user) {
+            const roomActor = room.users.find((user) => user.data.id === message.actor?.user?.userId);
+
+            if(roomActor) {
+                room.roomRenderer.focusedItem.value = roomActor.item;
+            }
         }
+        else if(message.actor?.bot) {
+            const roomActor = room.bots.find((user) => user.data.id === message.actor?.bot?.botId);
 
-        const roomUser = room.users.find((user) => user.data.id === message.userId);
+            if(roomActor) {
+                room.roomRenderer.focusedItem.value = roomActor.item;
+            }
+        }
+        else if(message.actor?.pet) {
+            const roomActor = room.pets.find((user) => user.data.id === message.actor?.pet?.petId);
 
-        if(roomUser) {
-            room.roomRenderer.focusedItem.value = roomUser.item;
+            if(roomActor) {
+                room.roomRenderer.focusedItem.value = roomActor.item;
+            }
         }
     }, [room]);
 
@@ -194,8 +203,8 @@ export default function RoomChat() {
                         left: message.left,
                         bottom: message.index * 32,
                         transition: "bottom 320ms",
-                        cursor: (message.userId)?("pointer"):("default"),
-                        pointerEvents: (message.userId)?("auto"):("none"),
+                        cursor: (message.actor)?("pointer"):("default"),
+                        pointerEvents: (message.actor)?("auto"):("none"),
                         animation: "roomChatMessageSlideIn 320ms ease-out"
                     }} onClick={() => onClickUserMessage(message)}>
                         <OffscreenCanvasRender offscreenCanvas={message.image}/>
