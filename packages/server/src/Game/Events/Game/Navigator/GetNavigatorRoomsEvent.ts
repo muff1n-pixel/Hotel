@@ -3,7 +3,7 @@ import { RoomModel } from "../../../../Database/Models/Rooms/RoomModel.js";
 import { game } from "../../../index.js";
 import { RoomCategoryModel } from "../../../../Database/Models/Rooms/Categories/RoomCategoryModel.js";
 import { Op } from "sequelize";
-import { GetNavigatorData, GroupData, NavigatorData, NavigatorRoomData } from "@pixel63/events";
+import { GetNavigatorData, GroupData, NavigatorCategoryData, NavigatorData, NavigatorRoomData } from "@pixel63/events";
 import { UserProtobuffListener } from "../../Interfaces/UserProtobuffListener.js";
 import { UserModel } from "../../../../Database/Models/Users/UserModel.js";
 import { GroupModel } from "../../../../Database/Models/Groups/RoomGroupModel.js";
@@ -108,23 +108,6 @@ export default class GetNavigatorRoomsEvent implements UserProtobuffListener<Get
             }
 
             case "all": {
-                const roomModels = await RoomModel.scope({ method: [ 'withVisibility', user.model.id ] }).findAll({
-                    order: [
-                        [ "createdAt", "DESC" ]
-                    ],
-                    include: [
-                        {
-                            model: UserModel,
-                            as: "owner"
-                        },
-                        {
-                            model: GroupModel,
-                            as: "group"
-                        }
-                    ],
-                    limit: 20
-                });
-
                 const popularRooms = game.roomWorkerPool.getRooms().toSorted((a, b) => b.data.userIds.length - a.data.userIds.length);
                 const popularRoomModels = (popularRooms.length)?(await RoomModel.scope({ method: [ 'withVisibility', user.model.id ] }).findAll({
                     where: {
@@ -145,17 +128,41 @@ export default class GetNavigatorRoomsEvent implements UserProtobuffListener<Get
                     limit: 20
                 })):([]);
 
-                user.sendProtobuff(NavigatorData, NavigatorData.create({
-                    categories: [
+                const categories: NavigatorCategoryData[] = [];
+
+                if(popularRooms.length > 0) {
+                    categories.push(NavigatorCategoryData.create({
+                        title: "Most popular rooms",
+                        rooms: popularRoomModels.map(this.getRoomNavigatorData.bind(this))
+                    }));
+                }
+                
+                const roomModels = await RoomModel.scope({ method: [ 'withVisibility', user.model.id ] }).findAll({
+                    order: [
+                        [ "createdAt", "DESC" ]
+                    ],
+                    include: [
                         {
-                            title: "Most popular rooms",
-                            rooms: popularRoomModels.map(this.getRoomNavigatorData.bind(this))
+                            model: UserModel,
+                            as: "owner"
                         },
                         {
-                            title: "Recently created rooms",
-                            rooms: roomModels.map(this.getRoomNavigatorData.bind(this)).toSorted((a, b) => b.users - a.users)
+                            model: GroupModel,
+                            as: "group"
                         }
-                    ]
+                    ],
+                    limit: 20
+                });
+
+                if(roomModels.length > 0) {
+                    categories.push(NavigatorCategoryData.create({
+                        title: "Recently created rooms",
+                        rooms: roomModels.map(this.getRoomNavigatorData.bind(this)).toSorted((a, b) => b.users - a.users)
+                    }));
+                }
+
+                user.sendProtobuff(NavigatorData, NavigatorData.create({
+                    categories
                 }));
 
                 break;
