@@ -31,6 +31,8 @@ export default function NavigatorRoomListThumbnail({ parentRef, room, onClick }:
 
             gap: 5,
 
+            cursor: "pointer",
+
             position: "relative"
         }} onClick={onClick}>
             <RoomThumbnail roomId={room.id} thumbnail={room.thumbnail} disallowEdit>
