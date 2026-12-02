@@ -55,7 +55,11 @@ export default function NavigatorDialog({ hidden, data, onClose }: NavigatorDial
                         }}>
                             <NavigatorSearch filter={filter} onFilterChange={setFilter} search={search} onSearchChange={setSearch}/>
 
-                            <DialogScrollArea ref={elementRef}>
+                            <DialogScrollArea ref={elementRef} style={{ gap: 5 }} contentStyle={{
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 5
+                            }}>
                                 {navigator?.map((navigator) => (
                                     <NavigatorRoomList parentRef={elementRef} thumbnail={true} key={navigator.title} title={navigator.title} rooms={navigator.rooms} onClick={(room) => {
                                         webSocketClient.sendProtobuff(EnterRoomData, EnterRoomData.create({
@@ -82,7 +86,11 @@ export default function NavigatorDialog({ hidden, data, onClose }: NavigatorDial
                         }}>
                             <NavigatorSearch filter={filter} onFilterChange={setFilter} search={search} onSearchChange={setSearch}/>
 
-                            <DialogScrollArea ref={elementRef}>
+                            <DialogScrollArea ref={elementRef} style={{ gap: 5 }} contentStyle={{
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 5
+                            }}>
                                 {navigator?.map((navigator) => (
                                     <NavigatorRoomList parentRef={elementRef} key={navigator.title} title={navigator.title} rooms={navigator.rooms} onClick={(room) => {
                                         webSocketClient.sendProtobuff(EnterRoomData, EnterRoomData.create({
@@ -109,7 +117,11 @@ export default function NavigatorDialog({ hidden, data, onClose }: NavigatorDial
                         }}>
                             <NavigatorSearch filter={filter} onFilterChange={setFilter} search={search} onSearchChange={setSearch}/>
 
-                            <DialogScrollArea ref={elementRef}>
+                            <DialogScrollArea ref={elementRef} style={{ gap: 5 }} contentStyle={{
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 5
+                            }}>
                                 {navigator?.map((navigator) => (
                                     <NavigatorRoomList parentRef={elementRef} key={navigator.title} title={navigator.title} rooms={navigator.rooms} onClick={(room) => {
                                         webSocketClient.sendProtobuff(EnterRoomData, EnterRoomData.create({
@@ -136,7 +148,11 @@ export default function NavigatorDialog({ hidden, data, onClose }: NavigatorDial
                         }}>
                             <NavigatorSearch filter={filter} onFilterChange={setFilter} search={search} onSearchChange={setSearch}/>
                             
-                            <DialogScrollArea ref={elementRef}>
+                            <DialogScrollArea ref={elementRef} style={{ gap: 5 }} contentStyle={{
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 5
+                            }}>
                                 {navigator?.map((navigator) => (
                                     <NavigatorRoomList parentRef={elementRef} key={navigator.title} title={navigator.title} rooms={navigator.rooms} onClick={(room) => {
                                         webSocketClient.sendProtobuff(EnterRoomData, EnterRoomData.create({

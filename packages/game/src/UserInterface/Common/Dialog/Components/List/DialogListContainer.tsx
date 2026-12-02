@@ -1,29 +1,33 @@
-import { PropsWithChildren, useState } from "react";
+import { CSSProperties, PropsWithChildren, useState } from "react";
 
 export type DialogListContainerProps = PropsWithChildren & {
     title: string;
+    style?: CSSProperties;
     cards: boolean;
     onCardsToggle: (cards: boolean) => void;
 }
 
-export default function DialogListContainer({ title, children, cards, onCardsToggle }: DialogListContainerProps) {
+export default function DialogListContainer({ title, style, children, cards, onCardsToggle }: DialogListContainerProps) {
     const [folded, setFolded] = useState(false);
 
     return (
         <div style={{
             padding: 4,
-            background: "#FFFFFF"
+            background: "#FFFFFF",
+            ...style
         }}>
             <div style={{
-                height: 25,
+                height: 19,
+                paddingBottom: (!folded)?(4):(0),
                 display: "flex",
                 flexDirection: "row",
                 alignItems: "center",
+                justifyContent: "center",
                 color: "#14597E",
             }}>
                 <div style={{
                     width: 24,
-                    height: 24,
+                    height: 14,
 
                     display: "flex",
                     justifyContent: "center",
@@ -40,7 +44,7 @@ export default function DialogListContainer({ title, children, cards, onCardsTog
 
                 <div style={{
                     width: 24,
-                    height: 24,
+                    height: 14,
 
                     display: "flex",
                     justifyContent: "center",
