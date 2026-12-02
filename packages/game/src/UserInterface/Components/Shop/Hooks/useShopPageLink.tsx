@@ -13,17 +13,23 @@ export default function useShopPageLink(type?: string) {
             return;
         }
         
-        webSocketClient.addProtobuffListener(ShopPageLinkData, {
+        const listener = webSocketClient.addProtobuffListener(ShopPageLinkData, {
             async handle(payload: ShopPageLinkData) {
-                setData(payload);
+                if(payload.type === type) {
+                    setData(payload);
+
+                    webSocketClient.removeProtobuffListener(ShopPageLinkData, listener);
+                }
             },
-        }, {
-            once: true
         });
 
         webSocketClient.sendProtobuff(GetShopPageLinkData, GetShopPageLinkData.create({
             type
         }));
+
+        return () => {
+            webSocketClient.removeProtobuffListener(ShopPageLinkData, listener);
+        };
     }, [type]);
 
     const openShopPage = useCallback(() => {

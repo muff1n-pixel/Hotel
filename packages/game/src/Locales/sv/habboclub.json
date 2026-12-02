@@ -18,7 +18,8 @@
         "description": "HC-medlemmar får tillbaka krediter från katalogköp varje månad.",
         "in": "Nästa HC-utbetalning om:",
         "days": "{{days}} d",
-        "getting": "Du får:"
+        "getting": "Du får:",
+        "getting_not_member": "Du hade fått:"
     },
     "gift": {
         "title": "Månadens HC-present",

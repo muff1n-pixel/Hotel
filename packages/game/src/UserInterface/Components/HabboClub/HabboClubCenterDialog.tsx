@@ -171,7 +171,7 @@ export default function HabboClubCenterDialog({ hidden, onClose }: HabboClubCent
                             paddingLeft: 15,
                             paddingBottom: 12
                         }}>
-                            <b style={{ fontSize: 14 }}>{getTranslation("payday.getting")}</b>
+                            <b style={{ fontSize: 14 }}>{(userHabboClub?.active)?(getTranslation("payday.getting")):(getTranslation("payday.getting_not_member"))}</b>
 
                             <CurrencyPanel credits={userHabboClub?.cashback}/>
                         </FlexLayout>

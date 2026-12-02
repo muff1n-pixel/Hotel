@@ -18,7 +18,8 @@
         "description": "HC members get credits back from catalog purchases each month.",
         "in": "HC Payday is in:",
         "days": "{{days}} d.",
-        "getting": "You'll be getting:"
+        "getting": "You'll be getting:",
+        "getting_not_member": "You would be getting:"
     },
     "gift": {
         "title": "Monthly HC gift",
