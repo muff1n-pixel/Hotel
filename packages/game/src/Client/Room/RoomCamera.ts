@@ -155,13 +155,29 @@ export default class RoomCamera {
         if(this.renderer.furniturePlacer) {
             return;
         }
-        
-        if(event.deltaY < 0) {
-            this.renderer.scale.value = (Math.min(5, this.renderer.scale.value + 0.1));
+
+        const currentScale = this.renderer.scale.value;
+        const nextScale = (event.deltaY < 0)?(Math.min(5, currentScale + 0.1)):(Math.max(1, currentScale - 0.1));
+
+        if(nextScale === currentScale) {
+            return;
         }
-        else {
-            this.renderer.scale.value = (Math.max(1, this.renderer.scale.value - 0.1));
+
+        const bounds = this.renderer.application.canvas.getBoundingClientRect();
+
+        if(bounds.width === 0 || bounds.height === 0) {
+            return;
         }
+
+        const cursorPosition = {
+            left: (event.clientX - bounds.left) * this.renderer.application.screen.width / bounds.width,
+            top: (event.clientY - bounds.top) * this.renderer.application.screen.height / bounds.height
+        };
+
+        this.cameraPosition.left = Math.round(cursorPosition.left - ((cursorPosition.left - this.cameraPosition.left) / currentScale) * nextScale);
+        this.cameraPosition.top = Math.round(cursorPosition.top - ((cursorPosition.top - this.cameraPosition.top) / currentScale) * nextScale);
+
+        this.renderer.scale.value = nextScale;
     }
 
     private mousedown(event: MouseEvent) {
