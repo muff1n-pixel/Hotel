@@ -18,7 +18,7 @@ export default function Reception() {
             width: "100%",
             height: "100%",
 
-            background: "url(/assets/reception/habbo20_background_gradient.png)",
+            background: "url(/assets/reception/background_gradient_xmas26.png)",
             backgroundSize: "contain"
         }}>
             <div style={{
@@ -86,7 +86,7 @@ export default function Reception() {
                 left: 0,
                 bottom: 0
             }}>
-                <img src="/assets/reception/nov19_background_left.png"/>
+                <img src="/assets/reception/background_left_xmas26.png"/>
 
                 {(user.figureConfiguration) && (
                     <div style={{
@@ -105,7 +105,7 @@ export default function Reception() {
                 right: 0,
                 bottom: 0
             }}>
-                <img src="/assets/reception/default_new_bg_right.png"/>
+                <img src="/assets/reception/xmas15_background_hotel_right.png"/>
             </div>
         </div>
     );
