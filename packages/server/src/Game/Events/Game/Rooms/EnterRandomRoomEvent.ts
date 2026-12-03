@@ -18,12 +18,10 @@ export default class EnterRandomRoomEvent implements UserProtobuffListener<Enter
         }
         
         if(user.room) {
-            const roomUser = user.room.getRoomUser(user);
-
-            roomUser.disconnect();
+            user.room.disconnect();
         }
 
-        const roomInstance = await game.roomManager.getOrLoadRoomInstance(roomModel.id);
+        const roomInstance = await game.roomWorkerPool.getOrCreateRoom(roomModel.id);
 
         if(!roomInstance) {
             console.error("Room does not exist.");
@@ -31,6 +29,6 @@ export default class EnterRandomRoomEvent implements UserProtobuffListener<Enter
             return;
         }
 
-        roomInstance.addUserClient(user);
+        roomInstance.worker.addUserToRoom(user, roomModel.id);
     }
 }
