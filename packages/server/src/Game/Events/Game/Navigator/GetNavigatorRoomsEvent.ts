@@ -133,13 +133,11 @@ export default class GetNavigatorRoomsEvent implements UserProtobuffListener<Get
                 })):([]);
 
                 const categories: NavigatorCategoryData[] = [];
-
-                if(popularRooms.length > 0) {
-                    categories.push(NavigatorCategoryData.create({
-                        title: "Most popular rooms",
-                        rooms: popularRoomModels.slice(0, 20).map(this.getRoomNavigatorData.bind(this))
-                    }));
-                }
+                
+                categories.push(NavigatorCategoryData.create({
+                    title: "Most popular rooms",
+                    rooms: popularRoomModels.slice(0, 20).map(this.getRoomNavigatorData.bind(this))
+                }));
                 
                 const uniqueCategories = [...new Map(popularRoomModels.map((room) => [room.category.id, room.category])).values()];
 
@@ -182,6 +180,40 @@ export default class GetNavigatorRoomsEvent implements UserProtobuffListener<Get
             }
 
             case "events": {
+                const categories: NavigatorCategoryData[] = [];
+
+                const popularRooms = game.roomWorkerPool.getRooms().toSorted((a, b) => b.data.userIds.length - a.data.userIds.length);
+                const popularRoomModels = (popularRooms.length)?(await RoomModel.scope({ method: [ 'withVisibility', user.model.id ] }).findAll({
+                    where: {
+                        id: {
+                            [Op.in]: popularRooms.map((room) => room.data.roomId)
+                        },
+                        eventExpiresAt: {
+                            [Op.gt]: new Date().toISOString()
+                        }
+                    },
+                    include: [
+                        {
+                            model: UserModel,
+                            as: "owner"
+                        },
+                        {
+                            model: RoomCategoryModel,
+                            as: "category"
+                        },
+                        {
+                            model: GroupModel,
+                            as: "group"
+                        }
+                    ],
+                    limit: 100
+                })):([]);
+
+                categories.push(NavigatorCategoryData.create({
+                    title: "Top promotions",
+                    rooms: popularRoomModels.slice(0, 20).map(this.getRoomNavigatorData.bind(this))
+                }));
+
                 const roomModels = await RoomModel.scope({ method: [ 'withVisibility', user.model.id ] }).findAll({
                     where: {
                         eventExpiresAt: {
@@ -210,15 +242,17 @@ export default class GetNavigatorRoomsEvent implements UserProtobuffListener<Get
 
                 const uniqueCategories = [...new Set(roomModels.map((room) => room.category.id))];
 
-                user.sendProtobuff(NavigatorData, NavigatorData.create({
-                    categories: uniqueCategories.map((categoryId) => {
-                        const rooms = roomModels.filter((room) => room.category.id === categoryId);
+                for(const categoryId of uniqueCategories) {
+                    const rooms = roomModels.filter((room) => room.category.id === categoryId);
 
-                        return {
-                            title: rooms[0]?.category.title ?? "",
-                            rooms: rooms.map(this.getRoomNavigatorData.bind(this)).toSorted((a, b) => b.users - a.users)
-                        }
-                    })
+                    categories.push(NavigatorCategoryData.create({
+                        title: rooms[0]?.category.title ?? "",
+                        rooms: rooms.map(this.getRoomNavigatorData.bind(this)).toSorted((a, b) => b.users - a.users)
+                    }))
+                }
+
+                user.sendProtobuff(NavigatorData, NavigatorData.create({
+                    categories
                 }));
 
                 break;
