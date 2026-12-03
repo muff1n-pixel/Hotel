@@ -1,7 +1,5 @@
 syntax = "proto3";
 
-import "Client/User/Inventory/Furniture/UserInventoryFurnitureData.proto";
-
 message UpdateRoomUserTradingData {
     string user_id = 1;
     optional bool cancel = 2;

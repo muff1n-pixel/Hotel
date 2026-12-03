@@ -33,5 +33,30 @@
             "breed": "Breed",
             "palettes": "Palettes"
         }
+    },
+    "reception": {
+        "layouts": {
+            "name": "Search for a layout name...",
+            "set_active": "Set active",
+            "current_layout": "Active layout",
+            "edit": "Edit",
+            "columns": {
+                "preview": "Preview",
+                "name": "Name",
+                "active": "Active"
+            },
+            "editor": {
+                "create_title": "Create reception layout",
+                "edit_title": "Edit reception layout",
+                "name": "Name",
+                "left_image": "Left image",
+                "right_image": "Right image",
+                "gradient_image": "Gradient image",
+                "logo_image": "Logo image",
+                "select_image": "Select an image",
+                "create": "Create layout",
+                "update": "Update layout"
+            }
+        }
     }
 }

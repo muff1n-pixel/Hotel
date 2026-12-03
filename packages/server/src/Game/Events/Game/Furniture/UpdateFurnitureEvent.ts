@@ -81,25 +81,5 @@ export default class UpdateFurnitureEvent implements UserProtobuffListener<Updat
                 }
             });
         }
-
-        if(updatedFurniture) {
-            for(const room of game.roomManager.instances) {
-                const affectedUserFurniture = room.furnitures.filter((userFurniture) => userFurniture.model.furniture.id === updatedFurniture.id);
-
-                const furnitureRemoved: RoomFurnitureData[] = [];
-
-                for(const userFurniture of affectedUserFurniture) {
-                    userFurniture.model.furniture = updatedFurniture;
-
-                    furnitureRemoved.push(RoomFurnitureData.fromJSON(userFurniture.model));
-                }
-
-                if(furnitureRemoved.length) {
-                    room.sendProtobuff(RoomFurnitureData, RoomFurnitureData.fromJSON({
-                        furnitureRemoved
-                    }));
-                }
-            }
-        }
     }
 }

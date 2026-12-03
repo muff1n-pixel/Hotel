@@ -34,7 +34,7 @@ export default class UpdatePetEvent implements UserProtobuffListener<UpdatePetDa
             })
         ):(null);
 
-        const pet = await PetModel.upsert({
+        await PetModel.upsert({
             id: payload.id ?? randomUUID(),
 
             type: payload.type,
@@ -42,24 +42,6 @@ export default class UpdatePetEvent implements UserProtobuffListener<UpdatePetDa
             palettes: payload.palettes,
             breedId: breed?.[0].id,
         });
-
-        for(const room of game.roomManager.instances) {
-            const affectedPets = room.pets.filter((userPet) => userPet.model.pet.id === pet[0].id);
-
-            const petsUpdated: RoomFurnitureData[] = [];
-
-            for(const userFurniture of affectedPets) {
-                userFurniture.model.pet = pet[0];
-
-                petsUpdated.push(RoomFurnitureData.fromJSON(userFurniture.model));
-            }
-
-            if(petsUpdated.length) {
-                room.sendProtobuff(RoomFurnitureData, RoomFurnitureData.fromJSON({
-                    petsUpdated
-                }));
-            }
-        }
 
         new GetPetBrowserEvent().handle(user, GetPetBrowserData.create({
             offset: 0

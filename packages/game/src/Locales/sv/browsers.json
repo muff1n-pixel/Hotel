@@ -33,5 +33,30 @@
             "breed": "Ras",
             "palettes": "Paletter"
         }
+    },
+    "reception": {
+        "layouts": {
+            "name": "Layoutnamn",
+            "set_active": "Aktivera",
+            "current_layout": "Aktiv layout",
+            "edit": "Redigera",
+            "columns": {
+                "preview": "Förhandsvisning",
+                "name": "Namn",
+                "active": "Aktiv"
+            },
+            "editor": {
+                "create_title": "Skapa receptionslayout",
+                "edit_title": "Redigera receptionslayout",
+                "name": "Namn",
+                "left_image": "Vänster bild",
+                "right_image": "Höger bild",
+                "gradient_image": "Gradientbild",
+                "logo_image": "Logotypbild",
+                "select_image": "Välj en bild",
+                "create": "Skapa layout",
+                "update": "Uppdatera layout"
+            }
+        }
     }
 }

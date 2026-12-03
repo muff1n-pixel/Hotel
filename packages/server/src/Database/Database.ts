@@ -51,6 +51,7 @@ import { initializeGroupModel } from "./Models/Groups/RoomGroupModel.js";
 import { initializeUserGroupModel } from "./Models/Users/Groups/UserGroupModel.js";
 import { initializeHotelActivityRewardModel } from "./Models/Hotel/HotelActivityRewardModel.js";
 import { initializeServerTokenModel } from "./Models/Server/ServerTokenModel.js";
+import { initializeHotelReceptionLayoutModel } from "./Models/Hotel/HotelReceptionLayoutModel.js";
 
 export const sequelize = new Sequelize({
     ...config.database,
@@ -105,6 +106,7 @@ export async function initializeModels() {
     initializeHotelFeedbackModel(sequelize);
     initializeHotelSettingModel(sequelize);
     initializeHotelActivityRewardModel(sequelize);
+    initializeHotelReceptionLayoutModel(sequelize);
 
     intitializePermissionModel(sequelize);
     intitializePermissionRoleModel(sequelize);

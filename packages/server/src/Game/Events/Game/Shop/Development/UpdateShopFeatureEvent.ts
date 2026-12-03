@@ -1,11 +1,7 @@
 import User from "../../../../Users/User.js";
-import IncomingEvent from "../../../../Communication/Interfaces/IncomingEvent.js";
-import { FurnitureModel } from "../../../../../Database/Models/Furniture/FurnitureModel.js";
-import { ShopPageFurnitureModel } from "../../../../../Database/Models/Shop/ShopPageFurnitureModel.js";
-import GetShopPageFurnitureEvent from "../GetShopPageFurnitureEvent.js";
 import { randomUUID } from "node:crypto";
 import { UserProtobuffListener } from "../../../Interfaces/UserProtobuffListener.js";
-import { GetShopPageFurnitureData, GetShopPagesData, UpdateShopFeatureData, UpdateShopFurnitureData } from "@pixel63/events";
+import { GetShopPagesData, UpdateShopFeatureData } from "@pixel63/events";
 import sharp from "sharp";
 import { ShopPageFeatureModel } from "../../../../../Database/Models/Shop/ShopPageFeatureModel.js";
 import GetShopPagesEvent from "../GetShopPagesEvent.js";

@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+message HotelReceptionBackgroundImagesData {
+    repeated string left = 1;
+    repeated string right = 2;
+    repeated string logo = 3;
+    repeated string gradient = 4;
+}

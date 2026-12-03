@@ -1,8 +1,8 @@
 import { RoomActorChatData } from "@pixel63/events";
 import RoomUser from "../../../Room/Rooms/Users/RoomUser";
-import UserPermissions from "../../Users/Permissions/UserPermissions";
 import Command from "../Command";
 import { InvalidCommandParameterError } from "../Exceptions/InvalidCommandParameterError";
+import UserPermissions from "../../../Game/Users/Permissions/UserPermissions";
 
 export default class SoftKickCommand extends Command {
     public validate(roomUser: RoomUser, permissions: UserPermissions): boolean {

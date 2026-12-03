@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+import "Client/Hotel/Reception/HotelReceptionLayoutData.proto";
+
+message HotelReceptionLayoutsData {
+    repeated HotelReceptionLayoutData layouts = 1;
+
+    uint32 count = 2;
+    HotelReceptionLayoutData active_layout = 3;
+}

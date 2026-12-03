@@ -31,7 +31,8 @@ export type SettingsPermissions =
     "settings:edit";
 
 export type HotelPermissions =
-    "hotel:activity_rewards";
+    "hotel:activity_rewards"
+    | "hotel:edit_reception";
 
 export type PermissionAction =
     BadgePermissions

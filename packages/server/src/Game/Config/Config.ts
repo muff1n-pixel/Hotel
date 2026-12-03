@@ -12,6 +12,11 @@ export type Config = {
     assets: {
         externalUrl: string;
         path: string;
+        paths: {
+            reception: {
+                backgrounds: string;
+            };
+        };
     };
 
     shop: {

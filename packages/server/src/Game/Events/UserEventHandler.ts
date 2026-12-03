@@ -18,6 +18,9 @@ import {
     GetGroupMembersData,
     GetHotelActivityRewardsData,
     GetHotelFeedbackData,
+    GetActiveHotelReceptionLayoutData,
+    GetHotelReceptionBackgroundImagesData,
+    GetHotelReceptionLayoutsData,
     GetHotelSettingsData,
     GetNavigatorData,
     GetPetBreedsData,
@@ -62,7 +65,6 @@ import {
     PurchaseShopMembershipData,
     PurchaseShopPetData,
     RemoveUserFriendData,
-    RoomReadyData,
     SearchUserFriendsData,
     SendHotelFeedbackData,
     SendUserFriendMessageData,
@@ -79,9 +81,10 @@ import {
     UpdateGroupData,
     UpdateGroupRequestData,
     UpdateHotelActivityRewardData,
+    UpdateHotelReceptionLayoutData,
+    SetHotelReceptionLayoutActiveData,
     UpdateHotelSettingData,
     UpdatePetData,
-    UpdateRoomBellQueueData,
     UpdateRoomMapData,
     UpdateShopBotData,
     UpdateShopFeatureData,
@@ -144,7 +147,6 @@ import GetBadgeBrowserEvent from "./Game/Badges/GetBadgeBrowserEvent.js";
 import UpdateBadgeEvent from "./Game/Badges/UpdateBadgeEvent.js";
 import EnterRoomBellQueueEvent from "./Game/Rooms/EnterRoomBellQueueEvent.js";
 import LeaveRoomBellQueueEvent from "./Game/Rooms/LeaveRoomBellQueueEvent.js";
-import UpdateRoomBellQueueEvent from "../../Room/Events/Rooms/User/UpdateRoomBellQueueEvent.js";
 import GetUserProfileEvent from "./Game/Users/Profile/GetUserProfileEvent.js";
 import DeleteShopFurnitureEvent from "./Game/Shop/Development/DeleteShopFurnitureEvent.js";
 import GetFurnitureCrackableEvent from "./Game/Furniture/Crackable/GetFurnitureCrackableEvent.js";
@@ -190,6 +192,11 @@ import DeleteHotelActivityRewardEvent from "./Game/Hotel/ActivityRewards/DeleteH
 import GetUserHabboClubEvent from "./Game/Users/HabboClub/GetUserHabboClubEvent.js";
 import EventHandler from "../../Communication/EventHandler.js";
 import LeaveRoomEvent from "./Game/Rooms/LeaveRoomEvent.js";
+import GetHotelReceptionBackgroundImagesEvent from "./Game/Hotel/Reception/GetHotelReceptionBackgroundImagesEvent.js";
+import GetActiveHotelReceptionLayoutEvent from "./Game/Hotel/Reception/GetActiveHotelReceptionLayoutEvent.js";
+import GetHotelReceptionLayoutsEvent from "./Game/Hotel/Reception/GetHotelReceptionLayoutsEvent.js";
+import UpdateHotelReceptionLayoutEvent from "./Game/Hotel/Reception/UpdateHotelReceptionLayoutEvent.js";
+import SetHotelReceptionLayoutActiveEvent from "./Game/Hotel/Reception/SetHotelReceptionLayoutActiveEvent.js";
 
 export default class UserEventHandler extends EventHandler<User> {
     constructor() {
@@ -214,6 +221,13 @@ export default class UserEventHandler extends EventHandler<User> {
         // Hotel settings
         this.addProtobuffListener(GetHotelSettingsData, new GetHotelSettingsEvent());
         this.addProtobuffListener(UpdateHotelSettingData, new UpdateHotelSettingEvent());
+
+        // Hotel reception settings
+        this.addProtobuffListener(GetActiveHotelReceptionLayoutData, new GetActiveHotelReceptionLayoutEvent());
+        this.addProtobuffListener(GetHotelReceptionBackgroundImagesData, new GetHotelReceptionBackgroundImagesEvent());
+        this.addProtobuffListener(GetHotelReceptionLayoutsData, new GetHotelReceptionLayoutsEvent());
+        this.addProtobuffListener(UpdateHotelReceptionLayoutData, new UpdateHotelReceptionLayoutEvent());
+        this.addProtobuffListener(SetHotelReceptionLayoutActiveData, new SetHotelReceptionLayoutActiveEvent());
 
         // Badge events
         this.addProtobuffListener(UpdateBadgeData, new UpdateBadgeEvent());

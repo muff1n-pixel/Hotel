@@ -73,6 +73,8 @@ import ShopGiftFurnitureDialog from "@UserInterface/Components/Shop/Pages/Gifts/
 import EditHotelActivityRewardDialog from "@UserInterface/Components/Hotel/ActivityRewards/EditHotelActivityRewardDialog";
 import HabboClubCenterDialog from "@UserInterface/Components/HabboClub/HabboClubCenterDialog";
 import RoomPetTrainDialog from "@UserInterface/Components/Room/Pets/RoomPetTrainDialog";
+import HotelReceptionSettingsDialog from "@UserInterface/Components/Hotel/Reception/Settings/HotelReceptionSettingsDialog";
+import EditHotelReceptionLayoutDialog from "@UserInterface/Components/Hotel/Reception/Settings/EditHotelReceptionLayoutDialog";
 
 export default function DialogInstances() {
     const { dialogs, closeDialog } = useDialogs();
@@ -103,6 +105,12 @@ export default function DialogInstances() {
                         
                     case "alert":
                         return (<HotelAlertDialog {...props} key={dialog.id}/>);
+
+                    case "hotel-reception-settings":
+                        return (<HotelReceptionSettingsDialog {...props} key={dialog.id}/>);
+
+                    case "edit-hotel-reception-layout":
+                        return (<EditHotelReceptionLayoutDialog {...props} key={dialog.id}/>);
 
                     case "edit-hotel-activity-reward":
                         return (<EditHotelActivityRewardDialog {...props} key={dialog.id}/>);

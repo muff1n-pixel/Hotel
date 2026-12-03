@@ -1,7 +1,5 @@
 syntax = "proto3";
 
-import "Client/Furniture/Trax/Song/FurnitureTraxSongData.proto";
-
 message UpdateRoomFurnitureTraxPlaylistData {
     string room_furniture_id = 1;
 

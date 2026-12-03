@@ -58,5 +58,10 @@
         "confirm_delete": "Confirm deletion",
         "update": "Update reward",
         "create": "Create reward"
+    },
+    "reception": {
+        "settings": {
+            "title": "Hotel Reception Settings"
+        }
     }
 }

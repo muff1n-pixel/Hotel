@@ -88,12 +88,6 @@ export default class PurchaseShopMembershipEvent implements UserProtobuffListene
                     groupId
                 });
 
-                const room = game.roomManager.getRoomInstance(roomModel.id);
-
-                if(room) {
-                    await room.group.update();
-                }
-
                 break;
             }
 
@@ -128,12 +122,6 @@ export default class PurchaseShopMembershipEvent implements UserProtobuffListene
                     eventCategoryId: roomCategory.id,
                     eventExpiresAt: expiresAt.toISOString()
                 });
-
-                const room = game.roomManager.getRoomInstance(roomModel.id);
-
-                if(room) {
-                    await room.event.update();
-                }
 
                 break;
             }

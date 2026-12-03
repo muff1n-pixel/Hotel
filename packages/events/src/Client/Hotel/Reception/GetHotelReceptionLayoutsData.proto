@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message GetHotelReceptionLayoutsData {
+    uint32 offset = 1;
+    optional string search_name = 2;
+}

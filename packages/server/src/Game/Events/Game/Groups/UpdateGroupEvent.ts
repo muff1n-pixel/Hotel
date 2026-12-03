@@ -44,7 +44,7 @@ export default class UpdateGroupEvent implements UserProtobuffListener<UpdateGro
         }
 
         if(group.primaryColor !== payload.primaryColor || group.secondaryColor !== payload.secondaryColor) {
-            const [count, affectedUserFurniture] = await UserFurnitureModel.update({
+            await UserFurnitureModel.update({
                 colorTags: [
                     UserFurnitureColorTag.create({
                         tag: "COLOR1",
@@ -58,45 +58,8 @@ export default class UpdateGroupEvent implements UserProtobuffListener<UpdateGro
             }, {
                 where: {
                     groupId: group.id
-                },
-                returning: true
+                }
             });
-
-            for(const userFurniture of affectedUserFurniture) {
-                if(!userFurniture.roomId) {
-                    continue;
-                }
-
-                const room = game.roomManager.getRoomInstance(userFurniture.roomId);
-
-                if(!room) {
-                    continue;
-                }
-
-                const roomFurniture = room.getRoomFurniture(userFurniture.id);
-
-                roomFurniture.model.colorTags = [
-                    UserFurnitureColorTag.create({
-                        tag: "COLOR1",
-                        color: group.primaryColor
-                    }),
-                    UserFurnitureColorTag.create({
-                        tag: "COLOR2",
-                        color: group.secondaryColor
-                    })
-                ];
-
-                room.sendProtobuff(RoomFurnitureData, RoomFurnitureData.fromJSON({
-                    furnitureUpdated: [
-                        {
-                            furniture: {
-                                id: userFurniture.id,
-                                colorTags: userFurniture.colorTags
-                            }
-                        }
-                    ]
-                }));
-            }
         }
 
         await group.update({
@@ -111,12 +74,6 @@ export default class UpdateGroupEvent implements UserProtobuffListener<UpdateGro
 
             badge: payload.badge
         });
-
-        const room = game.roomManager.getRoomInstance(roomModel.id);
-
-        if(room) {
-            await room.group.update();
-        }
 
         await new GetGroupEvent().handle(user, GetGroupData.create({
             id: group.id

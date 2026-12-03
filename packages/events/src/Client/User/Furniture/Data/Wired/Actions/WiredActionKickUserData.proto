@@ -1,7 +1,5 @@
 syntax = "proto3";
 
-import "Client/Room/Configuration/RoomClickConfigurationData.proto";
-
 message WiredActionKickUserData {
     string message = 1;
 }

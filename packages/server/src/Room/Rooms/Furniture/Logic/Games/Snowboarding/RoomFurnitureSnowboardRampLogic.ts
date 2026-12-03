@@ -45,7 +45,7 @@ export default class RoomFurnitureSnowboardRampLogic implements RoomFurnitureLog
             roomUser.pose.setEffect("SnowboardOllie");
         }
 
-        roomUser.user.achievements.addAchievementScore("SnowboardJumps", 1).catch(console.error);
+        roomUser.user.achievements.addAchievementScore("SnowboardJumps", 1);
     }
 
     async use(roomUser: RoomUser, payload: UseRoomFurnitureData): Promise<void> {

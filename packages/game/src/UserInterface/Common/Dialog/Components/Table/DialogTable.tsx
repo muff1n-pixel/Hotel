@@ -26,29 +26,29 @@ export default function DialogTable({ empty, style, activeId, flex, columns, ite
     const [_activeId, setActiveId] = useState<string | null>(null);
 
     useEffect(() => {
-        if(!items) {
+        if (!items) {
             return;
         }
 
         const listener = (event: KeyboardEvent) => {
-            if(event.key === "ArrowDown") {
+            if (event.key === "ArrowDown") {
                 event.preventDefault();
 
                 const currentIndex = items.findIndex((item) => item.id === _activeId);
 
-                if(currentIndex !== -1 && currentIndex !== items?.length - 1) {
+                if (currentIndex !== -1 && currentIndex !== items?.length - 1) {
                     const nextItem = items[currentIndex + 1];
 
                     nextItem?.onClick?.();
                     setActiveId(nextItem.id);
                 }
             }
-            else if(event.key === "ArrowUp") {
+            else if (event.key === "ArrowUp") {
                 event.preventDefault();
 
                 const currentIndex = items.findIndex((item) => item.id === _activeId);
 
-                if(currentIndex !== -1 && currentIndex !== 0) {
+                if (currentIndex !== -1 && currentIndex !== 0) {
                     const nextItem = items[currentIndex - 1];
 
                     nextItem?.onClick?.();
@@ -86,6 +86,7 @@ export default function DialogTable({ empty, style, activeId, flex, columns, ite
                     <div style={{
                         display: "flex",
                         flexDirection: "row",
+                        alignItems: "center",
                         gap: 5,
                         padding: 4
                     }}>
@@ -102,30 +103,40 @@ export default function DialogTable({ empty, style, activeId, flex, columns, ite
                                 </div>
                             </div>
                         ))}
-
-                        {tools}
+                        {(Boolean(tools) || Boolean(items?.some((item) => item.tools))) && (
+                            <div style={{
+                                flex: "0 0 40px",
+                                minWidth: 40,
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "flex-end",
+                                gap: 5
+                            }}>
+                                {tools}
+                            </div>
+                        )}
                     </div>
 
                     <div style={{
                         background: "#AFAFAF",
 
                         height: 1
-                    }}/>
+                    }} />
                 </Fragment>
             )}
 
-            {(items?.length || !empty)?(
+            {(items?.length || !empty) ? (
                 <DialogScrollArea style={{ gap: 10 }} hideInactive>
                     {items?.map((item) => (
                         <div key={item.id} style={{
                             display: "flex",
                             flexDirection: "row",
-                            gap: 10,
+                            gap: 5,
                             padding: 4,
-                            background: (item.id === _activeId || (Array.isArray(activeId)?(activeId.includes(item.id)):(activeId === item.id)))?("#B8E2FC"):("transparent"),
+                            background: (item.id === _activeId || (Array.isArray(activeId) ? (activeId.includes(item.id)) : (activeId === item.id))) ? ("#B8E2FC") : ("transparent"),
                             cursor: "pointer"
                         }} onClick={() => {
-                            if(!item.onClick && activeId === undefined) {
+                            if (!item.onClick && activeId === undefined) {
                                 setActiveId(item.id);
                             }
                             else {
@@ -153,17 +164,29 @@ export default function DialogTable({ empty, style, activeId, flex, columns, ite
                                             color: "#000",
                                             fontSize: 12
                                         }}>
-                                            {(value?.toString().length)?(value):(<i>{getTranslation("empty")}</i>)}
+                                            {(value?.toString().length) ? (value) : (<i>{getTranslation("empty")}</i>)}
                                         </div>
                                     </div>
                                 ))}
 
-                                {item.tools}
                             </div>
+
+                            {(Boolean(tools) || Boolean(items?.some((item) => item.tools))) && (
+                                <div style={{
+                                    flex: "0 0 40px",
+                                    minWidth: 40,
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "flex-end",
+                                    gap: 5
+                                }}>
+                                    {item.tools}
+                                </div>
+                            )}
                         </div>
                     ))}
                 </DialogScrollArea>
-            ):(
+            ) : (
                 <FlexLayout flex={1} justify="center" align="center">
                     {empty}
                 </FlexLayout>

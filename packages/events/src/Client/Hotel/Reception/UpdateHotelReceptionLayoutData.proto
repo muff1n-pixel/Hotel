@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+message UpdateHotelReceptionLayoutData {
+    optional string id = 1;
+
+    string name = 2;
+    string left_image = 3;
+    string right_image = 4;
+    string gradient_image = 5;
+    string logo_image = 6;
+}

@@ -1,5 +1,4 @@
 import User from "../../../Users/User.js";
-import IncomingEvent from "../../../Communication/Interfaces/IncomingEvent.js";
 import { FurnitureModel } from "../../../../Database/Models/Furniture/FurnitureModel.js";
 import { FurnitureTypesData, GetFurnitureTypesData } from "@pixel63/events";
 import { UserProtobuffListener } from "../../Interfaces/UserProtobuffListener.js";

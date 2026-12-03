@@ -2,10 +2,24 @@ import { useUser } from "../../Hooks/useUser";
 import DialogButton from "../../Common/Dialog/Components/Button/DialogButton";
 import FigureImage from "@UserInterface/Common/Figure/FigureImage";
 import { useTranslation } from "react-i18next";
+import { usePermissionAction } from "@UserInterface/Hooks/usePermissionAction";
+import { useDialogs } from "@UserInterface/Hooks/useDialogs";
+import { HotelReceptionLayoutData } from "@pixel63/events";
 
-export default function Reception() {
+export type ReceptionProps = {
+    layout?: HotelReceptionLayoutData;
+}
+
+export default function Reception({ layout }: ReceptionProps) {
     const user = useUser();
+    const dialogs = useDialogs();
     const [getTranslation] = useTranslation("reception");
+    
+    const hasEditReceptionPermissions = usePermissionAction("hotel:edit_reception");
+    const gradientImage = layout?.gradientImage ?? "background_gradient_xmas26.png";
+    const logoImage = layout?.logoImage ?? "reception_logo_drape.png";
+    const leftImage = layout?.leftImage ?? "background_left_xmas26.png";
+    const rightImage = layout?.rightImage;
 
     return (
         <div style={{
@@ -18,7 +32,7 @@ export default function Reception() {
             width: "100%",
             height: "100%",
 
-            background: "url(/assets/reception/background_gradient_xmas26.png)",
+            background: `url("/assets/reception/backgrounds/gradient/${encodeURIComponent(gradientImage)}")`,
             backgroundSize: "contain"
         }}>
             <div style={{
@@ -26,21 +40,37 @@ export default function Reception() {
                 left: 100,
                 top: 48
             }}>
-                <img src="/assets/reception/reception_logo_drape.png"/>
+                <img src={`/assets/reception/backgrounds/logo/${encodeURIComponent(logoImage)}`}/>
             </div>
 
             <div style={{
                 position: "absolute",
 
                 left: 300,
-                top: 80
+                top: 80,
+                right: 300,
+
+                maxWidth: 540 * 2,
+
+                pointerEvents: "auto"
             }}>
+                {(hasEditReceptionPermissions) && (
+                    <div style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "flex-end"
+                    }}>
+                        <div className="sprite_dialog_dialog_edit" style={{
+                            cursor: "pointer"
+                        }} onClick={() => dialogs.openUniqueDialog("hotel-reception-settings")}/>
+                    </div>
+                )}
+
                 <div style={{
                     display: "flex",
                     flexDirection: "row",
                     alignItems: "center",
                     gap: 10,
-                    pointerEvents: "auto"
                 }}>
                     <div style={{
                         display: "flex",
@@ -86,7 +116,7 @@ export default function Reception() {
                 left: 0,
                 bottom: 0
             }}>
-                <img src="/assets/reception/background_left_xmas26.png"/>
+                <img src={`/assets/reception/backgrounds/left/${encodeURIComponent(leftImage)}`}/>
 
                 {(user.figureConfiguration) && (
                     <div style={{
@@ -105,7 +135,9 @@ export default function Reception() {
                 right: 0,
                 bottom: 0
             }}>
-                <img src="/assets/reception/xmas15_background_hotel_right.png"/>
+                <img src={rightImage
+                    ? `/assets/reception/backgrounds/right/${encodeURIComponent(rightImage)}`
+                    : "/assets/reception/right/xmas15_background_hotel_right.png"}/>
             </div>
         </div>
     );

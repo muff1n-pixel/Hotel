@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+message SetHotelReceptionLayoutActiveData {
+    string id = 1;
+    uint32 offset = 2;
+    optional string search_name = 3;
+}
