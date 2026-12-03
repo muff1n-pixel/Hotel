@@ -13,7 +13,7 @@ export default function Reception() {
 
             left: 0,
 
-            bottom: 47,
+            bottom: 48,
 
             width: "100%",
             height: "100%",
@@ -24,7 +24,7 @@ export default function Reception() {
             <div style={{
                 position: "absolute",
                 left: 100,
-                top: 47
+                top: 48
             }}>
                 <img src="/assets/reception/reception_logo_drape.png"/>
             </div>
