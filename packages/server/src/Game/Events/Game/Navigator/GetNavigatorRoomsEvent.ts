@@ -121,11 +121,15 @@ export default class GetNavigatorRoomsEvent implements UserProtobuffListener<Get
                             as: "owner"
                         },
                         {
+                            model: RoomCategoryModel,
+                            as: "category"
+                        },
+                        {
                             model: GroupModel,
                             as: "group"
                         }
                     ],
-                    limit: 20
+                    limit: 100
                 })):([]);
 
                 const categories: NavigatorCategoryData[] = [];
@@ -133,7 +137,16 @@ export default class GetNavigatorRoomsEvent implements UserProtobuffListener<Get
                 if(popularRooms.length > 0) {
                     categories.push(NavigatorCategoryData.create({
                         title: "Most popular rooms",
-                        rooms: popularRoomModels.map(this.getRoomNavigatorData.bind(this))
+                        rooms: popularRoomModels.slice(0, 20).map(this.getRoomNavigatorData.bind(this))
+                    }));
+                }
+                
+                const uniqueCategories = [...new Map(popularRoomModels.map((room) => [room.category.id, room.category])).values()];
+
+                for(const category of uniqueCategories) {
+                    categories.push(NavigatorCategoryData.create({
+                        title: category.title,
+                        rooms: popularRoomModels.filter((room) => room.category.id === category.id).map(this.getRoomNavigatorData.bind(this)).toSorted((a, b) => b.users - a.users)
                     }));
                 }
                 
