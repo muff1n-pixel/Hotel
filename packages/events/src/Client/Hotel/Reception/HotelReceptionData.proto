@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+import "Client/Hotel/Reception/HotelReceptionLayoutData.proto";
+import "Client/Hotel/Reception/HotelReceptionPromotionData.proto";
+
+message HotelReceptionData {
+    HotelReceptionLayoutData layout = 1;
+    repeated HotelReceptionPromotionData promotions = 2;
+}

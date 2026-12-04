@@ -1,25 +1,23 @@
 import { useUser } from "../../Hooks/useUser";
-import DialogButton from "../../Common/Dialog/Components/Button/DialogButton";
 import FigureImage from "@UserInterface/Common/Figure/FigureImage";
-import { useTranslation } from "react-i18next";
 import { usePermissionAction } from "@UserInterface/Hooks/usePermissionAction";
 import { useDialogs } from "@UserInterface/Hooks/useDialogs";
-import { HotelReceptionLayoutData } from "@pixel63/events";
+import { HotelReceptionData } from "@pixel63/events";
+import DialogLink from "@UserInterface/Common/Dialog/Components/Link/DialogLink";
 
 export type ReceptionProps = {
-    layout?: HotelReceptionLayoutData;
+    data: HotelReceptionData;
 }
 
-export default function Reception({ layout }: ReceptionProps) {
+export default function Reception({ data }: ReceptionProps) {
     const user = useUser();
     const dialogs = useDialogs();
-    const [getTranslation] = useTranslation("reception");
     
     const hasEditReceptionPermissions = usePermissionAction("hotel:edit_reception");
-    const gradientImage = layout?.gradientImage ?? "background_gradient_xmas26.png";
-    const logoImage = layout?.logoImage ?? "reception_logo_drape.png";
-    const leftImage = layout?.leftImage ?? "background_left_xmas26.png";
-    const rightImage = layout?.rightImage;
+    const gradientImage = data.layout?.gradientImage ?? "background_gradient_xmas26.png";
+    const logoImage = data.layout?.logoImage ?? "reception_logo_drape.png";
+    const leftImage = data.layout?.leftImage ?? "background_left_xmas26.png";
+    const rightImage = data.layout?.rightImage;
 
     return (
         <div style={{
@@ -50,7 +48,7 @@ export default function Reception({ layout }: ReceptionProps) {
                 top: 80,
                 right: 300,
 
-                maxWidth: 540 * 2,
+                maxWidth: 490 * 2,
 
                 pointerEvents: "auto"
             }}>
@@ -68,45 +66,63 @@ export default function Reception({ layout }: ReceptionProps) {
 
                 <div style={{
                     display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    gap: 10,
+                    flexWrap: "wrap",
+                    gap: 50
                 }}>
-                    <div style={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-
-                        width: 140,
-                        height: 140
-                    }}>
-                        <img src="/assets/reception/promos/discord.png"/>
-                    </div>
-
-                    <div style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 10,
-                        maxWidth: 400
-                    }}>
-                        <div style={{
-                            fontFamily: "Ubuntu Medium",
-                            fontSize: 16
-                        }}>
-                            {getTranslation("discord.title")}
-                        </div>
-
-                        <p>
-                            {getTranslation("discord.description")}
-                        </p>
-
-                        <div style={{
+                    {data.promotions.map((promotion) => (
+                        <div key={promotion.id} style={{
+                            flex: "1 1 460px",
+                            maxWidth: 460,
+                            minWidth: 0,
                             display: "flex",
-                            justifyContent: "flex-end"
+                            flexDirection: "row",
+                            alignItems: "center",
+                            gap: 10
                         }}>
-                            <DialogButton onClick={() => window.open("/discord", "_blank")?.focus()}>{getTranslation("discord.join")}</DialogButton>
+                            {(promotion.image) && (
+                                <div style={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    flex: "0 0 180px",
+                                    width: 180,
+                                    height: 180,
+                                    overflow: "hidden"
+                                }}>
+                                    <img
+                                        src={`/assets/reception/promos/${encodeURIComponent(promotion.image)}`}
+                                        alt={promotion.title}
+                                        style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}/>
+                                </div>
+                            )}
+
+                            <div style={{
+                                flex: 1,
+                                maxWidth: 280,
+                                minWidth: 0,
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 10
+                            }}>
+                                <div style={{
+                                    fontFamily: "Ubuntu Medium",
+                                    fontSize: 16
+                                }}>
+                                    {promotion.title}
+                                </div>
+
+                                <p>{promotion.description}</p>
+
+                                <div style={{
+                                    fontSize: 12
+                                }}>
+                                    <DialogLink onClick={() => window.open(promotion.url, "_blank", "noopener,noreferrer")}>
+                                        {promotion.buttonText}
+                                    </DialogLink>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    ))}
                 </div>
             </div>
 

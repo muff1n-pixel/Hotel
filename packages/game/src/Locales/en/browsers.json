@@ -57,6 +57,31 @@
                 "create": "Create layout",
                 "update": "Update layout"
             }
+        },
+        "promotions": {
+            "search": "Search promotions...",
+            "empty": "No promotions found.",
+            "active": "Active",
+            "inactive": "Inactive",
+            "columns": {
+                "title": "Title",
+                "active": "Active"
+            },
+            "editor": {
+                "create_title": "Create reception promotion",
+                "edit_title": "Edit reception promotion",
+                "title": "Title",
+                "description": "Description",
+                "image": "Image",
+                "button_text": "Button text",
+                "url": "URL",
+                "active": "Active",
+                "sort": "Sort order",
+                "select_image": "Select an image",
+                "no_image": "No image",
+                "create": "Create promotion",
+                "update": "Update promotion"
+            }
         }
     }
 }

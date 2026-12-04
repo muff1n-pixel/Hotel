@@ -1,0 +1,5 @@
+syntax = "proto3";
+
+message HotelReceptionPromotionImagesData {
+    repeated string images = 1;
+}

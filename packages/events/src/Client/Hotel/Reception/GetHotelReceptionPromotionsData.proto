@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message GetHotelReceptionPromotionsData {
+    uint32 offset = 1;
+    string search_title = 2;
+}

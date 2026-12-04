@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+message UpdateHotelReceptionPromotionData {
+    optional string id = 1;
+    string title = 2;
+    string description = 3;
+    string image = 4;
+    string button_text = 5;
+    string url = 6;
+    bool active = 7;
+    uint32 offset = 8;
+    string search_title = 9;
+    int32 sort = 10;
+}

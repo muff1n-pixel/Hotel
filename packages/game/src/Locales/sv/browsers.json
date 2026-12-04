@@ -57,6 +57,31 @@
                 "create": "Skapa layout",
                 "update": "Uppdatera layout"
             }
+        },
+        "promotions": {
+            "search": "Sök kampanjer...",
+            "empty": "Inga kampanjer hittades.",
+            "active": "Aktiv",
+            "inactive": "Inaktiv",
+            "columns": {
+                "title": "Titel",
+                "active": "Aktiv"
+            },
+            "editor": {
+                "create_title": "Skapa receptionskampanj",
+                "edit_title": "Redigera receptionskampanj",
+                "title": "Titel",
+                "description": "Beskrivning",
+                "image": "Bild",
+                "button_text": "Knapptext",
+                "url": "URL",
+                "active": "Aktiv",
+                "sort": "Sorteringsordning",
+                "select_image": "Välj en bild",
+                "no_image": "Ingen bild",
+                "create": "Skapa kampanj",
+                "update": "Uppdatera kampanj"
+            }
         }
     }
 }

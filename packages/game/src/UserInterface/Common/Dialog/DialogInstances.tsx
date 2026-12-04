@@ -75,6 +75,7 @@ import HabboClubCenterDialog from "@UserInterface/Components/HabboClub/HabboClub
 import RoomPetTrainDialog from "@UserInterface/Components/Room/Pets/RoomPetTrainDialog";
 import HotelReceptionSettingsDialog from "@UserInterface/Components/Hotel/Reception/Settings/HotelReceptionSettingsDialog";
 import EditHotelReceptionLayoutDialog from "@UserInterface/Components/Hotel/Reception/Settings/EditHotelReceptionLayoutDialog";
+import EditHotelReceptionPromotionDialog from "@UserInterface/Components/Hotel/Reception/Settings/EditHotelReceptionPromotionDialog";
 
 export default function DialogInstances() {
     const { dialogs, closeDialog } = useDialogs();
@@ -111,6 +112,9 @@ export default function DialogInstances() {
 
                     case "edit-hotel-reception-layout":
                         return (<EditHotelReceptionLayoutDialog {...props} key={dialog.id}/>);
+
+                    case "edit-hotel-reception-promotion":
+                        return (<EditHotelReceptionPromotionDialog {...props} key={dialog.id}/>);
 
                     case "edit-hotel-activity-reward":
                         return (<EditHotelActivityRewardDialog {...props} key={dialog.id}/>);

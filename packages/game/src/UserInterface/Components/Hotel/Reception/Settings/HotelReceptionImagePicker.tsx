@@ -1,20 +1,27 @@
-import { CSSProperties, useState } from "react";
+import { useState } from "react";
 
-export type HotelReceptionImageCategory = "left" | "right" | "logo" | "gradient";
+export type HotelReceptionImageCategory = "left" | "right" | "logo" | "gradient" | "promos";
 
 export type HotelReceptionImagePickerProps = {
     category: HotelReceptionImageCategory;
     images: string[];
     value: string;
     placeholder: string;
+    allowNone?: boolean;
+    noneLabel?: string;
     onChange: (image: string) => void;
 }
 
-export default function HotelReceptionImagePicker({ category, images, value, placeholder, onChange }: HotelReceptionImagePickerProps) {
+export default function HotelReceptionImagePicker({ category, images, value, placeholder, allowNone, noneLabel, onChange }: HotelReceptionImagePickerProps) {
     const [expanded, setExpanded] = useState(false);
 
-    const getImageUrl = (image: string) =>
-        `/assets/reception/backgrounds/${category}/${encodeURIComponent(image)}`;
+    const getImageUrl = (image: string) => {
+        const folder = category === "promos"
+            ? "promos"
+            : `backgrounds/${category}`;
+
+        return `/assets/reception/${folder}/${encodeURIComponent(image)}`;
+    };
 
     return (
         <div style={{
@@ -47,7 +54,7 @@ export default function HotelReceptionImagePicker({ category, images, value, pla
                     background: "#E8E8E8"
                 }}>
                     {value && (
-                        <img src={`/assets/reception/backgrounds/${category}/${encodeURIComponent(value)}`} alt={value} loading="lazy" style={{
+                        <img src={getImageUrl(value)} alt={value} loading="lazy" style={{
                             width: "100%",
                             height: "100%",
                             objectFit: (category === "gradient")?("fill"):("contain")
@@ -76,12 +83,32 @@ export default function HotelReceptionImagePicker({ category, images, value, pla
                     borderRadius: 6,
                     background: "#FFFFFF"
                 }}>
-                    {images.length > 0 ? (
+                    {images.length > 0 || allowNone ? (
                         <div style={{
                             display: "grid",
                             gridTemplateColumns: "repeat(auto-fill, minmax(84px, 1fr))",
                             gap: 5
                         }}>
+                            {allowNone && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        onChange("");
+                                        setExpanded(false);
+                                    }}
+                                    style={{
+                                        minWidth: 0,
+                                        minHeight: 76,
+                                        padding: 3,
+                                        border: `1px solid ${value ? "#B0B0B0" : "#276B9A"}`,
+                                        borderRadius: 4,
+                                        background: value ? "#FFFFFF" : "#E3F0F8",
+                                        color: "#000000",
+                                        cursor: "pointer"
+                                    }}>
+                                    {noneLabel}
+                                </button>
+                            )}
                             {images.map((image) => (
                                 <button
                                     key={image}

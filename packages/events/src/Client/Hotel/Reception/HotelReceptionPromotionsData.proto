@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+import "Client/Hotel/Reception/HotelReceptionPromotionData.proto";
+
+message HotelReceptionPromotionsData {
+    repeated HotelReceptionPromotionData promotions = 1;
+    uint32 count = 2;
+}

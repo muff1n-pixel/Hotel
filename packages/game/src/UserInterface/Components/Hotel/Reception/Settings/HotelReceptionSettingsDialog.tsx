@@ -2,6 +2,7 @@ import Dialog from "../../../../Common/Dialog/Dialog";
 import { useTranslation } from "react-i18next";
 import DialogTabs from "@UserInterface/Common/Dialog/Components/Tabs/DialogTabs";
 import HotelReceptionLayoutsTab from "./Tabs/HotelReceptionLayoutsTab";
+import HotelReceptionPromotionsTab from "./Tabs/HotelReceptionPromotionsTab";
 
 export type HotelReceptionSettingsDialogProps = {
     hidden?: boolean;
@@ -22,7 +23,7 @@ export default function HotelReceptionSettingsDialog({ hidden, onClose }: HotelR
                     },
                     {
                         icon: "Promotions",
-                        element: (<div/>)
+                        element: (<HotelReceptionPromotionsTab onClose={onClose}/>)
                     }
                 ]}/>
         </Dialog>

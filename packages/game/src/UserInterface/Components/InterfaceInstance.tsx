@@ -9,7 +9,11 @@ import { useRoomInstance } from "../Hooks/useRoomInstance";
 import { useUser } from "../Hooks/useUser";
 import DebugInformationPanel from "./Debug/DebugInformationPanel";
 import FlyingFurnitureInstances from "./Inventory/FlyingFurniture/FlyingFurnitureInstances";
-import { ActiveHotelReceptionLayoutData, GetActiveHotelReceptionLayoutData, GetUserData, HotelReceptionLayoutData } from "@pixel63/events";
+import {
+    GetHotelReceptionData,
+    HotelReceptionData,
+    GetUserData,
+} from "@pixel63/events";
 import Tooltip from "@UserInterface/Common/Tooltip/Tooltip";
 import FlowInstance from "@UserInterface/Components/Flow/FlowInstance";
 
@@ -18,14 +22,13 @@ export default function InterfaceInstance() {
     const user = useUser();
     
     const ready = useRef<boolean>(false);
-    const [receptionLayout, setReceptionLayout] = useState<HotelReceptionLayoutData>();
-    const [receptionLayoutLoaded, setReceptionLayoutLoaded] = useState(false);
+
+    const [receptionData, setReceptionData] = useState<HotelReceptionData>();
 
     useEffect(() => {
-        const layoutListener = webSocketClient.addProtobuffListener(ActiveHotelReceptionLayoutData, {
-            async handle(payload: ActiveHotelReceptionLayoutData) {
-                setReceptionLayout(payload.layout);
-                setReceptionLayoutLoaded(true);
+        const receptionListener = webSocketClient.addProtobuffListener(HotelReceptionData, {
+            async handle(payload: HotelReceptionData) {
+                setReceptionData(payload);
             }
         });
 
@@ -35,21 +38,21 @@ export default function InterfaceInstance() {
             ready.current = true;
         }
 
-        webSocketClient.sendProtobuff(GetActiveHotelReceptionLayoutData, GetActiveHotelReceptionLayoutData.create({}));
+        webSocketClient.sendProtobuff(GetHotelReceptionData, GetHotelReceptionData.create({}));
 
         return () => {
-            webSocketClient.removeProtobuffListener(ActiveHotelReceptionLayoutData, layoutListener);
+            webSocketClient.removeProtobuffListener(HotelReceptionData, receptionListener);
         };
     }, []);
 
-    if(!user || !receptionLayoutLoaded) {
+    if(!user || !receptionData) {
         return null;
     }
 
     return (
         <AppContext value={null}>
             {(!room) && (
-                <Reception layout={receptionLayout}/>
+                <Reception data={receptionData}/>
             )}
 
             <RoomInterface/>
