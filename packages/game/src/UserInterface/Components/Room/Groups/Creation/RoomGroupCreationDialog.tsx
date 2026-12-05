@@ -39,7 +39,7 @@ export default function RoomGroupCreationDialog({ data, hidden, onClose }: RoomG
 
     const [badgeData, setBadgeData] = useState<GroupBadgeData>();
     const [colorsData, setColorsData] = useState<GroupColorsData>();
-    
+
     const [editMode, setEditMode] = useState(false);
 
     const onEditClick = useCallback(() => {
@@ -103,15 +103,15 @@ export default function RoomGroupCreationDialog({ data, hidden, onClose }: RoomG
                             case 0: {
                                 return (<RoomGroupCreationIdentityStep data={identityData} onChange={setIdentityData}/>);
                             }
-                            
+
                             case 1: {
                                 return (<RoomGroupCreationBadgeStep data={badgeData} onChange={setBadgeData}/>);
                             }
-                            
+
                             case 2: {
                                 return (<RoomGroupCreationColorsStep data={colorsData} onChange={setColorsData}/>);
                             }
-                            
+
                             case 3: {
                                 return (<RoomGroupCreationFinalStep editMode={editMode} page={data.page} identityData={identityData} badgeData={badgeData} colorsData={colorsData} goBack={() => setCurrentStep(currentStep - 1)}/>);
                             }

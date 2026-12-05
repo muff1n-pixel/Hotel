@@ -34,7 +34,30 @@ export default defineConfig(
                     "caughtErrorsIgnorePattern": "^_"
                 }
             ],
-            "i18next/no-literal-string": "warn"
+            "i18next/no-literal-string": "warn",
+            "keyword-spacing": ["error", {
+                "before": true,
+                "after": true,
+                "overrides": {
+                    "if": { "after": false },
+                    "for": { "after": false },
+                    "while": { "after": false },
+                    "switch": { "after": false },
+                    "catch": { "after": false }
+                }
+            }],
+            "brace-style": ["error", "1tbs", { "allowSingleLine": true }],
+            "block-spacing": ["error", "always"],
+            "comma-spacing": ["error", { "before": false, "after": true }],
+            "computed-property-spacing": ["error", "never"],
+            "array-bracket-spacing": ["error", "never"],
+            "semi": ["error", "always"],
+            "space-unary-ops": ["error", { "words": true, "nonwords": false }],
+            "arrow-spacing": ["error", { "before": true, "after": true }],
+            "no-multi-spaces": "error",
+            "no-trailing-spaces": "error",
+            "no-multiple-empty-lines": ["error", { "max": 1, "maxEOF": 1 }],
+            "eol-last": ["error", "always"]
         }
     }
 );
