@@ -23,6 +23,6 @@ export default class WiredTriggerStateChangedLogic extends WiredTriggerLogic {
             }
         }
 
-        return true;
+        return false;
     }
 }
