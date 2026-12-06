@@ -68,7 +68,6 @@ export default function WiredFurnitureSelectionSection({ options }: WiredFurnitu
             )}
             {(selectionOptions.source !== false) && (
                 <>
-                    <WiredDivider/>
                     <WiredFurnitureSource value={selectionFurnitureSource} onChange={setSelectionFurnitureSource} furnitureIds={selectionFurnitureIds} maxFurniture={maxFurniture}/>
                     <WiredDivider/>
                 </>
