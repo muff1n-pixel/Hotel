@@ -6,168 +6,380 @@ import WiredDialog from "@UserInterface/Common/Dialog/Layouts/Wired/WiredDialog"
 import WiredFurniture from "@UserInterface/Common/Dialog/Layouts/Wired/WiredFurniture";
 import WiredDivider from "@UserInterface/Common/Dialog/Layouts/Wired/WiredDivider";
 import WiredSection from "@UserInterface/Common/Dialog/Layouts/Wired/WiredSection";
-import WiredSlider from "@UserInterface/Common/Dialog/Layouts/Wired/Slider/WiredSlider";
 import WiredButton from "@UserInterface/Common/Dialog/Layouts/Wired/WiredButton";
-import { UpdateRoomFurnitureData } from "@pixel63/events";
-import WiredFurniturePicker from "@UserInterface/Common/Dialog/Layouts/Wired/WiredFurniturePicker";
-import WiredFurnitureSource from "@UserInterface/Common/Dialog/Layouts/Wired/WiredFurnitureSource";
+import { UpdateRoomFurnitureData, UserFurnitureCustomData } from "@pixel63/events";
+import { RoomClickFurnitureConfiguration, RoomClickUserConfiguration } from "@pixel63/events/build/Client/Room/Configuration/RoomClickConfigurationData";
+import { useUser } from "@UserInterface/Hooks/useUser";
+import { useEffect } from "react";
+import { WiredConfigurationDialogContext, type WiredCommonData, type WiredConfigurationDialogContextValue } from "./WiredConfigurationDialogContext";
+import WiredAltitudeSection, { type WiredAltitudeSectionProps } from "./ConfigurationSections/WiredAltitudeSection";
+import WiredBotSection, { type WiredBotSectionProps } from "./ConfigurationSections/WiredBotSection";
+import WiredClickConfigurationSection, { type WiredClickConfigurationSectionProps } from "./ConfigurationSections/WiredClickConfigurationSection";
+import WiredClockSection, { type WiredClockSectionProps } from "./ConfigurationSections/WiredClockSection";
+import WiredConditionFurniHasUsersSection, { type WiredConditionFurniHasUsersSectionProps } from "./ConfigurationSections/WiredConditionFurniHasUsersSection";
+import WiredDelaySection, { type WiredDelaySectionProps } from "./ConfigurationSections/WiredDelaySection";
+import WiredDirectionSection, { type WiredDirectionSectionProps } from "./ConfigurationSections/WiredDirectionSection";
+import WiredFigureConfigurationSection, { type WiredFigureConfigurationSectionProps } from "./ConfigurationSections/WiredFigureConfigurationSection";
+import WiredFreezeSection, { type WiredFreezeSectionProps } from "./ConfigurationSections/WiredFreezeSection";
+import WiredFurnitureSelectionSection, { type WiredFurnitureSelectionSectionProps } from "./ConfigurationSections/WiredFurnitureSelectionSection";
+import WiredFurnitureStateSection, { type WiredFurnitureStateSectionProps } from "./ConfigurationSections/WiredFurnitureStateSection";
+import WiredHanditemSection, { type WiredHanditemSectionProps } from "./ConfigurationSections/WiredHanditemSection";
+import WiredLogSection, { type WiredLogSectionProps } from "./ConfigurationSections/WiredLogSection";
+import WiredMovementSection, { type WiredMovementSectionProps } from "./ConfigurationSections/WiredMovementSection";
+import WiredScoreSection, { type WiredScoreSectionProps } from "./ConfigurationSections/WiredScoreSection";
+import WiredTeamSection, { type WiredTeamSectionProps } from "./ConfigurationSections/WiredTeamSection";
+import WiredTimeSection, { type WiredTimeSectionProps } from "./ConfigurationSections/WiredTimeSection";
+import WiredToggleSection, { type WiredToggleSectionProps } from "./ConfigurationSections/WiredToggleSection";
+import WiredTriggerFilterSection, { type WiredTriggerFilterSectionProps } from "./ConfigurationSections/WiredTriggerFilterSection";
+import WiredTriggerStateSection, { type WiredTriggerStateSectionProps } from "./ConfigurationSections/WiredTriggerStateSection";
+import WiredUserMessageOptionSection, { type WiredUserMessageOptionSectionProps } from "./ConfigurationSections/WiredUserMessageOptionSection";
+import WiredUserSpecifierSection, { type WiredUserSpecifierSectionProps } from "./ConfigurationSections/WiredUserSpecifierSection";
 
 export type WiredConfigurationDialogProps = RoomFurnitureLogicDialogProps & {
     options: {
-        time?: {
-            milliseconds?: {
-                minimum?: number;
-                maximum?: number;
-                step?: number;
-            };
-
-            seconds?: {
-                minimum?: number;
-                maximum?: number;
-            }
-
-            atSeconds?: {
-                minimum?: number;
-                maximum?: number;
-            }
-        };
-
-        clock?: {
-
-        };
-
-        furnitureSelection?: {
-            maxFurniture?: number;
-        };
+        userMessage?: WiredUserMessageOptionSectionProps["options"];
+        team?: WiredTeamSectionProps["options"];
+        score?: WiredScoreSectionProps["options"];
+        delay?: WiredDelaySectionProps["options"];
+        bot?: WiredBotSectionProps["options"];
+        furnitureState?: WiredFurnitureStateSectionProps["options"];
+        movement?: WiredMovementSectionProps["options"];
+        direction?: WiredDirectionSectionProps["options"];
+        altitude?: WiredAltitudeSectionProps["options"];
+        toggle?: WiredToggleSectionProps["options"];
+        freeze?: WiredFreezeSectionProps["options"];
+        handitem?: WiredHanditemSectionProps["options"];
+        log?: WiredLogSectionProps["options"];
+        clickConfiguration?: WiredClickConfigurationSectionProps["options"];
+        triggerFilter?: WiredTriggerFilterSectionProps["options"];
+        triggerState?: WiredTriggerStateSectionProps["options"];
+        userSpecifier?: WiredUserSpecifierSectionProps["options"];
+        figureConfiguration?: WiredFigureConfigurationSectionProps["options"];
+        conditionFurniHasUsers?: WiredConditionFurniHasUsersSectionProps["options"];
+        time?: WiredTimeSectionProps["options"];
+        clock?: WiredClockSectionProps["options"];
+        furnitureSelection?: WiredFurnitureSelectionSectionProps["options"];
     };
 };
 
 export default function WiredConfigurationDialog({ data, options, onClose }: WiredConfigurationDialogProps) {
     const [getTranslation] = useTranslation("wired");
+    const [getCarryItemTranslation] = useTranslation("carryitems");
     const room = useRoomInstance();
+    const user = useUser();
 
-    const [timeSeconds, setTimeSeconds] = useState(data.data.data?.common?.time?.seconds ?? (options.time?.seconds ? 5 : 0.5));
-    const [timeAtSeconds, setTimeAtSeconds] = useState(data.data.data?.common?.time?.atSeconds ?? 1);
+    const [customData, setCustomData] = useState(() => {
+        const existing = UserFurnitureCustomData.create(data.data.data ?? {});
+        const common = existing.common;
+        const defaultUserMessage = options.userMessage && (Object.keys(options.userMessage).length === 0);
 
-    const [clockMinute, setClockMinute] = useState(data.data.data?.common?.clock?.minute ?? 0);
-    const [clockSecond, setClockSecond] = useState(data.data.data?.common?.clock?.second ?? 0);
+        return UserFurnitureCustomData.create({
+            ...existing,
+            common: {
+                ...common,
+                ...(options.delay && {
+                    delay: {
+                        ...common?.delay,
+                        delayInSeconds: common?.delay?.delayInSeconds ?? 0
+                    }
+                }),
+                ...(options.team && {
+                    team: {
+                        ...common?.team,
+                        team: common?.team?.team ?? (options.team.allowAny === false ? "red" : "any"),
+                        ...(options.team.game && {
+                            game: common?.team?.game ?? "wired"
+                        })
+                    }
+                }),
+                ...(options.score && {
+                    score: {
+                        ...common?.score,
+                        score: common?.score?.score ?? (options.score.action ? 0 : 1),
+                        ...(options.score.action && {
+                            action: common?.score?.action ?? "add"
+                        })
+                    }
+                }),
+                ...(options.userMessage && {
+                    userMessage: {
+                        ...common?.userMessage,
+                        ...((options.userMessage.type || defaultUserMessage) && {
+                            type: common?.userMessage?.type ?? "match"
+                        }),
+                        ...((options.userMessage.message || defaultUserMessage) && {
+                            message: common?.userMessage?.message ?? ""
+                        }),
+                        ...((options.userMessage.hideMessage || defaultUserMessage) && {
+                            hideMessage: common?.userMessage?.hideMessage ?? true
+                        }),
+                        ...((options.userMessage.onlyRoomOwner || defaultUserMessage) && {
+                            onlyRoomOwner: common?.userMessage?.onlyRoomOwner ?? false
+                        }),
+                        ...(options.userMessage.shout && {
+                            shout: common?.userMessage?.shout ?? false
+                        }),
+                        ...(options.userMessage.whisper && {
+                            whisper: common?.userMessage?.whisper ?? false
+                        })
+                    }
+                }),
+                ...(options.time && {
+                    time: {
+                        ...common?.time,
+                        ...((options.time.seconds || options.time.milliseconds) && {
+                            seconds: common?.time?.seconds ?? (options.time.seconds ? 5 : 0.5)
+                        }),
+                        ...(options.time.atSeconds && {
+                            atSeconds: common?.time?.atSeconds ?? 1
+                        })
+                    }
+                }),
+                ...(options.clock && {
+                    clock: {
+                        ...common?.clock,
+                        ...(options.clock.action && {
+                            action: common?.clock?.action ?? "increase"
+                        }),
+                        ...(options.clock.minutes && {
+                            minutes: common?.clock?.minutes ?? 0
+                        }),
+                        ...(options.clock.seconds && {
+                            seconds: common?.clock?.seconds ?? 0
+                        }),
+                        ...(!options.clock.action && !options.clock.minutes && !options.clock.seconds && {
+                            minute: common?.clock?.minute ?? 0,
+                            second: common?.clock?.second ?? 0
+                        })
+                    }
+                }),
+                ...(options.furnitureSelection && {
+                    furnitureSelection: {
+                        ...common?.furnitureSelection,
+                        furnitureIds: common?.furnitureSelection?.furnitureIds ?? [],
+                        ...(options.furnitureSelection.source !== false && {
+                            furnitureSource: common?.furnitureSelection?.furnitureSource ?? "list"
+                        }),
+                        ...(options.furnitureSelection.targetFurniture && {
+                            targetFurnitureIds: common?.furnitureSelection?.targetFurnitureIds ?? []
+                        })
+                    }
+                }),
+                ...(options.furnitureState && {
+                    furnitureState: {
+                        ...common?.furnitureState,
+                        matchState: common?.furnitureState?.matchState ?? false,
+                        matchDirection: common?.furnitureState?.matchDirection ?? false,
+                        matchPosition: common?.furnitureState?.matchPosition ?? false,
+                        matchAltitude: common?.furnitureState?.matchAltitude ?? false,
+                        furniture: common?.furnitureState?.furniture ?? []
+                    }
+                }),
+                ...(options.bot && {
+                    bot: {
+                        ...common?.bot,
+                        ...(options.bot.name && {
+                            botName: common?.bot?.botName ?? ""
+                        }),
+                        ...(options.bot.stopFollowing && {
+                            stopFollowing: common?.bot?.stopFollowing ?? false
+                        }),
+                        ...(options.bot.giveHanditemUsingBot && {
+                            giveHanditemUsingBot: common?.bot?.giveHanditemUsingBot ?? false
+                        })
+                    }
+                }),
+                ...(options.figureConfiguration && {
+                    figureConfiguration: common?.figureConfiguration ?? user.figureConfiguration
+                }),
+                ...(options.movement && {
+                    movement: {
+                        ...common?.movement,
+                        ...((options.movement.furniture || options.movement.user) && {
+                            movement: common?.movement?.movement ?? "none",
+                            rotation: common?.movement?.rotation ?? "none"
+                        })
+                    }
+                }),
+                ...(options.direction && {
+                    direction: {
+                        ...common?.direction,
+                        startDirection: common?.direction?.startDirection ?? 0,
+                        blockedDirectionAction: common?.direction?.blockedDirectionAction ?? "wait",
+                        blockCollidingWithUsers: common?.direction?.blockCollidingWithUsers ?? true
+                    }
+                }),
+                ...(options.altitude && {
+                    altitude: {
+                        ...common?.altitude,
+                        action: common?.altitude?.action ?? "increase",
+                        depth: common?.altitude?.depth ?? 0
+                    }
+                }),
+                ...(options.toggle && {
+                    toggle: {
+                        ...common?.toggle,
+                        toggleType: common?.toggle?.toggleType ?? "next"
+                    }
+                }),
+                ...(options.freeze && {
+                    freeze: {
+                        ...common?.freeze,
+                        effect: common?.freeze?.effect ?? "frozen",
+                        unfreezeWhenTeleporting: common?.freeze?.unfreezeWhenTeleporting ?? true
+                    }
+                }),
+                ...(options.handitem && {
+                    handitem: {
+                        ...common?.handitem,
+                        handitem: common?.handitem?.handitem ?? 0
+                    }
+                }),
+                ...(options.log && {
+                    log: {
+                        ...common?.log,
+                        level: common?.log?.level ?? "INFO"
+                    }
+                }),
+                ...(options.clickConfiguration && {
+                    clickConfiguration: {
+                        ...common?.clickConfiguration,
+                        userBehaviour: common?.clickConfiguration?.userBehaviour ?? RoomClickUserConfiguration.DEFAULT_USER_CLICK_BEHAVIOUR,
+                        furnitureBehaviour: common?.clickConfiguration?.furnitureBehaviour ?? RoomClickFurnitureConfiguration.DEFAULT_FURNITURE_CLICK_BEHAVIOUR
+                    }
+                }),
+                ...(options.triggerFilter && {
+                    triggerFilter: {
+                        ...common?.triggerFilter,
+                        action: common?.triggerFilter?.action ?? "Wave",
+                        filter: common?.triggerFilter?.filter ?? false,
+                        filterId: common?.triggerFilter?.filterId ?? 1
+                    }
+                }),
+                ...(options.triggerState && {
+                    triggerState: {
+                        ...common?.triggerState,
+                        trigger: common?.triggerState?.trigger ?? "all"
+                    }
+                }),
+                ...(options.userSpecifier && {
+                    userSpecifier: {
+                        ...common?.userSpecifier,
+                        match: common?.userSpecifier?.match ?? "all",
+                        matchUser: common?.userSpecifier?.matchUser ?? ""
+                    }
+                })
+            },
+            ...(options.conditionFurniHasUsers && {
+                wiredConditionFurniHasUsers: {
+                    ...existing.wiredConditionFurniHasUsers,
+                    requireAllFurni: existing.wiredConditionFurniHasUsers?.requireAllFurni ?? false
+                }
+            })
+        });
+    });
 
-    const [selectionFurnitureIds, setSelectionFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
-    const [selectionFurnitureSource, setSelectionFurnitureSource] = useState(data.data.data?.common?.furnitureSelection?.furnitureSource ?? "list");
+    const updateCommonData = useCallback(<K extends keyof WiredCommonData>(
+        key: K,
+        update: (current: WiredCommonData[K] | undefined) => Partial<WiredCommonData[K]>
+    ) => {
+        setCustomData((current) => {
+            const commonData = current.common?.[key];
+
+            return UserFurnitureCustomData.create({
+                ...current,
+                common: {
+                    ...current.common,
+                    [key]: Object.assign({}, commonData, update(commonData))
+                }
+            });
+        });
+    }, []);
+
+    const updateCustomData = useCallback((update: (current: UserFurnitureCustomData) => UserFurnitureCustomData) => {
+        setCustomData((current) => UserFurnitureCustomData.create(update(current)));
+    }, []);
+
+    useEffect(() => {
+        if(options.figureConfiguration && !data.data.data?.common?.figureConfiguration) {
+            updateCommonData("figureConfiguration", () => user.figureConfiguration);
+        }
+    }, [data.data.data?.common?.figureConfiguration, options.figureConfiguration, user.figureConfiguration, updateCommonData]);
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
-            data: {
-                common: {
-                    ...(options.time && {
-                        time: {
-                            ...((options.time.seconds || options.time.milliseconds) && {
-                                seconds: timeSeconds
-                            }),
-                            ...(options.time.atSeconds && {
-                                atSeconds: timeAtSeconds
-                            })
-                        }
-                    }),
-                    ...(options.clock && {
-                        clock: {
-                            minute: clockMinute,
-                            second: clockSecond
-                        }
-                    }),
-                    ...(options.furnitureSelection && {
-                        furnitureSelection: {
-                            furnitureIds: selectionFurnitureIds,
-                            furnitureSource: selectionFurnitureSource
-                        }
-                    })
-                }
-            }
+            data: customData
         }));
 
         onClose();
-    }, [timeSeconds, clockMinute, clockSecond, selectionFurnitureIds, selectionFurnitureSource, data, onClose, room]);
+    }, [customData, data, onClose, room]);
+
+    const dialogContextValue: WiredConfigurationDialogContextValue = {
+        customData,
+        updateCommonData,
+        updateCustomData,
+        getTranslation,
+        getCarryItemTranslation,
+        furnitureType: data.furnitureData.type
+    };
 
     return (
-        <WiredDialog onClose={onClose}>
-            <WiredFurniture furniture={data.furnitureData}/>
+        <WiredConfigurationDialogContext.Provider value={dialogContextValue}>
+            <WiredDialog onClose={onClose}>
+                <WiredFurniture furniture={data.furnitureData}/>
 
-            <WiredDivider/>
+                <WiredDivider/>
 
-            {(options.clock !== undefined) && (
-                <>
-                    <WiredSection>
-                        <b>{clockMinute} {((clockMinute === 1)?("minute"):("minutes"))} elapsed</b>
-                        
-                        <WiredSlider value={clockMinute} onChange={setClockMinute} min={0} max={59} />
-                    </WiredSection>
+                <WiredDelaySection options={options.delay}/>
+                
+                <WiredUserSpecifierSection options={options.userSpecifier}/>
 
-                    <WiredDivider/>
+                <WiredTriggerStateSection options={options.triggerState}/>
 
-                    <WiredSection>
-                        <b>{clockSecond} {((clockSecond === 1)?("second"):("seconds"))} elapsed</b>
+                <WiredTriggerFilterSection options={options.triggerFilter}/>
 
-                        <WiredSlider value={clockSecond} onChange={setClockSecond} min={0} max={59} />
-                    </WiredSection>
+                <WiredBotSection options={options.bot}/>
 
-                    <WiredDivider/>
-                </>
-            )}
+                <WiredFigureConfigurationSection options={options.figureConfiguration}/>
 
-            {(options.time?.seconds) && (
-                <>
-                    <WiredSection>
-                        <b>{getTranslation("creator.set_the_time", { count: timeSeconds })}</b>
+                <WiredFurnitureStateSection options={options.furnitureState}/>
 
-                        <WiredSlider value={timeSeconds} onChange={setTimeSeconds} min={options.time?.seconds?.minimum ?? 0.5} max={options.time?.seconds?.maximum ?? 60}/>
-                    </WiredSection>
-                    
-                    <WiredDivider/>
-                </>
-            )}
+                <WiredMovementSection options={options.movement}/>
 
-            {(options.time?.milliseconds) && (
-                <>
-                    <WiredSection>
-                        <b>{getTranslation("creator.set_the_time_milliseconds", { count: Math.round(timeSeconds * 1000 * 10) / 10 })}</b>
+                <WiredDirectionSection options={options.direction}/>
 
-                        <WiredSlider value={timeSeconds * 1000} onChange={(value) => setTimeSeconds(value / 1000)} min={options.time.milliseconds.minimum ?? 100} max={options.time.milliseconds.maximum ?? 1000} step={options.time.milliseconds.step ?? 100}/>
+                <WiredAltitudeSection options={options.altitude}/>
 
-                        <div style={{ fontSize: 11 }}><i>{getTranslation("creator.limited_intervals")}</i></div>
-                    </WiredSection>
-                    
-                    <WiredDivider/>
-                </>
-            )}
+                <WiredToggleSection options={options.toggle}/>
 
-            {(options.time?.atSeconds) && (
-                <>
-                    <WiredSection>
-                        <b>{getTranslation("creator.set_time", { count: timeAtSeconds })}</b>
-        
-                        <WiredSlider value={timeAtSeconds} onChange={setTimeAtSeconds} min={options.time.atSeconds.minimum ?? 1} max={options.time.atSeconds.minimum ?? 600} />
-                    </WiredSection>
-                    <WiredDivider/>
-                </>
-            )}
+                <WiredFreezeSection options={options.freeze}/>
 
-            {(options.furnitureSelection) && (
-                <>
-                    <WiredFurniturePicker value={selectionFurnitureIds} onChange={setSelectionFurnitureIds} maxFurniture={options.furnitureSelection?.maxFurniture ?? 20}/>
+                <WiredHanditemSection options={options.handitem}/>
 
-                    <WiredDivider/>
+                <WiredLogSection options={options.log}/>
 
-                    <WiredFurnitureSource value={selectionFurnitureSource} onChange={setSelectionFurnitureSource} furnitureIds={selectionFurnitureIds} maxFurniture={options.furnitureSelection?.maxFurniture ?? 20}/>
+                <WiredClickConfigurationSection options={options.clickConfiguration}/>
 
-                    <WiredDivider/>
-                </>
-            )}
+                <WiredConditionFurniHasUsersSection options={options.conditionFurniHasUsers}/>
 
-            <WiredSection style={{ flexDirection: "row" }}>
-                <WiredButton onClick={handleApply}>{getTranslation("creator.apply")}</WiredButton>
-                <WiredButton onClick={onClose}>{getTranslation("creator.cancel")}</WiredButton>
-            </WiredSection>
-        </WiredDialog>
+                <WiredTeamSection options={options.team}/>
+
+                <WiredScoreSection options={options.score}/>
+
+                <WiredUserMessageOptionSection options={options.userMessage}/>
+
+                <WiredClockSection options={options.clock}/>
+
+                <WiredTimeSection options={options.time}/>
+
+                <WiredFurnitureSelectionSection options={options.furnitureSelection}/>
+
+                <WiredSection style={{ flexDirection: "row" }}>
+                    <WiredButton onClick={handleApply}>{getTranslation("creator.apply")}</WiredButton>
+                    <WiredButton onClick={onClose}>{getTranslation("creator.cancel")}</WiredButton>
+                </WiredSection>
+            </WiredDialog>
+        </WiredConfigurationDialogContext.Provider>
     );
 }

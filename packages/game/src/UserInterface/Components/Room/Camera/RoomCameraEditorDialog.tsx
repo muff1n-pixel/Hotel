@@ -385,6 +385,7 @@ export type RoomCameraEditorPreviewProps = {
 
 export function RoomCameraEditorPreview({ activeFilter, activeFrame, image, options, onOptionsChanged, onClose }: RoomCameraEditorPreviewProps) {
     const dialogs = useDialogs();
+    const [getTranslation] = useTranslation("room");
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
