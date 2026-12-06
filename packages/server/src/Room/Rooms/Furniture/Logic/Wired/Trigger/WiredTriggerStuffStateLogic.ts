@@ -16,15 +16,15 @@ export default class WiredTriggerStuffStateLogic extends WiredTriggerLogic {
             return false;
         }
 
-        if(this.roomFurniture.model.data?.wiredTriggerStuffState?.selection?.furnitureSource === "list" && this.roomFurniture.model.data?.wiredTriggerStuffState.selection?.furnitureIds.length) {
-            const index = this.roomFurniture.model.data.wiredTriggerStuffState.selection?.furnitureIds.indexOf(options.roomFurniture.model.id);
+        if(this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureSource === "list" && this.roomFurniture.model.data?.common?.furnitureSelection.furnitureIds.length) {
+            const index = this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds.indexOf(options.roomFurniture.model.id);
 
             if(index !== -1) {
-                if(this.roomFurniture.model.data.wiredTriggerStuffState.trigger === "all") {
+                if(this.roomFurniture.model.data.common?.triggerState?.trigger === "all") {
                     return true;
                 }
-                else if(this.roomFurniture.model.data.wiredTriggerStuffState.trigger === "state") {
-                    const expectedState = this.roomFurniture.model.data.wiredTriggerStuffState.furnitureTriggerStates.at(index);
+                else if(this.roomFurniture.model.data.common?.triggerState?.trigger === "state") {
+                    const expectedState = this.roomFurniture.model.data.common?.triggerState?.furnitureTriggerStates.at(index);
 
                     if(expectedState !== undefined) {
                         if(options.roomFurniture.model.animation === expectedState) {

@@ -16,8 +16,8 @@ export default function WiredActionJoinTeamDialog({ data, onClose }: RoomFurnitu
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [team, setTeam] = useState(data.data.data?.wiredActionJoinTeam?.team ?? "red");
-    const [game, setGame] = useState(data.data.data?.wiredActionJoinTeam?.game ?? "wired");
+    const [team, setTeam] = useState(data.data.data?.common?.team?.team ?? "red");
+    const [game, setGame] = useState(data.data.data?.common?.team?.game ?? "wired");
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -25,18 +25,9 @@ export default function WiredActionJoinTeamDialog({ data, onClose }: RoomFurnitu
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-
-                wiredActionJoinTeam: {
-                    team,
-                    game
-                }
-            }
+                    }, team: { team, game } } }
         }));
 
         onClose();

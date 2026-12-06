@@ -21,13 +21,9 @@ export default function WiredCommonDelayDialog({ data, onClose }: RoomFurnitureL
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-            }
+                    } } }
         }));
 
         onClose();

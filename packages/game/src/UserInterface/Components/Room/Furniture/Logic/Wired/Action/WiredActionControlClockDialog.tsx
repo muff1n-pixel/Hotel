@@ -17,9 +17,9 @@ export default function WiredActionControlClockDialog({ data, onClose }: RoomFur
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [action, setAction] = useState(data.data.data?.wiredActionControlClock?.action ?? "start");
+    const [action, setAction] = useState(data.data.data?.common?.clock?.action ?? "start");
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredActionControlClock?.furnitureIds ?? []);
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
     const handleApply = useCallback(() => {
@@ -30,19 +30,9 @@ export default function WiredActionControlClockDialog({ data, onClose }: RoomFur
         room.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-                
-                wiredActionControlClock: {
-                    action,
-
-                    furnitureIds
-                }
-            }
+                    }, clock: { action }, furnitureSelection: { furnitureIds } } }
         }));
 
         onClose();

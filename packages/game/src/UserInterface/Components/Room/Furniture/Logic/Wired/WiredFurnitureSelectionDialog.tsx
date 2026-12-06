@@ -22,19 +22,14 @@ export default function WiredFurnitureSelectionDialog({ data, onClose }: RoomFur
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredFurnitureSelection?.furnitureIds ?? []);
-    const [furnitureSource, setFurnitureSource] = useState(data.data.data?.wiredFurnitureSelection?.furnitureSource ?? "list");
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
+    const [furnitureSource, setFurnitureSource] = useState(data.data.data?.common?.furnitureSelection?.furnitureSource ?? "list");
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                wiredFurnitureSelection: {
-                    furnitureIds,
-                    furnitureSource
-                }
-            }
+            data: { common: { furnitureSelection: { furnitureIds, furnitureSource } } }
         }));
 
         onClose();

@@ -20,10 +20,10 @@ export default function WiredActionSetAltitudeDialog({ data, onClose }: RoomFurn
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [action, setAction] = useState(data.data.data?.wiredActionSetAltitude?.action ?? "increase");
-    const [depth, setDepth] = useState(data.data.data?.wiredActionSetAltitude?.depth ?? 0);
+    const [action, setAction] = useState(data.data.data?.common?.altitude?.action ?? "increase");
+    const [depth, setDepth] = useState(data.data.data?.common?.altitude?.depth ?? 0);
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredActionSetAltitude?.furnitureIds ?? []);
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
     const handleApply = useCallback(() => {
@@ -34,21 +34,9 @@ export default function WiredActionSetAltitudeDialog({ data, onClose }: RoomFurn
         room.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-                
-                wiredActionSetAltitude: {
-                    action,
-
-                    depth,
-
-                    furnitureIds
-                }
-            }
+                    }, altitude: { action, depth }, furnitureSelection: { furnitureIds } } }
         }));
 
         onClose();

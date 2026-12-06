@@ -9,7 +9,7 @@ export default class WiredActionFreezeLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionFreeze) {
+        if(!this.roomFurniture.model.data?.common?.freeze) {
             return;
         }
 
@@ -17,13 +17,13 @@ export default class WiredActionFreezeLogic extends WiredActionLogic {
             return;
         }
 
-        options.roomUser.setFrozen(true, this.getFrozenEffect(), this.roomFurniture.model.data.wiredActionFreeze.unfreezeWhenTeleporting);
+        options.roomUser.setFrozen(true, this.getFrozenEffect(), this.roomFurniture.model.data.common?.freeze.unfreezeWhenTeleporting);
 
         await this.setActive();
     }
 
     private getFrozenEffect() {
-        switch(this.roomFurniture.model.data?.wiredActionFreeze?.effect) {
+        switch(this.roomFurniture.model.data?.common?.freeze?.effect) {
             case "frozen":
                 return RoomUserFrozenEffect.FROZEN;
 

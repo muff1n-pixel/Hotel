@@ -17,8 +17,8 @@ export default function WiredActionBotFollowUserDialog({ data, onClose }: RoomFu
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [botName, setBotName] = useState(data.data.data?.wiredActionBotFollowUser?.botName ?? "");
-    const [stopFollowing, setStopFollowing] = useState(data.data.data?.wiredActionBotFollowUser?.stopFollowing ?? false);
+    const [botName, setBotName] = useState(data.data.data?.common?.bot?.botName ?? "");
+    const [stopFollowing, setStopFollowing] = useState(data.data.data?.common?.bot?.stopFollowing ?? false);
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -26,18 +26,9 @@ export default function WiredActionBotFollowUserDialog({ data, onClose }: RoomFu
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-
-                wiredActionBotFollowUser: {
-                    botName,
-                    stopFollowing
-                }
-            }
+                    }, bot: { botName, stopFollowing } } }
         }));
 
         onClose();

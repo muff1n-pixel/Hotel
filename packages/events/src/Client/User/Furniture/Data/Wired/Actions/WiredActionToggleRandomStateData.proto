@@ -1,5 +1,0 @@
-syntax = "proto3";
-
-message WiredActionToggleRandomStateData {
-    repeated string furniture_ids = 1;
-}

@@ -17,8 +17,8 @@ export default class WiredTriggerUserWalksOffFurnitureLogic extends WiredTrigger
             return false;
         }
 
-        if(this.roomFurniture.model.data?.wiredFurnitureSelection?.furnitureSource === "list" && this.roomFurniture.model.data?.wiredFurnitureSelection?.furnitureIds.length) {
-            if(this.roomFurniture.model.data.wiredFurnitureSelection.furnitureIds.includes(options.roomFurniture.model.id)) {
+        if(this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureSource === "list" && this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.length) {
+            if(this.roomFurniture.model.data.common?.furnitureSelection.furnitureIds.includes(options.roomFurniture.model.id)) {
                 return true;
             }
         }

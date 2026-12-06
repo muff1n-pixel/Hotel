@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+message WiredCommonUserMessageData {
+    string message = 1;
+    string type = 2;
+    bool hide_message = 3;
+    bool only_room_owner = 4;
+    bool shout = 5;
+    bool whisper = 6;
+}

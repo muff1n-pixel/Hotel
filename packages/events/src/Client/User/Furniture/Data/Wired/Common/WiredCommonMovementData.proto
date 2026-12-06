@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-message WiredActionMoveRotateUserData {
+message WiredCommonMovementData {
     string movement = 1;
     string rotation = 2;
 }

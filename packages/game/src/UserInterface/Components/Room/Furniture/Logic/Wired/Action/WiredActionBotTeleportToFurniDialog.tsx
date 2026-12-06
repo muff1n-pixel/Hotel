@@ -17,7 +17,7 @@ export default function WiredActionBotTeleportToFurniDialog({ data, onClose }: R
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [botName, setBotName] = useState(data.data.data?.wiredActionBotTeleportToFurni?.botName ?? "");
+    const [botName, setBotName] = useState(data.data.data?.common?.bot?.botName ?? "");
 
     const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
@@ -26,21 +26,11 @@ export default function WiredActionBotTeleportToFurniDialog({ data, onClose }: R
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    },
-
-                    furnitureSelection: {
+                    }, furnitureSelection: {
                         furnitureIds
-                    }
-                },
-
-                wiredActionBotTeleportToFurni: {
-                    botName,
-                }
-            }
+                    }, bot: { botName } } }
         }));
 
         onClose();

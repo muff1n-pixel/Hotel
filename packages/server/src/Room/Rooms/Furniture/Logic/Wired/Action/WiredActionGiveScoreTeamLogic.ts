@@ -11,7 +11,7 @@ export default class WiredActionGiveScoreTeamLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionGiveScoreTeam) {
+        if(!this.roomFurniture.model.data?.common?.score) {
             return;
         }
 
@@ -27,18 +27,18 @@ export default class WiredActionGiveScoreTeamLogic extends WiredActionLogic {
             return;
         }
 
-        if(this.roomFurniture.model.data.wiredActionGiveScoreTeam.action === "add") {
-            game.giveTeamScore(this.roomFurniture.model.data.wiredActionGiveScoreTeam.team, this.roomFurniture.model.data.wiredActionGiveScoreTeam.score);
+        if(this.roomFurniture.model.data.common?.score.action === "add") {
+            game.giveTeamScore(this.roomFurniture.model.data.common?.team?.team ?? "any", this.roomFurniture.model.data.common?.score?.score ?? 0);
         }
-        else if(this.roomFurniture.model.data.wiredActionGiveScoreTeam.action === "remove") {
-            game.removeTeamScore(this.roomFurniture.model.data.wiredActionGiveScoreTeam.team, this.roomFurniture.model.data.wiredActionGiveScoreTeam.score);
+        else if(this.roomFurniture.model.data.common?.score.action === "remove") {
+            game.removeTeamScore(this.roomFurniture.model.data.common?.team?.team ?? "any", this.roomFurniture.model.data.common?.score?.score ?? 0);
         }
 
         await this.setActive();
     }
     
     private getGameConstructor(): RoomGameConstructor | null {
-        switch(this.roomFurniture.model.data?.wiredActionJoinTeam?.game) {
+        switch(this.roomFurniture.model.data?.common?.team?.game) {
             case "battle_banzai":
                 return RoomBattleBanzaiGame;
 

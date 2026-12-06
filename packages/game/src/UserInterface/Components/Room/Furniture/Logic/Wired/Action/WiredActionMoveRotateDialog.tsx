@@ -18,30 +18,19 @@ export default function WiredActionMoveRotateDialog({ data, onClose }: RoomFurni
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [movement, setMovement] = useState(data.data.data?.wiredActionMoveRotate?.movement ?? "none");
-    const [rotation, setRotation] = useState(data.data.data?.wiredActionMoveRotate?.rotation ?? "none");
+    const [movement, setMovement] = useState(data.data.data?.common?.movement?.movement ?? "none");
+    const [rotation, setRotation] = useState(data.data.data?.common?.movement?.rotation ?? "none");
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredActionMoveRotate?.furnitureIds ?? []);
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-                
-                wiredActionMoveRotate: {
-                    movement,
-                    rotation,
-                    
-                    furnitureIds
-                }
-            }
+                    }, movement: { movement, rotation }, furnitureSelection: { furnitureIds } } }
         }));
 
         onClose();

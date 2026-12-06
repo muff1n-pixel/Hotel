@@ -27,17 +27,11 @@ export default function WiredConditionFurniHasUsersDialog({ data, onClose }: Roo
         room.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    furnitureSelection: {
+            data: { common: { furnitureSelection: {
                         furnitureIds
-                    }
-                },
-
-                wiredConditionFurniHasUsers: {
+                    } }, wiredConditionFurniHasUsers: {
                     requireAllFurni
-                }
-            }
+                } }
         }));
 
         onClose();

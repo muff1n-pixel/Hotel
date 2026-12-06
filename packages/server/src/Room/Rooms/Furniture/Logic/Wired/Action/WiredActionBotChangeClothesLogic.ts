@@ -9,7 +9,7 @@ export default class WiredActionBotChangeClothesLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionBotChangeClothes) {
+        if(!this.roomFurniture.model.data?.common?.bot) {
             return;
         }
 
@@ -19,14 +19,14 @@ export default class WiredActionBotChangeClothesLogic extends WiredActionLogic {
 
         await this.setActive();
 
-        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.wiredActionBotChangeClothes?.botName?.toLowerCase());
+        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.common?.bot?.botName?.toLowerCase());
 
         if(!bot) {
             return;
         }
 
         await bot.model.update({
-            figureConfiguration: this.roomFurniture.model.data.wiredActionBotChangeClothes.figureConfiguration
+            figureConfiguration: this.roomFurniture.model.data.common?.figureConfiguration
         });
 
         bot.room.sendProtobuff(RoomBotsData, RoomBotsData.fromJSON({

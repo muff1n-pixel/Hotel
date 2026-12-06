@@ -1,6 +1,0 @@
-syntax = "proto3";
-
-message WiredActionControlClockData {
-    repeated string furniture_ids = 1;
-    string action = 3;
-}

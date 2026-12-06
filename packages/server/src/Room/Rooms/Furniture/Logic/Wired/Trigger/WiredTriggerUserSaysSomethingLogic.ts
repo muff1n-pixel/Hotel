@@ -14,7 +14,7 @@ export default class WiredTriggerUserSaysSomethingLogic extends WiredTriggerLogi
             this.handleExecution({ roomUser }, message);
             
             return {
-                blockUserChat: this.roomFurniture.model.data?.wiredTriggerUserSaysSomething?.hideMessage === true
+                blockUserChat: this.roomFurniture.model.data?.common?.userMessage?.hideMessage === true
             };
         }
 
@@ -34,7 +34,7 @@ export default class WiredTriggerUserSaysSomethingLogic extends WiredTriggerLogi
             return false;
         }
 
-        if(this.roomFurniture.model.data.wiredTriggerUserSaysSomething?.onlyRoomOwner) {
+        if(this.roomFurniture.model.data.common?.userMessage?.onlyRoomOwner) {
             if(options.roomUser.user.model.id !== options.roomUser.room.model.owner.id) {
                 return false;
             }
@@ -48,12 +48,12 @@ export default class WiredTriggerUserSaysSomethingLogic extends WiredTriggerLogi
     }
 
     private isMessageMatched(message: string) {
-        switch(this.roomFurniture.model.data?.wiredTriggerUserSaysSomething?.type) {
+        switch(this.roomFurniture.model.data?.common?.userMessage?.type) {
             case "keyword":
-                return this.roomFurniture.model.data.wiredTriggerUserSaysSomething?.message.length && message.toLowerCase().includes(this.roomFurniture.model.data.wiredTriggerUserSaysSomething?.message.toLowerCase());
+                return this.roomFurniture.model.data.common?.userMessage?.message.length && message.toLowerCase().includes(this.roomFurniture.model.data.common?.userMessage?.message.toLowerCase());
 
             case "match":
-                return this.roomFurniture.model.data.wiredTriggerUserSaysSomething?.message.length && message.toLowerCase() === this.roomFurniture.model.data.wiredTriggerUserSaysSomething?.message.toLowerCase();
+                return this.roomFurniture.model.data.common?.userMessage?.message.length && message.toLowerCase() === this.roomFurniture.model.data.common?.userMessage?.message.toLowerCase();
 
             case "match_all":
                 return true;

@@ -17,8 +17,8 @@ export default function WiredActionLogDialog({ data, onClose }: RoomFurnitureLog
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [level, setLevel] = useState(data.data.data?.wiredActionLog?.level ?? "INFO");
-    const [message, setMessage] = useState(data.data.data?.wiredActionLog?.message ?? "");
+    const [level, setLevel] = useState(data.data.data?.common?.log?.level ?? "INFO");
+    const [message, setMessage] = useState(data.data.data?.common?.userMessage?.message ?? "");
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -26,18 +26,9 @@ export default function WiredActionLogDialog({ data, onClose }: RoomFurnitureLog
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-
-                wiredActionLog: {
-                    level,
-                    message
-                }
-            }
+                    }, log: { level }, userMessage: { message } } }
         }));
 
         onClose();

@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-message WiredActionGiveScoreData {
+message WiredCommonScoreData {
     uint32 score = 1;
     string action = 2;
 }

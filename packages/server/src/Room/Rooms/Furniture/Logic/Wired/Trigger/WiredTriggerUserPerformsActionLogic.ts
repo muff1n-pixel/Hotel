@@ -20,9 +20,9 @@ export default class WiredTriggerUserPerformsActionLogic extends WiredTriggerLog
         const actionName = actionId.split('.')[0];
         const actionNumber = actionId.split('.')[1];
 
-        if(this.roomFurniture.model.data?.wiredTriggerUserPerformsAction?.action === actionName) {
-            if(this.roomFurniture.model.data?.wiredTriggerUserPerformsAction?.filter && ["Dance", "Sign"].includes(this.roomFurniture.model.data.wiredTriggerUserPerformsAction?.action)) {
-                if(actionNumber && parseInt(actionNumber) === this.roomFurniture.model.data.wiredTriggerUserPerformsAction?.filterId) {
+        if(this.roomFurniture.model.data?.common?.triggerFilter?.action === actionName) {
+            if(this.roomFurniture.model.data?.common?.triggerFilter?.filter && ["Dance", "Sign"].includes(this.roomFurniture.model.data.common?.triggerFilter?.action)) {
+                if(actionNumber && parseInt(actionNumber) === this.roomFurniture.model.data.common?.triggerFilter?.filterId) {
                     return true;
                 }
             }

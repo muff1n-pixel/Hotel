@@ -21,17 +21,13 @@ export default function WiredTriggerPeriodicallyLongDialog({ data, onClose }: Ro
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [seconds, setSeconds] = useState(data.data.data?.wiredTriggerPeriodically?.seconds ?? 5);
+    const [seconds, setSeconds] = useState(data.data.data?.common?.time?.seconds ?? 5);
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                wiredTriggerPeriodically: {
-                    seconds
-                }
-            }
+            data: { common: { time: { seconds } } }
         }));
 
         onClose();

@@ -1,7 +1,0 @@
-syntax = "proto3";
-
-message WiredActionToggleStateData {
-    repeated string furniture_ids = 1;
-
-    string toggle_type = 3;
-}

@@ -23,22 +23,15 @@ export default function WiredTriggerSaysSomethingDialog({ data, onClose }: RoomF
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [type, setType] = useState(data.data.data?.wiredTriggerUserSaysSomething?.type ?? "match");
-    const [message, setMessage] = useState(data.data.data?.wiredTriggerUserSaysSomething?.message ?? "");
-    const [hideMessage, setHideMessage] = useState(data.data.data?.wiredTriggerUserSaysSomething?.hideMessage ?? true);
-    const [onlyRoomOwner, setOnlyRoomOwner] = useState(data.data.data?.wiredTriggerUserSaysSomething?.onlyRoomOwner ?? false);
+    const [type, setType] = useState(data.data.data?.common?.userMessage?.type ?? "match");
+    const [message, setMessage] = useState(data.data.data?.common?.userMessage?.message ?? "");
+    const [hideMessage, setHideMessage] = useState(data.data.data?.common?.userMessage?.hideMessage ?? true);
+    const [onlyRoomOwner, setOnlyRoomOwner] = useState(data.data.data?.common?.userMessage?.onlyRoomOwner ?? false);
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
-            data: {
-                wiredTriggerUserSaysSomething: {
-                    type,
-                    message,
-                    hideMessage,
-                    onlyRoomOwner
-                }
-            }
+            data: { common: { userMessage: { type, message, hideMessage, onlyRoomOwner } } }
         }));
 
         onClose();

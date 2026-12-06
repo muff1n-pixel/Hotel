@@ -16,8 +16,8 @@ export default function WiredTriggerScoreAchievedDialog({ data, onClose }: RoomF
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [team, setTeam] = useState(data.data.data?.wiredTriggerScoreAchieved?.team ?? "any");
-    const [score, setScore] = useState(data.data.data?.wiredTriggerScoreAchieved?.score ?? 1);
+    const [team, setTeam] = useState(data.data.data?.common?.team?.team ?? "any");
+    const [score, setScore] = useState(data.data.data?.common?.score?.score ?? 1);
 
     const handleApply = useCallback(() => {
         if(!room) {
@@ -27,12 +27,7 @@ export default function WiredTriggerScoreAchievedDialog({ data, onClose }: RoomF
         room.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                wiredTriggerScoreAchieved: {
-                    team,
-                    score
-                }
-            }
+            data: { common: { team: { team }, score: { score } } }
         }));
 
         onClose();

@@ -9,13 +9,13 @@ export default class WiredActionSetAltitudeLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionSetAltitude) {
+        if(!this.roomFurniture.model.data?.common?.altitude) {
             return;
         }
 
         let executed = false;
 
-        for(const furnitureId of this.roomFurniture.model.data.wiredActionSetAltitude.furnitureIds) {
+        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds ?? []) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
 
             if(!roomFurniture) {
@@ -26,21 +26,21 @@ export default class WiredActionSetAltitudeLogic extends WiredActionLogic {
 
             let depth = roomFurniture.model.position.depth;
 
-            switch(this.roomFurniture.model.data.wiredActionSetAltitude.action) {
+            switch(this.roomFurniture.model.data.common?.altitude.action) {
                 case "increase": {
-                    depth += this.roomFurniture.model.data.wiredActionSetAltitude.depth;
+                    depth += this.roomFurniture.model.data.common?.altitude.depth;
                     
                     break;
                 }
 
                 case "decrease": {
-                    depth -= this.roomFurniture.model.data.wiredActionSetAltitude.depth;
+                    depth -= this.roomFurniture.model.data.common?.altitude.depth;
                     
                     break;
                 }
 
                 case "set": {
-                    depth = this.roomFurniture.model.data.wiredActionSetAltitude.depth;
+                    depth = this.roomFurniture.model.data.common?.altitude.depth;
                     
                     break;
                 }

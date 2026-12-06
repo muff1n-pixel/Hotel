@@ -9,7 +9,7 @@ export default class WiredActionBotTeleportToFurniLogic extends WiredActionLogic
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionBotTeleportToFurni) {
+        if(!this.roomFurniture.model.data?.common?.bot) {
             return;
         }
 
@@ -19,7 +19,7 @@ export default class WiredActionBotTeleportToFurniLogic extends WiredActionLogic
 
         await this.setActive();
 
-        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.wiredActionBotTeleportToFurni?.botName?.toLowerCase());
+        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.common?.bot?.botName?.toLowerCase());
 
         if(!bot) {
             return;

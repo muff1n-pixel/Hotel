@@ -23,10 +23,10 @@ export default function WiredTriggerStuffStateDialog({ data, onClose }: RoomFurn
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [trigger, setTrigger] = useState(data.data.data?.wiredTriggerStuffState?.trigger ?? "all");
+    const [trigger, setTrigger] = useState(data.data.data?.common?.triggerState?.trigger ?? "all");
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredTriggerStuffState?.selection?.furnitureIds ?? []);
-    const [furnitureSource, setFurnitureSource] = useState(data.data.data?.wiredTriggerStuffState?.selection?.furnitureSource ?? "list");
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
+    const [furnitureSource, setFurnitureSource] = useState(data.data.data?.common?.furnitureSelection?.furnitureSource ?? "list");
 
     const handleApply = useCallback(() => {
         if(!room) {
@@ -43,14 +43,15 @@ export default function WiredTriggerStuffStateDialog({ data, onClose }: RoomFurn
             id: data.data.id,
 
             data: {
-                wiredTriggerStuffState: {
-                    selection: {
+                common: {
+                    triggerState: {
+                        trigger,
+                        furnitureTriggerStates
+                    },
+                    furnitureSelection: {
                         furnitureIds,
                         furnitureSource
-                    },
-
-                    trigger,
-                    furnitureTriggerStates
+                    }
                 }
             }
         }));

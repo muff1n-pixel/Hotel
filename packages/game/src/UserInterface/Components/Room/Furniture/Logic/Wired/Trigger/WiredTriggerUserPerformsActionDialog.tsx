@@ -22,21 +22,15 @@ export default function WiredTriggerUserPerformsActionDialog({ data, onClose }: 
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [action, setAction] = useState(data.data.data?.wiredTriggerUserPerformsAction?.action ?? "Wave");
-    const [filter, setFilter] = useState(data.data.data?.wiredTriggerUserPerformsAction?.filter ?? false);
-    const [filterId, setFilterId] = useState(data.data.data?.wiredTriggerUserPerformsAction?.filterId ?? 1);
+    const [action, setAction] = useState(data.data.data?.common?.triggerFilter?.action ?? "Wave");
+    const [filter, setFilter] = useState(data.data.data?.common?.triggerFilter?.filter ?? false);
+    const [filterId, setFilterId] = useState(data.data.data?.common?.triggerFilter?.filterId ?? 1);
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                wiredTriggerUserPerformsAction: {
-                    action,
-                    filter,
-                    filterId
-                }
-            }
+            data: { common: { triggerFilter: { action, filter, filterId } } }
         }));
 
         onClose();

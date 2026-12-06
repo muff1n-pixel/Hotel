@@ -17,28 +17,18 @@ export default function WiredActionToggleStateDialog({ data, onClose }: RoomFurn
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [toggleType, setToggleType] = useState(data.data.data?.wiredActionToggleState?.toggleType ?? "next");
+    const [toggleType, setToggleType] = useState(data.data.data?.common?.toggle?.toggleType ?? "next");
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredActionToggleState?.furnitureIds ?? []);
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-
-                wiredActionToggleState: {
-                    toggleType,
-                    
-                    furnitureIds
-                }
-            }
+                    }, toggle: { toggleType }, furnitureSelection: { furnitureIds } } }
         }));
 
         onClose();

@@ -10,7 +10,7 @@ export default class WiredActionShowMessageLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(this.roomFurniture.model.data?.wiredActionShowMessage?.message.length) {
+        if(this.roomFurniture.model.data?.common?.userMessage?.message.length) {
             const roomUsers = this.getRoomUsersForMessage(options?.roomUser?.user.model.id);
 
             if(!roomUsers.length) {
@@ -27,7 +27,7 @@ export default class WiredActionShowMessageLogic extends WiredActionLogic {
                         }
                     },
 
-                    message: this.roomFurniture.model.data.wiredActionShowMessage.message,
+                    message: this.roomFurniture.model.data.common.userMessage.message,
                     roomChatStyleId: "notification",
                     options: {
                         hideUsername: true

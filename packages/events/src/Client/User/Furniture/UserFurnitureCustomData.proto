@@ -20,57 +20,54 @@ import "Client/User/Furniture/Data/UserFurnitureGiftData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonDelayData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonFurniSelectionData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonFurniStateData.proto";
-
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionShowMessageData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionTeleportToFurnitureData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionToggleStateData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionMoveRotateData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionMoveRotateUserData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionToggleRandomStateData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionCallStacksData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionControlClockData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionAdjustClockData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionSetAltitudeData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionMoveToDirectionData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionMoveFurniToFurniData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionMoveFurniToUserData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionJoinTeamData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionGiveScoreData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionGiveScoreTeamData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionFreezeData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionClickConfigurationData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionKickUserData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionGiveHanditemData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionBotMoveToFurniData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionBotTeleportToFurniData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionBotTalkData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionBotTalkToUserData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionBotFollowUserData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionBotChangeClothesData.proto";
-import "Client/User/Furniture/Data/Wired/Actions/WiredActionLogData.proto";
-
-import "Client/User/Furniture/Data/Wired/Triggers/WiredTriggerPeriodicallyData.proto";
-import "Client/User/Furniture/Data/Wired/Triggers/WiredTriggerStuffStateData.proto";
-import "Client/User/Furniture/Data/Wired/Triggers/WiredTriggerUserPerformsActionData.proto";
-import "Client/User/Furniture/Data/Wired/Triggers/WiredTriggerUserSaysSomethingData.proto";
-import "Client/User/Furniture/Data/Wired/Triggers/WiredTriggerClockCounterData.proto";
-import "Client/User/Furniture/Data/Wired/Triggers/WiredTriggerAtSetTimeData.proto";
-import "Client/User/Furniture/Data/Wired/Triggers/WiredTriggerScoreAchievedData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonUserMessageData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonBotData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonMovementData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonDirectionData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonClockData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonScoreData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTeamData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonAltitudeData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonToggleData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonFreezeData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonHanditemData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonLogData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonClickConfigurationData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTimeData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggerFilterData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggerStateData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonUserSpecifierData.proto";
 
 import "Client/User/Furniture/Data/Wired/Conditions/WiredConditionFurniHasUsersData.proto";
-
-import "Client/User/Furniture/Data/Wired/WiredFurnitureSelectionData.proto";
-import "Client/User/Furniture/Data/Wired/WiredUserSpecifierData.proto";
 
 message UserFurnitureCustomData {
     message UserFurnitreCustomCommonData {
         WiredCommonDelayData delay = 1;
         WiredCommonFurniSelectionData furniture_selection = 2;
         WiredCommonFurniStateData furniture_state = 3;
+
+        WiredCommonUserMessageData user_message = 7;
         
         FigureConfigurationData figure_configuration = 4;
         FigureConfigurationData male_figure_configuration = 5;
         FigureConfigurationData female_figure_configuration = 6;
+
+        WiredCommonBotData bot = 8;
+        WiredCommonMovementData movement = 9;
+        WiredCommonDirectionData direction = 10;
+        WiredCommonClockData clock = 11;
+        WiredCommonScoreData score = 12;
+        WiredCommonTeamData team = 13;
+        WiredCommonAltitudeData altitude = 14;
+        WiredCommonToggleData toggle = 15;
+        WiredCommonFreezeData freeze = 16;
+        WiredCommonHanditemData handitem = 17;
+        WiredCommonLogData log = 18;
+        WiredCommonClickConfigurationData click_configuration = 19;
+        WiredCommonTimeData time = 20;
+        WiredCommonTriggerFilterData trigger_filter = 21;
+        WiredCommonTriggerStateData trigger_state = 22;
+        WiredCommonUserSpecifierData user_specifier = 23;
     }
 
     UserFurnitreCustomCommonData common = 100;
@@ -83,46 +80,7 @@ message UserFurnitureCustomData {
         UserFurnitureTrophyData trophy = 5;
         UserFurnitureGiftData gift = 52;
 
-        WiredActionShowMessageData wired_action_show_message = 6;
-        WiredActionTeleportToFurnitureData wired_action_teleport_to_furniture = 7;
-        WiredActionToggleStateData wired_action_toggle_state = 24;
-        WiredActionMoveRotateData wired_action_move_rotate = 25;
-        WiredActionMoveRotateUserData wired_action_move_rotate_user = 26;
-        WiredActionToggleRandomStateData wired_action_toggle_random_state = 28;
-        WiredActionCallStacksData wired_action_call_stacks = 29;
-        WiredActionControlClockData wired_action_control_clock = 30;
-        WiredActionAdjustClockData wired_action_adjust_clock = 31;
-        WiredActionSetAltitudeData wired_action_set_altitude = 32;
-        WiredActionMoveToDirectionData wired_action_move_to_direction = 33;
-        WiredActionMoveFurniToFurniData wired_action_move_furni_to_furni = 34;
-        WiredActionMoveFurniToUserData wired_action_move_furni_to_user = 35;
-        WiredActionJoinTeamData wired_action_join_team = 36;
-        WiredActionGiveScoreData wired_action_give_score = 37;
-        WiredActionGiveScoreTeamData wired_action_give_score_team = 38;
-        WiredActionFreezeData wired_action_freeze = 39;
-        WiredActionClickConfigurationData wired_action_click_configuration = 40;
-        WiredActionKickUserData wired_action_kick_user = 41;
-        WiredActionGiveHanditemData wired_action_give_handitem = 42;
-        WiredActionBotMoveToFurniData wired_action_bot_move_to_furni = 43;
-        WiredActionBotTeleportToFurniData wired_action_bot_teleport_to_furni = 44;
-        WiredActionBotTalkData wired_action_bot_talk = 45;
-        WiredActionBotTalkToUserData wired_action_bot_talk_to_user = 46;
-        WiredActionBotFollowUserData wired_action_bot_follow_user = 47;
-        WiredActionBotChangeClothesData wired_action_bot_change_clothes = 48;
-        WiredActionLogData wired_action_log = 51;
-
-        WiredTriggerPeriodicallyData wired_trigger_periodically = 8;
-        WiredTriggerStuffStateData wired_trigger_stuff_state = 9;
-        WiredTriggerUserPerformsActionData wired_trigger_user_performs_action = 10;
-        WiredTriggerUserSaysSomethingData wired_trigger_user_says_something = 11;
-        WiredTriggerClockCounterData wired_trigger_clock_counter = 21;
-        WiredTriggerAtSetTimeData wired_trigger_at_set_time = 22;
-        WiredTriggerScoreAchievedData wired_trigger_score_achieved = 23;
-
         WiredConditionFurniHasUsersData wired_condition_furni_has_users = 49;
-
-        WiredFurnitureSelectionData wired_furniture_selection = 12;
-        WiredUserSpecifierData wired_user_specifier = 13;
 
         UserFurnitureTeleportData teleport = 14;
         UserFurnitureCrackableData crackable = 15;

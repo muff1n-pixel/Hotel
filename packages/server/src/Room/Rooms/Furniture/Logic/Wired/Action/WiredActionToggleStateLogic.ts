@@ -14,14 +14,16 @@ export default class WiredActionToggleStateLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionToggleState) {
+        if(!this.roomFurniture.model.data?.common?.toggle) {
             return;
         }
 
-        const availableFurnitures = this.roomFurniture.room.furnitures.filter((furniture) => this.roomFurniture.model.data?.wiredActionToggleState?.furnitureIds.includes(furniture.model.id));
+        const availableFurnitures = this.roomFurniture.room.furnitures.filter((furniture) =>
+            this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.includes(furniture.model.id)
+        );
 
         for(const furniture of availableFurnitures) {
-            const nextAnimation = (this.roomFurniture.model.data.wiredActionToggleState.toggleType === "next")?(furniture.getNextAnimation()):(furniture.getPreviousAnimation());
+            const nextAnimation = (this.roomFurniture.model.data.common?.toggle.toggleType === "next")?(furniture.getNextAnimation()):(furniture.getPreviousAnimation());
 
             if(nextAnimation !== null) {
                 furniture.setAnimation(nextAnimation);

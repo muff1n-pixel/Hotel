@@ -18,8 +18,8 @@ export default function WiredActionMoveFurniToFurniDialog({ data, onClose }: Roo
 
     const [currentFurniPicker, setCurrentFurniPicker] = useState("primary");
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredActionMoveFurniToFurni?.furnitureIds ?? []);
-    const [targetFurnitureIds, setTargetFurnitureIds] = useState(data.data.data?.wiredActionMoveFurniToFurni?.targetFurnitureIds ?? []);
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
+    const [targetFurnitureIds, setTargetFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.targetFurnitureIds ?? []);
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -27,18 +27,9 @@ export default function WiredActionMoveFurniToFurniDialog({ data, onClose }: Roo
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-                
-                wiredActionMoveFurniToFurni: {
-                    furnitureIds,
-                    targetFurnitureIds
-                }
-            }
+                    }, furnitureSelection: { furnitureIds, targetFurnitureIds } } }
         }));
 
         onClose();

@@ -37,7 +37,7 @@ export default class WiredActionKickUserLogic extends WiredActionLogic {
         options.roomUser.disconnect();
 
         options.roomUser.user.sendProtobuff(HotelAlertData, HotelAlertData.create({
-            message: "You were kicked by a Wired Action: " + (this.roomFurniture.model.data?.wiredActionKickUser?.message ?? "No message provided."),
+            message: "You were kicked by a Wired Action: " + (this.roomFurniture.model.data?.common?.userMessage?.message ?? "No message provided."),
         }));
     }
 }

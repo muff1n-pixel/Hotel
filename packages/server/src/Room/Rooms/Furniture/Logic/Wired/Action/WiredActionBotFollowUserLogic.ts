@@ -8,7 +8,7 @@ export default class WiredActionBotFollowUserLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionBotFollowUser) {
+        if(!this.roomFurniture.model.data?.common?.bot) {
             return;
         }
 
@@ -18,13 +18,13 @@ export default class WiredActionBotFollowUserLogic extends WiredActionLogic {
 
         await this.setActive();
 
-        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.wiredActionBotFollowUser?.botName?.toLowerCase());
+        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.common?.bot?.botName?.toLowerCase());
 
         if(!bot) {
             return;
         }
 
-        if(this.roomFurniture.model.data.wiredActionBotFollowUser.stopFollowing) {
+        if(this.roomFurniture.model.data.common?.bot.stopFollowing) {
             bot.stopFollowingUser(options.roomUser);
         }
         else {

@@ -1,6 +1,0 @@
-syntax = "proto3";
-
-message WiredActionLogData {
-    string level = 1;
-    string message = 2;
-}

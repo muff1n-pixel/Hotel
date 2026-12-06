@@ -1,8 +1,0 @@
-syntax = "proto3";
-
-message WiredActionMoveRotateData {
-    repeated string furniture_ids = 1;
-
-    string movement = 3;
-    string rotation = 4;
-}

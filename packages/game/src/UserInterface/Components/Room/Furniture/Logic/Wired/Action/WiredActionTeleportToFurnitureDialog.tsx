@@ -22,24 +22,16 @@ export default function WiredActionTeleportToFurnitureDialog({ data, onClose }: 
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredActionTeleportToFurniture?.furnitureIds ?? []);
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-                
-                wiredActionTeleportToFurniture: {
-                    furnitureIds,
-                }
-            }
+                    }, furnitureSelection: { furnitureIds } } }
         }));
 
         onClose();

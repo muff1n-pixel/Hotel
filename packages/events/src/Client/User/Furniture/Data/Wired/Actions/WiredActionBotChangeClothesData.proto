@@ -1,8 +1,0 @@
-syntax = "proto3";
-
-import "Client/Figure/FigureConfigurationData.proto";
-
-message WiredActionBotChangeClothesData {
-    string bot_name = 1;
-    FigureConfigurationData figure_configuration = 2;
-}

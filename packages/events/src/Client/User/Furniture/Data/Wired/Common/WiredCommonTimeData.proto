@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message WiredCommonTimeData {
+    float seconds = 1;
+    uint32 at_seconds = 2;
+}

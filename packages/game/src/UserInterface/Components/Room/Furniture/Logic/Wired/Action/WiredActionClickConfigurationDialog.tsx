@@ -17,8 +17,8 @@ export default function WiredActionClickConfigurationDialog({ data, onClose }: R
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [userBehaviour, setUserBehaviour] = useState(data.data.data?.wiredActionClickConfiguration?.userBehaviour ?? RoomClickUserConfiguration.DEFAULT_USER_CLICK_BEHAVIOUR);
-    const [furnitureBehaviour, setFurnitureBehaviour] = useState(data.data.data?.wiredActionClickConfiguration?.furnitureBehaviour ?? RoomClickFurnitureConfiguration.DEFAULT_FURNITURE_CLICK_BEHAVIOUR);
+    const [userBehaviour, setUserBehaviour] = useState(data.data.data?.common?.clickConfiguration?.userBehaviour ?? RoomClickUserConfiguration.DEFAULT_USER_CLICK_BEHAVIOUR);
+    const [furnitureBehaviour, setFurnitureBehaviour] = useState(data.data.data?.common?.clickConfiguration?.furnitureBehaviour ?? RoomClickFurnitureConfiguration.DEFAULT_FURNITURE_CLICK_BEHAVIOUR);
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -26,18 +26,9 @@ export default function WiredActionClickConfigurationDialog({ data, onClose }: R
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    },
-                },
-
-                wiredActionClickConfiguration: {
-                    userBehaviour,
-                    furnitureBehaviour
-                }
-            }
+                    }, clickConfiguration: { userBehaviour, furnitureBehaviour } } }
         }));
 
         onClose();

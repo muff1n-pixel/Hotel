@@ -1,0 +1,5 @@
+syntax = "proto3";
+
+message WiredCommonHanditemData {
+    uint32 handitem = 1;
+}

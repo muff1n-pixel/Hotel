@@ -16,8 +16,8 @@ export default function WiredActionMoveRotateUserDialog({ data, onClose }: RoomF
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [movement, setMovement] = useState(data.data.data?.wiredActionMoveRotateUser?.movement ?? "none");
-    const [rotation, setRotation] = useState(data.data.data?.wiredActionMoveRotateUser?.rotation ?? "none");
+    const [movement, setMovement] = useState(data.data.data?.common?.movement?.movement ?? "none");
+    const [rotation, setRotation] = useState(data.data.data?.common?.movement?.rotation ?? "none");
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -25,18 +25,9 @@ export default function WiredActionMoveRotateUserDialog({ data, onClose }: RoomF
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-                
-                wiredActionMoveRotateUser: {
-                    movement,
-                    rotation,
-                }
-            }
+                    }, movement: { movement, rotation } } }
         }));
 
         onClose();

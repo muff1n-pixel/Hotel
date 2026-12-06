@@ -17,8 +17,8 @@ export default function WiredActionFreezeDialog({ data, onClose }: RoomFurniture
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [effect, setEffect] = useState(data.data.data?.wiredActionFreeze?.effect ?? "frozen");
-    const [unfreezeWhenTeleporting, setUnfreezeWhenTeleporting] = useState(data.data.data?.wiredActionFreeze?.unfreezeWhenTeleporting ?? true);
+    const [effect, setEffect] = useState(data.data.data?.common?.freeze?.effect ?? "frozen");
+    const [unfreezeWhenTeleporting, setUnfreezeWhenTeleporting] = useState(data.data.data?.common?.freeze?.unfreezeWhenTeleporting ?? true);
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -26,18 +26,9 @@ export default function WiredActionFreezeDialog({ data, onClose }: RoomFurniture
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-
-                wiredActionFreeze: {
-                    effect,
-                    unfreezeWhenTeleporting
-                }
-            }
+                    }, freeze: { effect, unfreezeWhenTeleporting } } }
         }));
 
         onClose();

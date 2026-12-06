@@ -9,11 +9,13 @@ export default class WiredActionMoveRotateLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionMoveRotate) {
+        if(!this.roomFurniture.model.data?.common?.movement) {
             return;
         }
 
-        const availableFurnitures = this.roomFurniture.room.furnitures.filter((furniture) => this.roomFurniture.model.data?.wiredActionMoveRotate?.furnitureIds.includes(furniture.model.id));
+        const availableFurnitures = this.roomFurniture.room.furnitures.filter((furniture) =>
+            this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.includes(furniture.model.id)
+        );
 
         for(const furniture of availableFurnitures) {
             await this.handleFurnitureRotation(furniture);
@@ -28,7 +30,7 @@ export default class WiredActionMoveRotateLogic extends WiredActionLogic {
     private async handleFurnitureMovement(roomFurniture: RoomFurniture) {
         let offsetPosition: RoomPositionOffsetData | null = null;
 
-        switch(this.roomFurniture.model.data?.wiredActionMoveRotate?.movement) {
+        switch(this.roomFurniture.model.data?.common?.movement?.movement) {
             case "0":
             case "1":
             case "2":
@@ -37,7 +39,7 @@ export default class WiredActionMoveRotateLogic extends WiredActionLogic {
             case "5":
             case "6":
             case "7": {
-                offsetPosition = roomFurniture.getOffsetPosition(1, parseInt(this.roomFurniture.model.data.wiredActionMoveRotate.movement));
+                offsetPosition = roomFurniture.getOffsetPosition(1, parseInt(this.roomFurniture.model.data.common?.movement.movement));
                 
                 break;
             }
@@ -94,7 +96,7 @@ export default class WiredActionMoveRotateLogic extends WiredActionLogic {
     private async handleFurnitureRotation(roomFurniture: RoomFurniture) {
         let direction: number | null = null;
 
-        switch(this.roomFurniture.model.data?.wiredActionMoveRotate?.rotation) {
+        switch(this.roomFurniture.model.data?.common?.movement?.rotation) {
             case "clockwise": {
                 direction = roomFurniture.getNextDirection();
                 

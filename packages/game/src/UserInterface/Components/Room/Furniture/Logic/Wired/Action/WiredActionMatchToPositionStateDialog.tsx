@@ -33,13 +33,9 @@ export default function WiredActionMatchToPositionStateDialog({ data, onClose }:
         room.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    },
-
-                    furnitureState: {
+                    }, furnitureState: {
                         matchState,
                         matchDirection,
                         matchPosition,
@@ -56,9 +52,7 @@ export default function WiredActionMatchToPositionStateDialog({ data, onClose }:
                                 position: furniture.item.position,
                             };
                         })
-                    }
-                },
-            }
+                    } } }
         }));
 
         onClose();

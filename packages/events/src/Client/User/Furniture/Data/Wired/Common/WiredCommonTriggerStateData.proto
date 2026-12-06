@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message WiredCommonTriggerStateData {
+    string trigger = 1;
+    repeated uint32 furniture_trigger_states = 2;
+}

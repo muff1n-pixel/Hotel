@@ -23,19 +23,14 @@ export default function WiredUserSpecifierDialog({ data, onClose }: RoomFurnitur
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [match, setMatch] = useState(data.data.data?.wiredUserSpecifier?.match ?? "all");
-    const [matchUser, setMatchUser] = useState(data.data.data?.wiredUserSpecifier?.matchUser ?? "");
+    const [match, setMatch] = useState(data.data.data?.common?.userSpecifier?.match ?? "all");
+    const [matchUser, setMatchUser] = useState(data.data.data?.common?.userSpecifier?.matchUser ?? "");
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                wiredUserSpecifier: {
-                    match,
-                    matchUser
-                }
-            }
+            data: { common: { userSpecifier: { match, matchUser } } }
         }));
 
         onClose();

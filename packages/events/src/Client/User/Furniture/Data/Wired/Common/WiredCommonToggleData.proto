@@ -1,0 +1,5 @@
+syntax = "proto3";
+
+message WiredCommonToggleData {
+    string toggle_type = 1;
+}

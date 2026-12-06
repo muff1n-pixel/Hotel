@@ -9,13 +9,13 @@ export default class WiredActionBotTalkLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionBotTalk) {
+        if(!this.roomFurniture.model.data?.common?.bot) {
             return;
         }
 
         await this.setActive();
 
-        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.wiredActionBotTalk?.botName?.toLowerCase());
+        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.common?.bot?.botName?.toLowerCase());
 
         if(!bot) {
             return;
@@ -28,7 +28,7 @@ export default class WiredActionBotTalkLogic extends WiredActionLogic {
                 }
             },
 
-            message: this.roomFurniture.model.data.wiredActionBotTalk.message,
+            message: this.roomFurniture.model.data.common?.userMessage?.message ?? "",
             roomChatStyleId: "bot_guide",
             options: {
                 // TODO: add shout

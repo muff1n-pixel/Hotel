@@ -9,13 +9,13 @@ export default class WiredActionCallStacksLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionCallStacks) {
+        if(!this.roomFurniture.model.data?.common?.furnitureSelection) {
             return;
         }
 
         let executedStacks: RoomPositionOffsetData[] = [];
 
-        for(const furnitureId of this.roomFurniture.model.data.wiredActionCallStacks.furnitureIds) {
+        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection.furnitureIds) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
 
             if(!roomFurniture) {

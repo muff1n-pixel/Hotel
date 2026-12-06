@@ -18,33 +18,21 @@ export default function WiredActionMoveToDirectionDialog({ data, onClose }: Room
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [startDirection, setStartDirection] = useState(data.data.data?.wiredActionMoveToDirection?.startDirection ?? 0);
-    const [blockedDirectionAction, setBlockedDirectionAction] = useState(data.data.data?.wiredActionMoveToDirection?.blockedDirectionAction ?? "wait");
+    const [startDirection, setStartDirection] = useState(data.data.data?.common?.direction?.startDirection ?? 0);
+    const [blockedDirectionAction, setBlockedDirectionAction] = useState(data.data.data?.common?.direction?.blockedDirectionAction ?? "wait");
     
-    const [blockCollidingWithUsers, setBlockCollidingWithUsers] = useState(data.data.data?.wiredActionMoveToDirection?.blockCollidingWithUsers ?? true);
+    const [blockCollidingWithUsers, setBlockCollidingWithUsers] = useState(data.data.data?.common?.direction?.blockCollidingWithUsers ?? true);
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredActionMoveToDirection?.furnitureIds ?? []);
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
     const handleApply = useCallback(() => {
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-                
-                wiredActionMoveToDirection: {
-                    startDirection,
-                    blockedDirectionAction,
-                    blockCollidingWithUsers,
-                    
-                    furnitureIds
-                }
-            }
+                    }, direction: { startDirection, blockedDirectionAction, blockCollidingWithUsers }, furnitureSelection: { furnitureIds } } }
         }));
 
         onClose();

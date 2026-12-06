@@ -10,7 +10,7 @@ export default class WiredActionGiveHanditemLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionGiveHanditem) {
+        if(!this.roomFurniture.model.data?.common?.handitem) {
             return;
         }
 
@@ -20,8 +20,8 @@ export default class WiredActionGiveHanditemLogic extends WiredActionLogic {
 
         await this.setActive();
 
-        if(this.roomFurniture.model.data.wiredActionGiveHanditem.giveHanditemUsingBot) {
-            const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.wiredActionGiveHanditem?.botName?.toLowerCase());
+        if(this.roomFurniture.model.data.common?.bot?.giveHanditemUsingBot) {
+            const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.common?.bot?.botName?.toLowerCase());
 
             if(!bot) {
                 return;
@@ -39,6 +39,6 @@ export default class WiredActionGiveHanditemLogic extends WiredActionLogic {
             }));
         }
 
-        options.roomUser.pose.setEffect(`CarryItem.${this.roomFurniture.model.data.wiredActionGiveHanditem.handitem}`);
+        options.roomUser.pose.setEffect(`CarryItem.${this.roomFurniture.model.data.common?.handitem.handitem}`);
     }
 }

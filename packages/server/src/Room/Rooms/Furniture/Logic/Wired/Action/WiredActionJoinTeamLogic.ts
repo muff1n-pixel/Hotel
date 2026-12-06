@@ -11,7 +11,7 @@ export default class WiredActionJoinTeamLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionJoinTeam) {
+        if(!this.roomFurniture.model.data?.common?.team) {
             return;
         }
 
@@ -27,13 +27,13 @@ export default class WiredActionJoinTeamLogic extends WiredActionLogic {
 
         const game = this.roomFurniture.room.games.getOrAddGame(gameConstructor);
 
-        game.players.addPlayer(options.roomUser, this.roomFurniture.model.data.wiredActionJoinTeam.team);
+        game.players.addPlayer(options.roomUser, this.roomFurniture.model.data.common?.team.team);
 
         await this.setActive();
     }
 
     private getGameConstructor(): RoomGameConstructor | null {
-        switch(this.roomFurniture.model.data?.wiredActionJoinTeam?.game) {
+        switch(this.roomFurniture.model.data?.common?.team?.game) {
             case "battle_banzai":
                 return RoomBattleBanzaiGame;
 

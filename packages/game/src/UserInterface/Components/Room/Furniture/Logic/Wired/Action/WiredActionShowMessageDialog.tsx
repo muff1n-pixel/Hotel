@@ -22,7 +22,7 @@ export default function WiredActionShowMessageDialog({ data, onClose }: RoomFurn
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [message, setMessage] = useState(data.data.data?.wiredActionShowMessage?.message ?? "");
+    const [message, setMessage] = useState(data.data.data?.common?.userMessage?.message ?? "");
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
     const handleApply = useCallback(() => {
@@ -33,11 +33,10 @@ export default function WiredActionShowMessageDialog({ data, onClose }: RoomFurn
                 common: {
                     delay: {
                         delayInSeconds
+                    },
+                    userMessage: {
+                        message
                     }
-                },
-
-                wiredActionShowMessage: {
-                    message,
                 }
             }
         }));

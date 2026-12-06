@@ -18,13 +18,13 @@ export default class WiredActionMoveToDirectionLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionMoveToDirection) {
+        if(!this.roomFurniture.model.data?.common?.direction) {
             return;
         }
 
         let executed = false;
 
-        for(const furnitureId of this.roomFurniture.model.data.wiredActionMoveToDirection.furnitureIds) {
+        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds ?? []) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
 
             if(!roomFurniture) {
@@ -33,7 +33,7 @@ export default class WiredActionMoveToDirectionLogic extends WiredActionLogic {
 
             executed = true;
 
-            let direction: number | null = this.furnitureDirections.get(roomFurniture.model.id) ?? this.roomFurniture.model.data.wiredActionMoveToDirection.startDirection;
+            let direction: number | null = this.furnitureDirections.get(roomFurniture.model.id) ?? this.roomFurniture.model.data.common?.direction.startDirection;
 
             let nextPosition = this.getFurniturePosition(roomFurniture, direction);
 
@@ -53,7 +53,7 @@ export default class WiredActionMoveToDirectionLogic extends WiredActionLogic {
                 }
             }
 
-            if(this.roomFurniture.model.data.wiredActionMoveToDirection.blockCollidingWithUsers) {
+            if(this.roomFurniture.model.data.common?.direction.blockCollidingWithUsers) {
                 const blockingUser = this.roomFurniture.room.getRoomUserAtPosition(RoomPositionOffsetData.fromJSON(nextPosition));
                 
                 if(blockingUser) {
@@ -76,7 +76,7 @@ export default class WiredActionMoveToDirectionLogic extends WiredActionLogic {
     }
 
     private getFurnitureNextDirection(direction: number) {
-        switch(this.roomFurniture.model.data?.wiredActionMoveToDirection?.blockedDirectionAction) {
+        switch(this.roomFurniture.model.data?.common?.direction?.blockedDirectionAction) {
             case "wait": {
                 return null;
             }

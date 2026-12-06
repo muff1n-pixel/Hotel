@@ -10,7 +10,7 @@ export default class WiredActionMoveRotateUserLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionMoveRotateUser) {
+        if(!this.roomFurniture.model.data?.common?.movement) {
             return;
         }
 
@@ -27,7 +27,7 @@ export default class WiredActionMoveRotateUserLogic extends WiredActionLogic {
     private async handleUserMovement(roomUser: RoomUser) {
         let offsetPosition: RoomPositionOffsetData | null = null;
 
-        switch(this.roomFurniture.model.data?.wiredActionMoveRotateUser?.movement) {
+        switch(this.roomFurniture.model.data?.common?.movement?.movement) {
             case "0":
             case "1":
             case "2":
@@ -36,7 +36,7 @@ export default class WiredActionMoveRotateUserLogic extends WiredActionLogic {
             case "5":
             case "6":
             case "7": {
-                offsetPosition = RoomPositionOffsetData.fromJSON(roomUser.getOffsetPosition(parseInt(this.roomFurniture.model.data.wiredActionMoveRotateUser.movement), 1));
+                offsetPosition = RoomPositionOffsetData.fromJSON(roomUser.getOffsetPosition(parseInt(this.roomFurniture.model.data.common?.movement.movement), 1));
                 
                 break;
             }
@@ -52,7 +52,7 @@ export default class WiredActionMoveRotateUserLogic extends WiredActionLogic {
     private async handleUserRotation(roomUser: RoomUser) {
         let direction: number | null = null;
 
-        switch(this.roomFurniture.model.data?.wiredActionMoveRotateUser?.rotation) {
+        switch(this.roomFurniture.model.data?.common?.movement?.rotation) {
             case "0":
             case "1":
             case "2":
@@ -61,7 +61,7 @@ export default class WiredActionMoveRotateUserLogic extends WiredActionLogic {
             case "5":
             case "6":
             case "7": {
-                direction = parseInt(this.roomFurniture.model.data.wiredActionMoveRotateUser.rotation);
+                direction = parseInt(this.roomFurniture.model.data.common?.movement.rotation);
                 
                 break;
             }

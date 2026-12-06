@@ -2,7 +2,7 @@ syntax = "proto3";
 
 import "Client/Room/Configuration/RoomClickConfigurationData.proto";
 
-message WiredActionClickConfigurationData {
+message WiredCommonClickConfigurationData {
     RoomClickUserConfiguration user_behaviour = 1;
     RoomClickFurnitureConfiguration furniture_behaviour = 2;
 }

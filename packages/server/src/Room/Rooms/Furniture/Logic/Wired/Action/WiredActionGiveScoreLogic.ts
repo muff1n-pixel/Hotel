@@ -8,7 +8,7 @@ export default class WiredActionGiveScoreLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionGiveScore) {
+        if(!this.roomFurniture.model.data?.common?.score) {
             return;
         }
 
@@ -21,11 +21,11 @@ export default class WiredActionGiveScoreLogic extends WiredActionLogic {
                 continue;
             }
 
-            if(this.roomFurniture.model.data.wiredActionGiveScore.action === "add") {
-                game.players.givePlayerScore(options.roomUser, this.roomFurniture.model.data.wiredActionGiveScore.score);
+            if(this.roomFurniture.model.data.common?.score.action === "add") {
+                game.players.givePlayerScore(options.roomUser, this.roomFurniture.model.data.common?.score.score);
             }
-            else if(this.roomFurniture.model.data.wiredActionGiveScore.action === "remove") {
-                game.players.removePlayerScore(options.roomUser, this.roomFurniture.model.data.wiredActionGiveScore.score);
+            else if(this.roomFurniture.model.data.common?.score.action === "remove") {
+                game.players.removePlayerScore(options.roomUser, this.roomFurniture.model.data.common?.score.score);
             }
         }
 

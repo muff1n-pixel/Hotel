@@ -25,13 +25,9 @@ export default function WiredConditionUserOnFurnitureDialog({ data, onClose }: R
         room.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    furnitureSelection: {
+            data: { common: { furnitureSelection: {
                         furnitureIds
-                    }
-                },
-            }
+                    } } }
         }));
 
         onClose();

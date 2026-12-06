@@ -9,10 +9,10 @@ export default class WiredNegativeActionLogLogic extends WiredNegativeActionLogi
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionLog) {
+        if(!this.roomFurniture.model.data?.common?.log) {
             return;
         }
 
-        this.roomWired.addLog(this.roomFurniture.model.data.wiredActionLog.level as RoomWiredLogLevel, "", this.roomFurniture.model.data.wiredActionLog.message);
+        this.roomWired.addLog(this.roomFurniture.model.data.common?.log?.level as RoomWiredLogLevel, "", this.roomFurniture.model.data.common?.userMessage?.message ?? "");
     }
 }

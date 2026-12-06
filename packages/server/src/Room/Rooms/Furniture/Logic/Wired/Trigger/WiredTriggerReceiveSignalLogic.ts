@@ -12,11 +12,11 @@ export default class WiredTriggerReceiveSignalLogic extends WiredTriggerLogic {
     }
 
     public shouldTrigger(options?: WiredTriggerOptions): boolean {
-        if(this.roomFurniture.model.data?.wiredFurnitureSelection?.furnitureSource !== "list") {
+        if(this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureSource !== "list") {
             return false;
         }
         
-        const signalFurnitureId = this.roomFurniture.model.data.wiredFurnitureSelection?.furnitureIds.find((furnitureId) => options?.roomFurniture?.model.data?.wiredFurnitureSelection?.furnitureSource === "list" && options?.roomFurniture.model.data?.wiredFurnitureSelection?.furnitureIds.includes(furnitureId));
+        const signalFurnitureId = this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds.find((furnitureId) => options?.roomFurniture?.model.data?.common?.furnitureSelection?.furnitureSource === "list" && options?.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.includes(furnitureId));
         
         if(!signalFurnitureId) {
             return false;
@@ -26,7 +26,7 @@ export default class WiredTriggerReceiveSignalLogic extends WiredTriggerLogic {
     }
 
     public handleTrigger(options?: WiredTriggerOptions, ...args: any[]): Promise<void> {
-        const signalFurnitureId = this.roomFurniture.model.data?.wiredFurnitureSelection?.furnitureIds.find((furnitureId) => options?.roomFurniture?.model.data?.wiredFurnitureSelection?.furnitureSource === "list" && options?.roomFurniture.model.data?.wiredFurnitureSelection?.furnitureIds.includes(furnitureId));
+        const signalFurnitureId = this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.find((furnitureId) => options?.roomFurniture?.model.data?.common?.furnitureSelection?.furnitureSource === "list" && options?.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.includes(furnitureId));
         
         if(!signalFurnitureId) {
             throw new Error("Signal furniture id does not exist.");

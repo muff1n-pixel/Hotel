@@ -9,7 +9,7 @@ export default class WiredActionMoveFurniToUserLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionMoveFurniToUser) {
+        if(!this.roomFurniture.model.data?.common?.furnitureSelection) {
             return;
         }
 
@@ -19,7 +19,7 @@ export default class WiredActionMoveFurniToUserLogic extends WiredActionLogic {
 
         let executed = false;
 
-        for(const furnitureId of this.roomFurniture.model.data.wiredActionMoveFurniToUser.furnitureIds) {
+        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection.furnitureIds) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
 
             if(!roomFurniture) {

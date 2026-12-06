@@ -18,11 +18,11 @@ export default function WiredActionAdjustClockDialog({ data, onClose }: RoomFurn
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [action, setAction] = useState(data.data.data?.wiredActionAdjustClock?.action ?? "increase");
-    const [minutes, setMinutes] = useState(data.data.data?.wiredActionAdjustClock?.minutes ?? 0);
-    const [seconds, setSeconds] = useState(data.data.data?.wiredActionAdjustClock?.seconds ?? 0);
+    const [action, setAction] = useState(data.data.data?.common?.clock?.action ?? "increase");
+    const [minutes, setMinutes] = useState(data.data.data?.common?.clock?.minutes ?? 0);
+    const [seconds, setSeconds] = useState(data.data.data?.common?.clock?.seconds ?? 0);
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredActionAdjustClock?.furnitureIds ?? []);
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
     const handleApply = useCallback(() => {
@@ -33,22 +33,9 @@ export default function WiredActionAdjustClockDialog({ data, onClose }: RoomFurn
         room.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-                
-                wiredActionAdjustClock: {
-                    action,
-
-                    minutes,
-                    seconds,
-
-                    furnitureIds
-                }
-            }
+                    }, clock: { action, minutes, seconds }, furnitureSelection: { furnitureIds } } }
         }));
 
         onClose();

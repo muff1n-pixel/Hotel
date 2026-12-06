@@ -17,9 +17,9 @@ export default function WiredActionBotTalkToUserDialog({ data, onClose }: RoomFu
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [botName, setBotName] = useState(data.data.data?.wiredActionBotTalkToUser?.botName ?? "");
-    const [message, setMessage] = useState(data.data.data?.wiredActionBotTalkToUser?.message ?? "");
-    const [whisper, setWhisper] = useState(data.data.data?.wiredActionBotTalkToUser?.whisper ?? false);
+    const [botName, setBotName] = useState(data.data.data?.common?.bot?.botName ?? "");
+    const [message, setMessage] = useState(data.data.data?.common?.userMessage?.message ?? "");
+    const [whisper, setWhisper] = useState(data.data.data?.common?.userMessage?.whisper ?? false);
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -27,19 +27,9 @@ export default function WiredActionBotTalkToUserDialog({ data, onClose }: RoomFu
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-
-                wiredActionBotTalkToUser: {
-                    botName,
-                    message,
-                    whisper
-                }
-            }
+                    }, bot: { botName }, userMessage: { message, whisper } } }
         }));
 
         onClose();

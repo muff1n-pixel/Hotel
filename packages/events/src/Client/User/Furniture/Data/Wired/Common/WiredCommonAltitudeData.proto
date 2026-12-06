@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message WiredCommonAltitudeData {
+    string action = 1;
+    float depth = 2;
+}

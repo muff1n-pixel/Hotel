@@ -20,10 +20,10 @@ export default function WiredActionGiveHanditemDialog({ data, onClose }: RoomFur
 
     const [getCarryItemTranslation] = useTranslation("carryitems");
 
-    const [giveHanditemUsingBot, setGiveHanditemUsingBot] = useState(data.data.data?.wiredActionGiveHanditem?.giveHanditemUsingBot ?? false);
-    const [botName, setBotName] = useState(data.data.data?.wiredActionGiveHanditem?.botName ?? "");
+    const [giveHanditemUsingBot, setGiveHanditemUsingBot] = useState(data.data.data?.common?.bot?.giveHanditemUsingBot ?? false);
+    const [botName, setBotName] = useState(data.data.data?.common?.bot?.botName ?? "");
 
-    const [handitem, setHanditem] = useState(data.data.data?.wiredActionGiveHanditem?.handitem ?? 0);
+    const [handitem, setHanditem] = useState(data.data.data?.common?.handitem?.handitem ?? 0);
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -31,20 +31,9 @@ export default function WiredActionGiveHanditemDialog({ data, onClose }: RoomFur
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    },
-                },
-
-                wiredActionGiveHanditem: {
-                    giveHanditemUsingBot,
-                    botName,
-
-                    handitem
-                }
-            }
+                    }, bot: { giveHanditemUsingBot, botName }, handitem: { handitem } } }
         }));
 
         onClose();

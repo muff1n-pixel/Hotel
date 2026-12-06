@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+message WiredCommonClockData {
+    string action = 1;
+    uint32 minutes = 2;
+    uint32 seconds = 3;
+    uint32 minute = 4;
+    uint32 second = 5;
+}

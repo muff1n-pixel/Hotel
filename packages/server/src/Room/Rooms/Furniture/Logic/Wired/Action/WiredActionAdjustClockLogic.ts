@@ -9,15 +9,15 @@ export default class WiredActionAdjustClockLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionAdjustClock) {
+        if(!this.roomFurniture.model.data?.common?.clock) {
             return;
         }
 
         let executed = false;
 
-        const seconds = ((this.roomFurniture.model.data.wiredActionAdjustClock.minutes ?? 0) * 60) + (this.roomFurniture.model.data.wiredActionAdjustClock.seconds ?? 0);
+        const seconds = ((this.roomFurniture.model.data.common?.clock.minutes ?? 0) * 60) + (this.roomFurniture.model.data.common?.clock.seconds ?? 0);
 
-        for(const furnitureId of this.roomFurniture.model.data.wiredActionAdjustClock.furnitureIds) {
+        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds ?? []) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
 
             if(!roomFurniture) {
@@ -30,7 +30,7 @@ export default class WiredActionAdjustClockLogic extends WiredActionLogic {
 
             executed = true;
 
-            switch(this.roomFurniture.model.data.wiredActionAdjustClock.action) {
+            switch(this.roomFurniture.model.data.common?.clock.action) {
                 case "increase": {
                     await roomFurniture.logic.increase(seconds);
                     

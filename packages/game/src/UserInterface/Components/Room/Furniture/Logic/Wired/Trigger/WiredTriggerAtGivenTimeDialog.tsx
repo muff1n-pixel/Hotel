@@ -15,7 +15,7 @@ export default function WiredTriggerAtGivenTimeDialog({ data, onClose }: RoomFur
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [seconds, setSeconds] = useState(data.data.data?.wiredTriggerAtSetTime?.seconds ?? 1);
+    const [seconds, setSeconds] = useState(data.data.data?.common?.time?.atSeconds ?? 1);
 
     const handleApply = useCallback(() => {
         if(!room) {
@@ -25,11 +25,7 @@ export default function WiredTriggerAtGivenTimeDialog({ data, onClose }: RoomFur
         room.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                wiredTriggerAtSetTime: {
-                    seconds
-                }
-            }
+            data: { common: { time: { atSeconds: seconds } } }
         }));
 
         onClose();

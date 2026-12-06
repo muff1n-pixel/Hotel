@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+message WiredCommonDirectionData {
+    uint32 start_direction = 1;
+    string blocked_direction_action = 2;
+    bool block_colliding_with_users = 3;
+}

@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-message WiredTriggerUserPerformsActionData {
+message WiredCommonTriggerFilterData {
     string action = 1;
     optional bool filter = 2;
     optional uint32 filter_id = 3;

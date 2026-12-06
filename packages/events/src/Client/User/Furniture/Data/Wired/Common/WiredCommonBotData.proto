@@ -1,6 +1,7 @@
 syntax = "proto3";
 
-message WiredActionBotFollowUserData {
+message WiredCommonBotData {
     string bot_name = 1;
     bool stop_following = 2;
+    bool give_handitem_using_bot = 3;
 }

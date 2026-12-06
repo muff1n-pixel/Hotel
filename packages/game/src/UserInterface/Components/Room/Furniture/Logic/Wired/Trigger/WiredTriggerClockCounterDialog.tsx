@@ -23,11 +23,11 @@ export default function WiredTriggerClockCounterDialog({ data, onClose }: RoomFu
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [minute, setMinute] = useState(data.data.data?.wiredTriggerClockCounter?.minute ?? 0);
-    const [second, setSecond] = useState(data.data.data?.wiredTriggerClockCounter?.second ?? 0);
+    const [minute, setMinute] = useState(data.data.data?.common?.clock?.minute ?? 0);
+    const [second, setSecond] = useState(data.data.data?.common?.clock?.second ?? 0);
 
-    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.wiredTriggerClockCounter?.selection?.furnitureIds ?? []);
-    const [furnitureSource, setFurnitureSource] = useState(data.data.data?.wiredTriggerClockCounter?.selection?.furnitureSource ?? "list");
+    const [furnitureIds, setFurnitureIds] = useState(data.data.data?.common?.furnitureSelection?.furnitureIds ?? []);
+    const [furnitureSource, setFurnitureSource] = useState(data.data.data?.common?.furnitureSelection?.furnitureSource ?? "list");
 
     const handleApply = useCallback(() => {
         if(!room) {
@@ -38,11 +38,12 @@ export default function WiredTriggerClockCounterDialog({ data, onClose }: RoomFu
             id: data.data.id,
 
             data: {
-                wiredTriggerClockCounter: {
-                    minute,
-                    second,
-
-                    selection: {
+                common: {
+                    clock: {
+                        minute,
+                        second
+                    },
+                    furnitureSelection: {
                         furnitureIds,
                         furnitureSource
                     }

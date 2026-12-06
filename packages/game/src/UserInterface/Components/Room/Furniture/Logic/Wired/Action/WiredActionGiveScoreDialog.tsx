@@ -19,8 +19,8 @@ export default function WiredActionGiveScoreDialog({ data, onClose }: RoomFurnit
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [score, setScore] = useState(data.data.data?.wiredActionGiveScore?.score ?? 0);
-    const [action, setAction] = useState(data.data.data?.wiredActionGiveScore?.action ?? "add");
+    const [score, setScore] = useState(data.data.data?.common?.score?.score ?? 0);
+    const [action, setAction] = useState(data.data.data?.common?.score?.action ?? "add");
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -28,18 +28,9 @@ export default function WiredActionGiveScoreDialog({ data, onClose }: RoomFurnit
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-
-                wiredActionGiveScore: {
-                    score,
-                    action
-                }
-            }
+                    }, score: { score, action } } }
         }));
 
         onClose();

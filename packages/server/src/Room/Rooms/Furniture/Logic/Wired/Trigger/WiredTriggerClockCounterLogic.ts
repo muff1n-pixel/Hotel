@@ -20,14 +20,14 @@ export default class WiredTriggerClockCounterLogic extends WiredTriggerLogic {
             return false;
         }
 
-        if(!this.roomFurniture.model.data?.wiredTriggerClockCounter?.selection?.furnitureIds.includes(options.roomFurniture.model.id)) {
+        if(!this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.includes(options.roomFurniture.model.id)) {
             return false;
         }
 
         const minutes = Math.floor(seconds / 60);
         const remainingSeconds = seconds % 60;
 
-        if(this.roomFurniture.model.data?.wiredTriggerClockCounter?.minute !== minutes || this.roomFurniture.model.data?.wiredTriggerClockCounter?.second !== remainingSeconds) {
+        if(this.roomFurniture.model.data?.common?.clock?.minute !== minutes || this.roomFurniture.model.data?.common?.clock?.second !== remainingSeconds) {
             return false;
         }
 

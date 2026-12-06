@@ -19,11 +19,11 @@ export default function WiredActionGiveScoreTeamDialog({ data, onClose }: RoomFu
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [score, setScore] = useState(data.data.data?.wiredActionGiveScoreTeam?.score ?? 0);
-    const [action, setAction] = useState(data.data.data?.wiredActionGiveScoreTeam?.action ?? "add");
+    const [score, setScore] = useState(data.data.data?.common?.score?.score ?? 0);
+    const [action, setAction] = useState(data.data.data?.common?.score?.action ?? "add");
     
-    const [game, setGame] = useState(data.data.data?.wiredActionGiveScoreTeam?.game ?? "wired");
-    const [team, setTeam] = useState(data.data.data?.wiredActionGiveScoreTeam?.team ?? "red");
+    const [game, setGame] = useState(data.data.data?.common?.team?.game ?? "wired");
+    const [team, setTeam] = useState(data.data.data?.common?.team?.team ?? "red");
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -31,21 +31,9 @@ export default function WiredActionGiveScoreTeamDialog({ data, onClose }: RoomFu
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    }
-                },
-
-                wiredActionGiveScoreTeam: {
-                    score,
-                    action,
-
-                    game,
-                    team
-                }
-            }
+                    }, score: { score, action }, team: { team, game } } }
         }));
 
         onClose();

@@ -9,13 +9,13 @@ export default class WiredActionMoveFurniToFurniLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.wiredActionMoveFurniToFurni) {
+        if(!this.roomFurniture.model.data?.common?.furnitureSelection) {
             return;
         }
 
         let executed = false;
 
-        for(const furnitureId of this.roomFurniture.model.data.wiredActionMoveFurniToFurni.furnitureIds) {
+        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection.furnitureIds) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
 
             if(!roomFurniture) {
@@ -24,7 +24,7 @@ export default class WiredActionMoveFurniToFurniLogic extends WiredActionLogic {
 
             executed = true;
 
-            const targetFurnitureId = this.roomFurniture.model.data.wiredActionMoveFurniToFurni.targetFurnitureIds[Math.floor(Math.random() * this.roomFurniture.model.data.wiredActionMoveFurniToFurni.targetFurnitureIds.length)];
+            const targetFurnitureId = this.roomFurniture.model.data.common?.furnitureSelection.targetFurnitureIds[Math.floor(Math.random() * this.roomFurniture.model.data.common?.furnitureSelection.targetFurnitureIds.length)];
 
             const targetRoomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === targetFurnitureId);
 

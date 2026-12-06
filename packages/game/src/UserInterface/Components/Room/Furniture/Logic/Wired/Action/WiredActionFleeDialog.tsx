@@ -23,17 +23,11 @@ export default function WiredActionFleeDialog({ data, onClose }: RoomFurnitureLo
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    },
-
-                    furnitureSelection: {
+                    }, furnitureSelection: {
                         furnitureIds
-                    }
-                }
-            }
+                    } } }
         }));
 
         onClose();

@@ -22,8 +22,8 @@ export default function WiredActionBotChangeClothesDialog({ data, onClose }: Roo
     const dialogs = useDialogs();
     const room = useRoomInstance();
 
-    const [botName, setBotName] = useState(data.data.data?.wiredActionBotChangeClothes?.botName ?? "");
-    const [figureConfiguration, setFigureConfiguration] = useState(data.data.data?.wiredActionBotChangeClothes?.figureConfiguration ?? user.figureConfiguration);
+    const [botName, setBotName] = useState(data.data.data?.common?.bot?.botName ?? "");
+    const [figureConfiguration, setFigureConfiguration] = useState(data.data.data?.common?.figureConfiguration ?? user.figureConfiguration);
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -35,11 +35,10 @@ export default function WiredActionBotChangeClothesDialog({ data, onClose }: Roo
                 common: {
                     delay: {
                         delayInSeconds
-                    }
-                },
-
-                wiredActionBotChangeClothes: {
-                    botName,
+                    },
+                    bot: {
+                        botName
+                    },
                     figureConfiguration
                 }
             }

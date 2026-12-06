@@ -16,7 +16,7 @@ export default function WiredActionKickUserDialog({ data, onClose }: RoomFurnitu
     const [getTranslation] = useTranslation("wired");
     const room = useRoomInstance();
 
-    const [message, setMessage] = useState(data.data.data?.wiredActionKickUser?.message ?? "");
+    const [message, setMessage] = useState(data.data.data?.common?.userMessage?.message ?? "");
 
     const [delayInSeconds, setDelayInSeconds] = useState(data.data.data?.common?.delay?.delayInSeconds ?? 0);
 
@@ -24,17 +24,9 @@ export default function WiredActionKickUserDialog({ data, onClose }: RoomFurnitu
         room?.websocket.sendProtobuff(UpdateRoomFurnitureData, UpdateRoomFurnitureData.create({
             id: data.data.id,
 
-            data: {
-                common: {
-                    delay: {
+            data: { common: { delay: {
                         delayInSeconds
-                    },
-                },
-
-                wiredActionKickUser: {
-                    message
-                }
-            }
+                    }, userMessage: { message } } }
         }));
 
         onClose();

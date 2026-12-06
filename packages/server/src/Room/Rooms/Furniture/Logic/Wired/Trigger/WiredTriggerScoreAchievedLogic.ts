@@ -12,15 +12,17 @@ export default class WiredTriggerScoreAchievedLogic extends WiredTriggerLogic {
     }
 
     public shouldTrigger(options?: WiredTriggerOptions, team?: string, score?: number): boolean {
-        if(!this.roomFurniture.model.data?.wiredTriggerScoreAchieved) {
+        if(!this.roomFurniture.model.data?.common?.score) {
             return false;
         }
 
-        if(this.roomFurniture.model.data.wiredTriggerScoreAchieved.score !== score) {
+        if(this.roomFurniture.model.data.common?.score?.score !== score) {
             return false;
         }
 
-        if(this.roomFurniture.model.data.wiredTriggerScoreAchieved.team !== "any" && this.roomFurniture.model.data.wiredTriggerScoreAchieved.team !== team) {
+        const configuredTeam = this.roomFurniture.model.data.common?.team?.team ?? "any";
+
+        if(configuredTeam !== "any" && configuredTeam !== team) {
             return false;
         }
 

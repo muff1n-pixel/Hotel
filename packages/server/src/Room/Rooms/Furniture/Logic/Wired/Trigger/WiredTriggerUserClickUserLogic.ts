@@ -13,8 +13,8 @@ export default class WiredTriggerUserClickUserLogic extends WiredTriggerLogic {
     }
 
     public shouldTrigger(options?: WiredTriggerOptions, targetUser?: RoomUser): boolean {
-        if(this.roomFurniture.model.data?.wiredUserSpecifier?.match === "user") {
-            if(targetUser?.user.model.name === this.roomFurniture.model.data.wiredUserSpecifier.matchUser) {
+        if(this.roomFurniture.model.data?.common?.userSpecifier?.match === "user") {
+            if(targetUser?.user.model.name === this.roomFurniture.model.data.common?.userSpecifier.matchUser) {
                 return true;
             }
         }
