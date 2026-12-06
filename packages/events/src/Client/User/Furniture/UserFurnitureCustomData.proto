@@ -37,8 +37,8 @@ import "Client/User/Furniture/Data/Wired/Common/WiredCommonTimeData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggerFilterData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggerStateData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonUserSpecifierData.proto";
-
-import "Client/User/Furniture/Data/Wired/Conditions/WiredConditionFurniHasUsersData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonFurnitureInside.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggererData.proto";
 
 message UserFurnitureCustomData {
     message UserFurnitreCustomCommonData {
@@ -68,6 +68,8 @@ message UserFurnitureCustomData {
         WiredCommonTriggerFilterData trigger_filter = 21;
         WiredCommonTriggerStateData trigger_state = 22;
         WiredCommonUserSpecifierData user_specifier = 23;
+        WiredCommonFurnitureInside furniture_inside = 49;
+        WiredCommonTriggererData triggerer = 50;
     }
 
     UserFurnitreCustomCommonData common = 100;
@@ -79,8 +81,6 @@ message UserFurnitureCustomData {
         UserFurnitureStickyData sticky = 4;
         UserFurnitureTrophyData trophy = 5;
         UserFurnitureGiftData gift = 52;
-
-        WiredConditionFurniHasUsersData wired_condition_furni_has_users = 49;
 
         UserFurnitureTeleportData teleport = 14;
         UserFurnitureCrackableData crackable = 15;

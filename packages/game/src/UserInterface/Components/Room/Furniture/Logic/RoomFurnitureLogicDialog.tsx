@@ -63,6 +63,8 @@ import RoomFurnitureExternalImageDialog from "@UserInterface/Components/Room/Fur
 import WiredActionLogDialog from "@UserInterface/Components/Room/Furniture/Logic/Wired/Action/WiredActionLogDialog";
 import RoomFurnitureGiftDialog from "./Gift/RoomFurnitureGiftDialog";
 import { useTranslation } from "react-i18next";
+import WiredConditionHasFurnitureDialog from "./Wired/Conditions/WiredConditionHasFurnitureDialog";
+import WiredConditionTriggererMatchesDialog from "./Wired/Conditions/WiredConditionTriggererMatchesDialog";
 
 export type RoomFurnitureLogicDialogProps = {
     data: RoomFurniture;
@@ -271,6 +273,12 @@ export default function RoomFurnitureLogicDialog(props: RoomFurnitureLogicDialog
 
         case "wf_cnd_furnis_hv_avtrs":
             return (<WiredConditionFurniHasUsersDialog {...props}/>);
+
+        case "wf_cnd_has_furni_on":
+            return (<WiredConditionHasFurnitureDialog {...props}/>);
+
+        case "wf_cnd_triggerer_match":
+            return (<WiredConditionTriggererMatchesDialog {...props}/>);
     }
 
     if(props.data.furnitureData.type.startsWith("wf_")) {

@@ -21,11 +21,11 @@ export default class WiredConditionFurniHasUserLogic extends WiredConditionLogic
             }
 
             if(!roomFurniture.room.users.some((roomUser) => roomFurniture.isPositionInside(RoomPositionOffsetData.fromJSON(roomUser.position)))) {
-                if(this.roomFurniture.model.data.wiredConditionFurniHasUsers?.requireAllFurni) {
+                if(this.roomFurniture.model.data.common.furnitureInside?.requireAllFurni) {
                     return false;
                 }
             }
-            else if(!this.roomFurniture.model.data.wiredConditionFurniHasUsers?.requireAllFurni) {
+            else if(!this.roomFurniture.model.data.common.furnitureInside?.requireAllFurni) {
                 return true;
             }
         }

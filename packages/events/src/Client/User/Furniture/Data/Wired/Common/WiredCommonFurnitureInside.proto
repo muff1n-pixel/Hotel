@@ -1,5 +1,5 @@
 syntax = "proto3";
 
-message WiredConditionFurniHasUsersData {
+message WiredCommonFurnitureInside {
     bool require_all_furni = 1;
 }

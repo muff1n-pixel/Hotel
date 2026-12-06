@@ -16,7 +16,7 @@ import WiredAltitudeSection, { type WiredAltitudeSectionProps } from "./Configur
 import WiredBotSection, { type WiredBotSectionProps } from "./ConfigurationSections/WiredBotSection";
 import WiredClickConfigurationSection, { type WiredClickConfigurationSectionProps } from "./ConfigurationSections/WiredClickConfigurationSection";
 import WiredClockSection, { type WiredClockSectionProps } from "./ConfigurationSections/WiredClockSection";
-import WiredConditionFurniHasUsersSection, { type WiredConditionFurniHasUsersSectionProps } from "./ConfigurationSections/WiredConditionFurniHasUsersSection";
+import WiredConditionFurnitureInsideSection, { type WiredConditionFurnitureInsideSectionProps } from "./ConfigurationSections/WiredConditionFurnitureInsideSection";
 import WiredDelaySection, { type WiredDelaySectionProps } from "./ConfigurationSections/WiredDelaySection";
 import WiredDirectionSection, { type WiredDirectionSectionProps } from "./ConfigurationSections/WiredDirectionSection";
 import WiredFigureConfigurationSection, { type WiredFigureConfigurationSectionProps } from "./ConfigurationSections/WiredFigureConfigurationSection";
@@ -34,6 +34,7 @@ import WiredTriggerFilterSection, { type WiredTriggerFilterSectionProps } from "
 import WiredTriggerStateSection, { type WiredTriggerStateSectionProps } from "./ConfigurationSections/WiredTriggerStateSection";
 import WiredUserMessageOptionSection, { type WiredUserMessageOptionSectionProps } from "./ConfigurationSections/WiredUserMessageOptionSection";
 import WiredUserSpecifierSection, { type WiredUserSpecifierSectionProps } from "./ConfigurationSections/WiredUserSpecifierSection";
+import WiredTriggererSection, { WiredTriggererSectionProps } from "./ConfigurationSections/WiredTriggererSection";
 
 export type WiredConfigurationDialogProps = RoomFurnitureLogicDialogProps & {
     options: {
@@ -51,11 +52,12 @@ export type WiredConfigurationDialogProps = RoomFurnitureLogicDialogProps & {
         handitem?: WiredHanditemSectionProps["options"];
         log?: WiredLogSectionProps["options"];
         clickConfiguration?: WiredClickConfigurationSectionProps["options"];
+        triggerer?: WiredTriggererSectionProps["options"];
         triggerFilter?: WiredTriggerFilterSectionProps["options"];
         triggerState?: WiredTriggerStateSectionProps["options"];
         userSpecifier?: WiredUserSpecifierSectionProps["options"];
         figureConfiguration?: WiredFigureConfigurationSectionProps["options"];
-        conditionFurniHasUsers?: WiredConditionFurniHasUsersSectionProps["options"];
+        furnitureInside?: WiredConditionFurnitureInsideSectionProps["options"];
         time?: WiredTimeSectionProps["options"];
         clock?: WiredClockSectionProps["options"];
         furnitureSelection?: WiredFurnitureSelectionSectionProps["options"];
@@ -268,14 +270,22 @@ export default function WiredConfigurationDialog({ data, options, onClose }: Wir
                         match: common?.userSpecifier?.match ?? "all",
                         matchUser: common?.userSpecifier?.matchUser ?? ""
                     }
+                }),
+                ...(options.furnitureInside && {
+                    furnitureInside: {
+                        ...common?.furnitureInside,
+                        requireAllFurni: common?.furnitureInside?.requireAllFurni ?? false
+                    }
+                }),
+                ...(options.triggerer && {
+                    triggerer: {
+                        ...common?.triggerer,
+                        type: common?.triggerer?.type ?? "user",
+                        anyActor: common?.triggerer?.anyActor ?? true,
+                        actorName: common?.triggerer?.actorName ?? undefined
+                    }
                 })
-            },
-            ...(options.conditionFurniHasUsers && {
-                wiredConditionFurniHasUsers: {
-                    ...existing.wiredConditionFurniHasUsers,
-                    requireAllFurni: existing.wiredConditionFurniHasUsers?.requireAllFurni ?? false
-                }
-            })
+            }
         });
     });
 
@@ -335,6 +345,8 @@ export default function WiredConfigurationDialog({ data, options, onClose }: Wir
                 
                 <WiredUserSpecifierSection options={options.userSpecifier}/>
 
+                <WiredTriggererSection options={options.triggerer}/>
+
                 <WiredTriggerStateSection options={options.triggerState}/>
 
                 <WiredTriggerFilterSection options={options.triggerFilter}/>
@@ -361,7 +373,7 @@ export default function WiredConfigurationDialog({ data, options, onClose }: Wir
 
                 <WiredClickConfigurationSection options={options.clickConfiguration}/>
 
-                <WiredConditionFurniHasUsersSection options={options.conditionFurniHasUsers}/>
+                <WiredConditionFurnitureInsideSection options={options.furnitureInside}/>
 
                 <WiredTeamSection options={options.team}/>
 

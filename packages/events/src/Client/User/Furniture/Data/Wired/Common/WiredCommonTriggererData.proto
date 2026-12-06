@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+message WiredCommonTriggererData {
+    string type = 1;
+    bool any_actor = 2;
+    optional string actor_name = 3;
+}
