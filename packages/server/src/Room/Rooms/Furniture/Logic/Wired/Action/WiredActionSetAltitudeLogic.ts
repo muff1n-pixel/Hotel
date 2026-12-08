@@ -13,15 +13,11 @@ export default class WiredActionSetAltitudeLogic extends WiredActionLogic {
             return;
         }
 
+        const furnitureSelection = this.getFurnitureSelection();
+
         let executed = false;
 
-        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds ?? []) {
-            const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
-
-            if(!roomFurniture) {
-                continue;
-            }
-
+        for(const roomFurniture of furnitureSelection) {
             executed = true;
 
             let depth = roomFurniture.model.position.depth;

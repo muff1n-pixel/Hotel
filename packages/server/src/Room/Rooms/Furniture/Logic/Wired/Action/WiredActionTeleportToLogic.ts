@@ -15,16 +15,14 @@ export default class WiredActionTeleportToLogic extends WiredActionLogic {
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
         if(options?.roomUser) {
-            if(this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.length) {
-                const availableFurnitures = this.roomFurniture.room.furnitures.filter((furniture) => this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.includes(furniture.model.id));
+            const furnitureSelection = this.getFurnitureSelection();
 
-                const randomFurniture = availableFurnitures[Math.floor(Math.random() * availableFurnitures.length)];
+            const randomFurniture = furnitureSelection[Math.floor(Math.random() * furnitureSelection.length)];
 
-                if(randomFurniture) {
-                    await this.setActive();
-                    
-                    options.roomUser.path.teleportTo(RoomPositionOffsetData.fromJSON(randomFurniture.model.position), undefined, false);
-                }
+            if(randomFurniture) {
+                await this.setActive();
+                
+                options.roomUser.path.teleportTo(RoomPositionOffsetData.fromJSON(randomFurniture.model.position), undefined, false);
             }
         }
     }

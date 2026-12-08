@@ -8,19 +8,11 @@ export default class WiredActionToggleRandomStateLogic extends WiredActionLogic 
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.furnitureSelection) {
-            return;
-        }
+        const furnitureSelection = this.getFurnitureSelection();
 
         let executed = false;
 
-        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection.furnitureIds) {
-            const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
-
-            if(!roomFurniture) {
-                continue;
-            }
-
+        for(const roomFurniture of furnitureSelection) {
             executed = true;
 
             const nextState = roomFurniture.model.furniture.animations[Math.floor(Math.random() * roomFurniture.model.furniture.animations.length)];

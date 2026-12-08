@@ -17,13 +17,9 @@ export default class WiredActionAdjustClockLogic extends WiredActionLogic {
 
         const seconds = ((this.roomFurniture.model.data.common?.clock.minutes ?? 0) * 60) + (this.roomFurniture.model.data.common?.clock.seconds ?? 0);
 
-        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds ?? []) {
-            const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
+        const furnitureSelection = this.getFurnitureSelection();
 
-            if(!roomFurniture) {
-                continue;
-            }
-
+        for(const roomFurniture of furnitureSelection) {
             if(!(roomFurniture.logic instanceof RoomFurnitureGameTimerLogic)) {
                 continue;
             }

@@ -22,15 +22,11 @@ export default class WiredActionMoveToDirectionLogic extends WiredActionLogic {
             return;
         }
 
+        const furnitureSelection = this.getFurnitureSelection();
+
         let executed = false;
 
-        for(const furnitureId of this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds ?? []) {
-            const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
-
-            if(!roomFurniture) {
-                continue;
-            }
-
+        for(const roomFurniture of furnitureSelection) {
             executed = true;
 
             let direction: number | null = this.furnitureDirections.get(roomFurniture.model.id) ?? this.roomFurniture.model.data.common?.direction.startDirection;

@@ -13,16 +13,14 @@ export default class WiredActionMoveRotateLogic extends WiredActionLogic {
             return;
         }
 
-        const availableFurnitures = this.roomFurniture.room.furnitures.filter((furniture) =>
-            this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.includes(furniture.model.id)
-        );
+        const furnitureSelection = this.getFurnitureSelection();
 
-        for(const furniture of availableFurnitures) {
+        for(const furniture of furnitureSelection) {
             await this.handleFurnitureRotation(furniture);
             await this.handleFurnitureMovement(furniture);
         }
 
-        if(availableFurnitures.length > 0) {
+        if(furnitureSelection.length > 0) {
             await this.setActive();
         }
     }

@@ -13,9 +13,7 @@ export default class WiredActionBotTeleportToFurniLogic extends WiredActionLogic
             return;
         }
 
-        if(!this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds) {
-            return;
-        }
+        const furnitureSelection = this.getFurnitureSelection();
 
         await this.setActive();
 
@@ -25,13 +23,7 @@ export default class WiredActionBotTeleportToFurniLogic extends WiredActionLogic
             return;
         }
 
-        const targetFurnitureId = this.roomFurniture.model.data.common.furnitureSelection.furnitureIds[Math.floor(Math.random() * this.roomFurniture.model.data.common.furnitureSelection.furnitureIds.length)];
-
-        if(!targetFurnitureId) {
-            return;
-        }
-
-        const targetFurniture = this.roomFurniture.room.furnitures.find((furniture) => furniture.model.id === targetFurnitureId);
+        const targetFurniture = furnitureSelection[Math.floor(Math.random() * furnitureSelection.length)];
 
         if(!targetFurniture) {
             return;

@@ -18,11 +18,9 @@ export default class WiredActionToggleStateLogic extends WiredActionLogic {
             return;
         }
 
-        const availableFurnitures = this.roomFurniture.room.furnitures.filter((furniture) =>
-            this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.includes(furniture.model.id)
-        );
+        const furnitureSelection = this.getFurnitureSelection();
 
-        for(const furniture of availableFurnitures) {
+        for(const furniture of furnitureSelection) {
             const nextAnimation = (this.roomFurniture.model.data.common?.toggle.toggleType === "next")?(furniture.getNextAnimation()):(furniture.getPreviousAnimation());
 
             if(nextAnimation !== null) {
@@ -30,7 +28,7 @@ export default class WiredActionToggleStateLogic extends WiredActionLogic {
             }
         }
 
-        if(availableFurnitures.length > 0) {
+        if(furnitureSelection.length > 0) {
             await this.setActive();
         }
     }
