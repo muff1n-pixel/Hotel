@@ -8,36 +8,38 @@ export default class WiredConditionMatchToPositionStateLogic extends WiredCondit
     }
 
     public async handleCondition(options?: WiredTriggerOptions): Promise<boolean> {
-        if(!this.roomFurniture.model.data?.common?.furnitureState) {
+        const furnitureStateData = this.getFurnitureStateData();
+
+        if(!furnitureStateData) {
             return true;
         }
 
-        for(const furniture of this.roomFurniture.model.data.common.furnitureState.furniture) {
+        for(const furniture of furnitureStateData.furniture) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furniture.furnitureId);
 
             if(!roomFurniture) {
                 continue;
             }
 
-            if(this.roomFurniture.model.data.common?.furnitureState.matchState) {
+            if(furnitureStateData.matchState) {
                 if(roomFurniture.model.animation !== furniture.animation) {
                     return false;
                 }
             }
             
-            if(this.roomFurniture.model.data.common?.furnitureState.matchDirection) {
+            if(furnitureStateData.matchDirection) {
                 if(roomFurniture.model.direction !== furniture.direction) {
                     return false;
                 }
             }
             
-            if(this.roomFurniture.model.data.common?.furnitureState.matchPosition) {
+            if(furnitureStateData.matchPosition) {
                 if(roomFurniture.model.position.row !== furniture.position?.row || roomFurniture.model.position.column !== furniture.position?.column) {
                     return false;
                 }
             }
 
-            if(this.roomFurniture.model.data.common?.furnitureState.matchAltitude) {
+            if(furnitureStateData.matchAltitude) {
                 if(roomFurniture.model.position.depth !== furniture.position?.depth) {
                     return false;
                 }

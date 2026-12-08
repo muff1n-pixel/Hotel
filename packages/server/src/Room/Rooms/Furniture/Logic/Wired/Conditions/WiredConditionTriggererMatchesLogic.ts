@@ -8,16 +8,22 @@ export default class WiredConditionTriggererMatchesLogic extends WiredConditionL
     }
 
     public async handleCondition(options?: WiredTriggerOptions): Promise<boolean> {
-        if(this.roomFurniture.model.data?.common?.triggerer?.type === "user") {
+        const triggererData = this.getTriggererData();
+
+        if(!triggererData) {
+            return false;
+        }
+
+        if(triggererData.type === "user") {
             if(!options?.roomUser) {
                 return false;
             }
 
-            if(this.roomFurniture.model.data.common.triggerer.anyActor) {
+            if(triggererData.anyActor) {
                 return true;
             }
 
-            if(options.roomUser.user.model.name.toLowerCase() !== this.roomFurniture.model.data.common.triggerer.actorName) {
+            if(options.roomUser.user.model.name.toLowerCase() !== triggererData.actorName) {
                 return false;
             }
 

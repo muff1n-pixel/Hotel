@@ -4,6 +4,7 @@ import RoomUser from "../../../Users/RoomUser";
 import WiredActionLogic from "./WiredActionLogic";
 import RoomWired from "../../../Wired/RoomWired";
 import Room from "../../../Room";
+import { UserFurnitureCustomData_UserFurnitreCustomCommonData } from "@pixel63/events/build/Client/User/Furniture/UserFurnitureCustomData";
 
 export type WiredTriggerOptions = {
     roomUser?: RoomUser;
@@ -59,7 +60,27 @@ export default class WiredLogic implements RoomFurnitureLogic {
         this.roomFurniture.setAnimation(101);
     }
 
+    public getTriggererData() {
+        return this.roomFurniture.getCommonData()?.triggerer;
+    }
+
     public getCommonDelayData() {
         return this.roomFurniture.model.data?.common?.delay;
+    }
+
+    public getDirectionsData() {
+        return this.roomFurniture.getCommonData()?.directions;
+    }
+
+    public getFurnitureSelectionData() {
+        return this.roomFurniture.getCommonData()?.furnitureSelection;
+    }
+
+    public getFurnitureInsideData() {
+        return this.roomFurniture.getCommonData()?.furnitureInside;
+    }
+
+    public getFurnitureStateData() {
+        return this.roomFurniture.getCommonData()?.furnitureState;
     }
 }

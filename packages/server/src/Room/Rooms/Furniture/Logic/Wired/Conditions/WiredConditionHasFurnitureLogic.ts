@@ -9,11 +9,14 @@ export default class WiredConditionHasFurnitureLogic extends WiredConditionLogic
     }
 
     public async handleCondition(options?: WiredTriggerOptions): Promise<boolean> {
-        if(!this.roomFurniture.model.data?.common?.furnitureSelection) {
+        const furnitureSelectionData = this.getFurnitureSelectionData();
+        const furnitureInsideData = this.getFurnitureInsideData();
+
+        if(!furnitureSelectionData || !furnitureInsideData) {
             return true;
         }
 
-        for(const furnitureId of this.roomFurniture.model.data.common.furnitureSelection.furnitureIds) {
+        for(const furnitureId of furnitureSelectionData.furnitureIds) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
 
             if(!roomFurniture) {
@@ -21,11 +24,11 @@ export default class WiredConditionHasFurnitureLogic extends WiredConditionLogic
             }
 
             if(!roomFurniture.room.furnitures.some((roomFurnitureInside) => roomFurnitureInside.model.id !== this.roomFurniture.model.id && roomFurnitureInside.isPositionInside(RoomPositionOffsetData.fromJSON(roomFurniture.model.position)))) {
-                if(this.roomFurniture.model.data.common.furnitureInside?.requireAllFurni) {
+                if(furnitureInsideData.requireAllFurni) {
                     return false;
                 }
             }
-            else if(!this.roomFurniture.model.data.common.furnitureInside?.requireAllFurni) {
+            else if(!furnitureInsideData.requireAllFurni) {
                 return true;
             }
         }

@@ -1,0 +1,5 @@
+syntax = "proto3";
+
+message WiredCommonDirectionsData {
+    repeated uint32 directions = 1;
+}

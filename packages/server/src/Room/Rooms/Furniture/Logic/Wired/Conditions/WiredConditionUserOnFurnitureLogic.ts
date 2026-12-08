@@ -9,7 +9,9 @@ export default class WiredConditionUserOnFurnitureLogic extends WiredConditionLo
     }
 
     public async handleCondition(options?: WiredTriggerOptions): Promise<boolean> {
-        if(!this.roomFurniture.model.data?.common?.furnitureSelection) {
+        const furnitureSelectionData = this.getFurnitureSelectionData();
+
+        if(!furnitureSelectionData) {
             return true;
         }
 
@@ -17,7 +19,7 @@ export default class WiredConditionUserOnFurnitureLogic extends WiredConditionLo
             return true;
         }
 
-        for(const furnitureId of this.roomFurniture.model.data.common.furnitureSelection.furnitureIds) {
+        for(const furnitureId of furnitureSelectionData.furnitureIds) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
 
             if(!roomFurniture) {

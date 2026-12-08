@@ -35,6 +35,8 @@ import WiredTriggerStateSection, { type WiredTriggerStateSectionProps } from "./
 import WiredUserMessageOptionSection, { type WiredUserMessageOptionSectionProps } from "./ConfigurationSections/WiredUserMessageOptionSection";
 import WiredUserSpecifierSection, { type WiredUserSpecifierSectionProps } from "./ConfigurationSections/WiredUserSpecifierSection";
 import WiredTriggererSection, { WiredTriggererSectionProps } from "./ConfigurationSections/WiredTriggererSection";
+import WiredDirectionsSection, { WiredDirectionsSectionProps } from "./ConfigurationSections/WiredDirectionsSection";
+import WiredUserTriggererSection, { WiredUserTriggererSectionProps } from "./ConfigurationSections/WiredUserTriggererSection";
 
 export type WiredConfigurationDialogProps = RoomFurnitureLogicDialogProps & {
     options: {
@@ -46,6 +48,7 @@ export type WiredConfigurationDialogProps = RoomFurnitureLogicDialogProps & {
         furnitureState?: WiredFurnitureStateSectionProps["options"];
         movement?: WiredMovementSectionProps["options"];
         direction?: WiredDirectionSectionProps["options"];
+        directions?: WiredDirectionsSectionProps["options"];
         altitude?: WiredAltitudeSectionProps["options"];
         toggle?: WiredToggleSectionProps["options"];
         freeze?: WiredFreezeSectionProps["options"];
@@ -61,6 +64,7 @@ export type WiredConfigurationDialogProps = RoomFurnitureLogicDialogProps & {
         time?: WiredTimeSectionProps["options"];
         clock?: WiredClockSectionProps["options"];
         furnitureSelection?: WiredFurnitureSelectionSectionProps["options"];
+        userTriggerer?: WiredUserTriggererSectionProps["options"];
     };
 };
 
@@ -211,6 +215,12 @@ export default function WiredConfigurationDialog({ data, options, onClose }: Wir
                         blockCollidingWithUsers: common?.direction?.blockCollidingWithUsers ?? true
                     }
                 }),
+                ...(options.directions && {
+                    directions: {
+                        ...common?.directions,
+                        directions: common?.directions?.directions ?? [],
+                    }
+                }),
                 ...(options.altitude && {
                     altitude: {
                         ...common?.altitude,
@@ -283,6 +293,13 @@ export default function WiredConfigurationDialog({ data, options, onClose }: Wir
                         type: common?.triggerer?.type ?? "user",
                         anyActor: common?.triggerer?.anyActor ?? true,
                         actorName: common?.triggerer?.actorName ?? undefined
+                    }
+                }),
+                ...(options.userTriggerer && {
+                    userTriggerer: {
+                        ...common?.userTriggerer,
+                        allOfTheUsers: common?.userTriggerer?.allOfTheUsers ?? true,
+                        usersSource: common?.userTriggerer?.usersSource ?? "triggerer"
                     }
                 })
             }
@@ -360,6 +377,8 @@ export default function WiredConfigurationDialog({ data, options, onClose }: Wir
                 <WiredMovementSection options={options.movement}/>
 
                 <WiredDirectionSection options={options.direction}/>
+                
+                <WiredDirectionsSection options={options.directions}/>
 
                 <WiredAltitudeSection options={options.altitude}/>
 
@@ -384,6 +403,8 @@ export default function WiredConfigurationDialog({ data, options, onClose }: Wir
                 <WiredClockSection options={options.clock}/>
 
                 <WiredTimeSection options={options.time}/>
+
+                <WiredUserTriggererSection options={options.userTriggerer}/>
 
                 <WiredFurnitureSelectionSection options={options.furnitureSelection}/>
 

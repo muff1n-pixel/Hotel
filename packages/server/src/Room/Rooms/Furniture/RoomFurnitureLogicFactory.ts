@@ -108,6 +108,7 @@ import RoomFurniturePetToyLogic from "./Logic/RoomFurniturePetToyLogic";
 import RoomFurniturePetNestLogic from "./Logic/RoomFurniturePetNestLogic";
 import WiredConditionHasFurnitureLogic from "./Logic/Wired/Conditions/WiredConditionHasFurnitureLogic";
 import WiredConditionTriggererMatchesLogic from "./Logic/Wired/Conditions/WiredConditionTriggererMatchesLogic";
+import WiredConditionUserDirectionMatchesLogic from "./Logic/Wired/Conditions/WiredConditionUserDirectionMatchesLogic";
 
 export default class RoomFurnitureLogicFactory {
     public static getLogic(roomFurniture: RoomFurniture): RoomFurnitureLogic | null {
@@ -507,6 +508,9 @@ export default class RoomFurnitureLogicFactory {
 
             case "wf_cnd_triggerer_match":
                 return new WiredConditionTriggererMatchesLogic(roomFurniture);
+
+            case "wf_cnd_actor_dir":
+                return new WiredConditionUserDirectionMatchesLogic(roomFurniture);
         }
 
         return null;

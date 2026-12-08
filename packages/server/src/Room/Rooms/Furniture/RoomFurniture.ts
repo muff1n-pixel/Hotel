@@ -9,6 +9,7 @@ import Directions from "../../../Helpers/Directions.js";
 import RoomFurnitureStackHelperLogic from "./Logic/RoomFurnitureStackHelperLogic.js";
 import RoomServer from "../../RoomServer.js";
 import RoomActor from "../Actor/RoomActor.js";
+import { UserFurnitureCustomData_UserFurnitreCustomCommonData } from "@pixel63/events/build/Client/User/Furniture/UserFurnitureCustomData.js";
 
 export default class RoomFurniture<T = unknown> {
     public preoccupiedByActionHandler: boolean = false;
@@ -206,6 +207,10 @@ export default class RoomFurniture<T = unknown> {
 
     public getData(): UserFurnitureCustomData {
         return UserFurnitureCustomData.fromJSON(this.model.data ?? {});
+    }
+
+    public getCommonData(): UserFurnitureCustomData_UserFurnitreCustomCommonData | undefined {
+        return this.model.data?.common;
     }
 
     public getOffsetPosition(offset: number, direction: number | null = this.model.direction): RoomPositionOffsetData {

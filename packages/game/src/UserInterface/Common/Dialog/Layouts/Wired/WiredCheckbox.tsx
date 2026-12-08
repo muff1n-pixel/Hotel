@@ -1,8 +1,10 @@
+import { ReactNode } from "react";
+
 export type WiredCheckboxProps = {
     value: boolean;
     onChange: (value: boolean) => void;
 
-    label: string;
+    label: ReactNode;
 };
 
 export default function WiredCheckbox({ label, value, onChange }: WiredCheckboxProps) {

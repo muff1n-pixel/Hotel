@@ -24,6 +24,7 @@ import "Client/User/Furniture/Data/Wired/Common/WiredCommonUserMessageData.proto
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonBotData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonMovementData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonDirectionData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonDirectionsData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonClockData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonScoreData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonTeamData.proto";
@@ -39,6 +40,7 @@ import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggerStateData.prot
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonUserSpecifierData.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonFurnitureInside.proto";
 import "Client/User/Furniture/Data/Wired/Common/WiredCommonTriggererData.proto";
+import "Client/User/Furniture/Data/Wired/Common/WiredCommonUserTriggererData.proto";
 
 message UserFurnitureCustomData {
     message UserFurnitreCustomCommonData {
@@ -55,6 +57,7 @@ message UserFurnitureCustomData {
         WiredCommonBotData bot = 8;
         WiredCommonMovementData movement = 9;
         WiredCommonDirectionData direction = 10;
+        WiredCommonDirectionsData directions = 51;
         WiredCommonClockData clock = 11;
         WiredCommonScoreData score = 12;
         WiredCommonTeamData team = 13;
@@ -70,6 +73,7 @@ message UserFurnitureCustomData {
         WiredCommonUserSpecifierData user_specifier = 23;
         WiredCommonFurnitureInside furniture_inside = 49;
         WiredCommonTriggererData triggerer = 50;
+        WiredCommonUserTriggererData user_triggerer = 52;
     }
 
     UserFurnitreCustomCommonData common = 100;

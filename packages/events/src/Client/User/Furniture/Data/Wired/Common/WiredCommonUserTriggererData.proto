@@ -1,0 +1,6 @@
+syntax = "proto3";
+
+message WiredCommonUserTriggererData {
+    bool all_of_the_users = 1;
+    string users_source = 2;
+}
