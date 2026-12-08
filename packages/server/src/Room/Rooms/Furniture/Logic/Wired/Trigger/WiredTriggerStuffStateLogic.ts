@@ -16,20 +16,27 @@ export default class WiredTriggerStuffStateLogic extends WiredTriggerLogic {
             return false;
         }
 
-        if(this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureSource === "list" && this.roomFurniture.model.data?.common?.furnitureSelection.furnitureIds.length) {
-            const index = this.roomFurniture.model.data.common?.furnitureSelection?.furnitureIds.indexOf(options.roomFurniture.model.id);
+        const furnitureSelectionData = this.getFurnitureSelectionData();
+        const furnitureSelection = this.getFurnitureSelection();
 
-            if(index !== -1) {
-                if(this.roomFurniture.model.data.common?.triggerState?.trigger === "all") {
-                    return true;
+        const roomFurniture = furnitureSelection.find((roomFurniture) => roomFurniture.model.id === options.roomFurniture?.model.id);
+
+        if(roomFurniture) {
+            if(this.roomFurniture.model.data?.common?.triggerState?.trigger === "all") {
+                return true;
+            }
+            else if(this.roomFurniture.model.data?.common?.triggerState?.trigger === "state") {
+                const index = furnitureSelectionData?.furnitureIds.findIndex((furnitureId) => furnitureId === roomFurniture.model.id) ?? -1;
+
+                if(index === -1) {
+                    return false;
                 }
-                else if(this.roomFurniture.model.data.common?.triggerState?.trigger === "state") {
-                    const expectedState = this.roomFurniture.model.data.common?.triggerState?.furnitureTriggerStates.at(index);
 
-                    if(expectedState !== undefined) {
-                        if(options.roomFurniture.model.animation === expectedState) {
-                            return true;
-                        }
+                const expectedState = this.roomFurniture.model.data.common?.triggerState?.furnitureTriggerStates.at(index);
+
+                if(expectedState !== undefined) {
+                    if(options.roomFurniture.model.animation === expectedState) {
+                        return true;
                     }
                 }
             }

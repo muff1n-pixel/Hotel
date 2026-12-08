@@ -9,20 +9,14 @@ export default class WiredConditionFurniHasUserLogic extends WiredConditionLogic
     }
 
     public async handleCondition(options?: WiredTriggerOptions): Promise<boolean> {
-        const furnitureSelectionData = this.getFurnitureSelectionData();
+        const furnitureSelection = this.getFurnitureSelection();
         const furnitureInsideData = this.getFurnitureInsideData();
 
-        if(!furnitureSelectionData || !furnitureInsideData) {
+        if(!furnitureInsideData) {
             return false;
         }
 
-        for(const furnitureId of furnitureSelectionData.furnitureIds) {
-            const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furnitureId);
-
-            if(!roomFurniture) {
-                continue;
-            }
-
+        for(const roomFurniture of furnitureSelection) {
             if(!roomFurniture.room.users.some((roomUser) => roomFurniture.isPositionInside(RoomPositionOffsetData.fromJSON(roomUser.position)))) {
                 if(furnitureInsideData.requireAllFurni) {
                     return false;

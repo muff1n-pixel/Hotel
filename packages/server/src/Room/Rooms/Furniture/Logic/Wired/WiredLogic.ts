@@ -76,6 +76,30 @@ export default class WiredLogic implements RoomFurnitureLogic {
         return this.roomFurniture.getCommonData()?.furnitureSelection;
     }
 
+    public getFurnitureSelection(): RoomFurniture[] {
+        const furnitureSelectionData = this.getFurnitureSelectionData();
+
+        if(!furnitureSelectionData) {
+            return [];
+        }
+
+        if(furnitureSelectionData.furnitureSource === "list") {
+            return this.roomFurniture.room.furnitures.filter((roomFurniture) => furnitureSelectionData.furnitureIds.includes(roomFurniture.model.id));
+        }
+
+        return [];
+    }
+
+    public getTargetFurnitureSelection(): RoomFurniture[] {
+        const furnitureSelectionData = this.getFurnitureSelectionData();
+
+        if(!furnitureSelectionData) {
+            return [];
+        }
+
+        return this.roomFurniture.room.furnitures.filter((roomFurniture) => furnitureSelectionData.targetFurnitureIds.includes(roomFurniture.model.id));
+    }
+
     public getFurnitureInsideData() {
         return this.roomFurniture.getCommonData()?.furnitureInside;
     }

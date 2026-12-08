@@ -20,7 +20,9 @@ export default class WiredTriggerClockCounterLogic extends WiredTriggerLogic {
             return false;
         }
 
-        if(!this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureIds.includes(options.roomFurniture.model.id)) {
+        const furnitureSelection = this.getFurnitureSelection();
+
+        if(!furnitureSelection.some((roomFurniture) => roomFurniture.model.id === options.roomFurniture?.model.id)) {
             return false;
         }
 

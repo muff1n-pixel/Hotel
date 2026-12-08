@@ -14,10 +14,10 @@ export default class WiredTriggerUserClickTileLogic extends WiredTriggerLogic {
     }
 
     public shouldTrigger(options?: WiredTriggerOptions, position?: RoomPositionData): boolean {
-        if(this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureSource === "list" && this.roomFurniture.model.data?.common?.furnitureSelection.furnitureIds.length) {
-            if(this.roomFurniture.model.data.common?.furnitureSelection.furnitureIds.some((furnitureId) => this.roomFurniture.room.furnitures.find((furniture) => furniture.model.id === furnitureId)?.isPositionInside(RoomPositionOffsetData.fromJSON(position)))) {
+        const furnitureSelection = this.getFurnitureSelection();
+
+        if(furnitureSelection.some((roomFurniture) => roomFurniture.isPositionInside(RoomPositionOffsetData.fromJSON(position)))) {
                 return true;
-            }
         }
 
         return false;

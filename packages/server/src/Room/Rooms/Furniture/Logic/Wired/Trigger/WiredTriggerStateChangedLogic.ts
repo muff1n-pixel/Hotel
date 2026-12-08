@@ -17,10 +17,10 @@ export default class WiredTriggerStateChangedLogic extends WiredTriggerLogic {
             return false;
         }
 
-        if(this.roomFurniture.model.data?.common?.furnitureSelection?.furnitureSource === "list" && this.roomFurniture.model.data?.common?.furnitureSelection.furnitureIds.length) {
-            if(this.roomFurniture.model.data.common?.furnitureSelection.furnitureIds.includes(options?.roomFurniture.model.id)) {
-                return true;
-            }
+        const furnitureSelection = this.getFurnitureSelection();
+
+        if(furnitureSelection.some((roomFurniture) => roomFurniture.model.id === options?.roomFurniture?.model.id)) {
+            return true;
         }
 
         return false;
