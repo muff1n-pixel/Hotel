@@ -18,13 +18,10 @@ export default class WiredActionBotFollowUserLogic extends WiredActionLogic {
 
         await this.setActive();
 
-        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.common?.bot?.botName?.toLowerCase());
+        const bot = this.getBot();
+        const botData = this.getBotData();
 
-        if(!bot) {
-            return;
-        }
-
-        if(this.roomFurniture.model.data.common?.bot.stopFollowing) {
+        if(botData.stopFollowing) {
             bot.stopFollowingUser(options.roomUser);
         }
         else {

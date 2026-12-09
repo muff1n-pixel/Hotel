@@ -17,8 +17,10 @@ export default class WiredTriggerUserEntersRoomLogic extends WiredTriggerLogic {
             return false;
         }
 
-        if(this.roomFurniture.model.data?.common?.userSpecifier?.match === "user") {
-            if(options.roomUser.user.model.name === this.roomFurniture.model.data?.common?.userSpecifier.matchUser) {
+        const userSpecifierData = this.getUserSpecifierData();
+
+        if(userSpecifierData.match === "user") {
+            if(options.roomUser.user.model.name === userSpecifierData.matchUser) {
                 return true;
             }
        

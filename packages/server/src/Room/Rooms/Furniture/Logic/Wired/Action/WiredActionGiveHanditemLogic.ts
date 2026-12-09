@@ -1,8 +1,7 @@
 import RoomFurniture from "../../../RoomFurniture";
 import { WiredTriggerOptions } from "../WiredLogic";
 import WiredActionLogic from "../WiredActionLogic";
-import { RoomUserFrozenEffect } from "../../../../Users/Interfaces/RoomUserFrozenEffect";
-import { HotelAlertData, RoomActorChatData } from "@pixel63/events";
+import { RoomActorChatData } from "@pixel63/events";
 
 export default class WiredActionGiveHanditemLogic extends WiredActionLogic {
     constructor(roomFurniture: RoomFurniture) {
@@ -10,22 +9,18 @@ export default class WiredActionGiveHanditemLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.handitem) {
-            return;
-        }
-
         if(!options?.roomUser) {
             return;
         }
 
+        const handitemData = this.getHanditemData();
+
         await this.setActive();
 
-        if(this.roomFurniture.model.data.common?.bot?.giveHanditemUsingBot) {
-            const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.common?.bot?.botName?.toLowerCase());
+        const botData = this.getBotData();
 
-            if(!bot) {
-                return;
-            }
+        if(botData.giveHanditemUsingBot) {
+            const bot = this.getBot();
 
             bot.room.sendProtobuff(RoomActorChatData, RoomActorChatData.create({
                 actor: {
@@ -39,6 +34,6 @@ export default class WiredActionGiveHanditemLogic extends WiredActionLogic {
             }));
         }
 
-        options.roomUser.pose.setEffect(`CarryItem.${this.roomFurniture.model.data.common?.handitem.handitem}`);
+        options.roomUser.pose.setEffect(`CarryItem.${handitemData.handitem}`);
     }
 }

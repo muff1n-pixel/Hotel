@@ -14,6 +14,7 @@ export default class WiredActionSetAltitudeLogic extends WiredActionLogic {
         }
 
         const furnitureSelection = this.getFurnitureSelection();
+        const altitudeData = this.getAltitudeData();
 
         let executed = false;
 
@@ -22,21 +23,21 @@ export default class WiredActionSetAltitudeLogic extends WiredActionLogic {
 
             let depth = roomFurniture.model.position.depth;
 
-            switch(this.roomFurniture.model.data.common?.altitude.action) {
+            switch(altitudeData.action) {
                 case "increase": {
-                    depth += this.roomFurniture.model.data.common?.altitude.depth;
+                    depth += altitudeData.depth;
                     
                     break;
                 }
 
                 case "decrease": {
-                    depth -= this.roomFurniture.model.data.common?.altitude.depth;
+                    depth -= altitudeData.depth;
                     
                     break;
                 }
 
                 case "set": {
-                    depth = this.roomFurniture.model.data.common?.altitude.depth;
+                    depth = altitudeData.depth;
                     
                     break;
                 }

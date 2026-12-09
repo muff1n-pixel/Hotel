@@ -13,13 +13,10 @@ export default class WiredActionBotTalkLogic extends WiredActionLogic {
             return;
         }
 
+        const bot = this.getBot();
+        const userMessageData = this.getUserMessageData();
+
         await this.setActive();
-
-        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.common?.bot?.botName?.toLowerCase());
-
-        if(!bot) {
-            return;
-        }
 
         bot.room.sendProtobuff(RoomActorChatData, RoomActorChatData.create({
             actor: {
@@ -28,7 +25,7 @@ export default class WiredActionBotTalkLogic extends WiredActionLogic {
                 }
             },
 
-            message: this.roomFurniture.model.data.common?.userMessage?.message ?? "",
+            message: userMessageData.message,
             roomChatStyleId: "bot_guide",
             options: {
                 // TODO: add shout

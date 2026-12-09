@@ -20,6 +20,8 @@ export default class WiredTriggerClockCounterLogic extends WiredTriggerLogic {
             return false;
         }
 
+        const clockData = this.getClockData();
+
         const furnitureSelection = this.getFurnitureSelection();
 
         if(!furnitureSelection.some((roomFurniture) => roomFurniture.model.id === options.roomFurniture?.model.id)) {
@@ -29,7 +31,7 @@ export default class WiredTriggerClockCounterLogic extends WiredTriggerLogic {
         const minutes = Math.floor(seconds / 60);
         const remainingSeconds = seconds % 60;
 
-        if(this.roomFurniture.model.data?.common?.clock?.minute !== minutes || this.roomFurniture.model.data?.common?.clock?.second !== remainingSeconds) {
+        if(clockData.minute !== minutes || clockData.second !== remainingSeconds) {
             return false;
         }
 

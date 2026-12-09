@@ -4,6 +4,7 @@ import WiredActionLogic from "../WiredActionLogic";
 import RoomBattleBanzaiGame from "../../../../Games/BattleBanzai/RoomBattleBanzaiGame";
 import RoomFreezeGame from "../../../../Games/Freeze/RoomFreezeGame";
 import { RoomGameConstructor } from "../../../../Games/RoomGame";
+import { WiredCommonTeamData } from "@pixel63/events";
 
 export default class WiredActionJoinTeamLogic extends WiredActionLogic {
     constructor(roomFurniture: RoomFurniture) {
@@ -11,15 +12,13 @@ export default class WiredActionJoinTeamLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.team) {
-            return;
-        }
+        const teamData = this.getTeamData();
 
         if(!options?.roomUser) {
             return;
         }
 
-        const gameConstructor = this.getGameConstructor();
+        const gameConstructor = this.getGameConstructor(teamData);
 
         if(!gameConstructor) {
             return;
@@ -27,13 +26,13 @@ export default class WiredActionJoinTeamLogic extends WiredActionLogic {
 
         const game = this.roomFurniture.room.games.getOrAddGame(gameConstructor);
 
-        game.players.addPlayer(options.roomUser, this.roomFurniture.model.data.common?.team.team);
+        game.players.addPlayer(options.roomUser, teamData.team);
 
         await this.setActive();
     }
 
-    private getGameConstructor(): RoomGameConstructor | null {
-        switch(this.roomFurniture.model.data?.common?.team?.game) {
+    private getGameConstructor(teamData: WiredCommonTeamData): RoomGameConstructor | null {
+        switch(teamData.game) {
             case "battle_banzai":
                 return RoomBattleBanzaiGame;
 

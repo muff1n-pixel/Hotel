@@ -1,3 +1,4 @@
+import { logger } from "../../../../RoomLogger";
 import RoomUser from "../../../Users/RoomUser";
 import RoomFurniture from "../../RoomFurniture";
 import WiredActionLogic from "./WiredActionLogic";
@@ -52,7 +53,9 @@ export default class WiredTriggerLogic extends WiredLogic {
             const logic = furniture.logic as WiredActionLogic;
 
             await logic.handleTrigger?.(options);
-        }));
+        })).catch((error) => {
+            logger.info('Wired trigger execution failed', error);
+        });
     }
 
     public handleExecution(options?: WiredTriggerOptions, ...args: any[]) {

@@ -1,7 +1,6 @@
 import RoomFurniture from "../../../RoomFurniture";
 import { WiredTriggerOptions } from "../WiredLogic";
 import WiredActionLogic from "../WiredActionLogic";
-import { RoomBotsData } from "@pixel63/events";
 import { RoomWiredLogLevel } from "../../../../Wired/Interfaces/RoomWiredLogLevel";
 
 export default class WiredActionLogLogic extends WiredActionLogic {
@@ -10,10 +9,9 @@ export default class WiredActionLogLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.log) {
-            return;
-        }
+        const logData = this.getLogData();
+        const userMessageData = this.getUserMessageData();
 
-        this.roomWired.addLog(this.roomFurniture.model.data.common?.log?.level as RoomWiredLogLevel, "", this.roomFurniture.model.data.common?.userMessage?.message ?? "");
+        this.roomWired.addLog(logData.level as RoomWiredLogLevel, "", userMessageData.message ?? "");
     }
 }

@@ -1,7 +1,6 @@
 import RoomFurniture from "../../../RoomFurniture";
 import { WiredTriggerOptions } from "../WiredLogic";
 import WiredActionLogic from "../WiredActionLogic";
-import { RoomUserFrozenEffect } from "../../../../Users/Interfaces/RoomUserFrozenEffect";
 import { HotelAlertData, RoomActorChatData } from "@pixel63/events";
 
 export default class WiredActionKickUserLogic extends WiredActionLogic {
@@ -13,6 +12,8 @@ export default class WiredActionKickUserLogic extends WiredActionLogic {
         if(!options?.roomUser) {
             return;
         }
+        
+        const userMessageData = this.getUserMessageData();
 
         await this.setActive();
 
@@ -37,7 +38,7 @@ export default class WiredActionKickUserLogic extends WiredActionLogic {
         options.roomUser.disconnect();
 
         options.roomUser.user.sendProtobuff(HotelAlertData, HotelAlertData.create({
-            message: "You were kicked by a Wired Action: " + (this.roomFurniture.model.data?.common?.userMessage?.message ?? "No message provided."),
+            message: "You were kicked by a Wired Action: " + (userMessageData.message ?? "No message provided."),
         }));
     }
 }

@@ -9,37 +9,35 @@ export default class WiredActionMatchToPositionStateLogic extends WiredActionLog
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.furnitureState) {
-            return;
-        }
+        const furnitureStateData = this.getFurnitureStateData();
 
         let executed: boolean = false;
 
-        for(const furniture of this.roomFurniture.model.data.common.furnitureState.furniture) {
+        for(const furniture of furnitureStateData.furniture) {
             const roomFurniture = this.roomFurniture.room.furnitures.find((roomFurniture) => roomFurniture.model.id === furniture.furnitureId);
 
             if(!roomFurniture) {
                 continue;
             }
 
-            if(this.roomFurniture.model.data.common?.furnitureState.matchState) {
+            if(furnitureStateData.matchState) {
                 roomFurniture.setAnimation(furniture.animation);
             }
             
-            if(this.roomFurniture.model.data.common?.furnitureState.matchDirection) {
+            if(furnitureStateData.matchDirection) {
                 await roomFurniture.setDirection(furniture.direction);
             }
             
-            if(this.roomFurniture.model.data.common?.furnitureState.matchPosition && furniture.position) {
+            if(furnitureStateData.matchPosition && furniture.position) {
                 const position = RoomPositionData.fromJSON(furniture.position);
 
-                if(!this.roomFurniture.model.data.common?.furnitureState.matchAltitude) {
+                if(!furnitureStateData.matchAltitude) {
                     position.depth = roomFurniture.model.position.depth;
                 }
 
                 await roomFurniture.movePosition(position);
             }
-            else if(this.roomFurniture.model.data.common?.furnitureState.matchAltitude && furniture.position) {
+            else if(furnitureStateData.matchAltitude && furniture.position) {
                 const position = RoomPositionData.fromJSON(roomFurniture.model.position);
 
                 position.depth = furniture.position.depth;

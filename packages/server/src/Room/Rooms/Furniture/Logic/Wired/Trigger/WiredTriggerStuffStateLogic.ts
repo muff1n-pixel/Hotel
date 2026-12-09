@@ -18,21 +18,22 @@ export default class WiredTriggerStuffStateLogic extends WiredTriggerLogic {
 
         const furnitureSelectionData = this.getFurnitureSelectionData();
         const furnitureSelection = this.getFurnitureSelection();
+        const triggerState = this.getTriggerStateData();
 
         const roomFurniture = furnitureSelection.find((roomFurniture) => roomFurniture.model.id === options.roomFurniture?.model.id);
 
         if(roomFurniture) {
-            if(this.roomFurniture.model.data?.common?.triggerState?.trigger === "all") {
+            if(triggerState.trigger === "all") {
                 return true;
             }
-            else if(this.roomFurniture.model.data?.common?.triggerState?.trigger === "state") {
+            else if(triggerState.trigger === "state") {
                 const index = furnitureSelectionData?.furnitureIds.findIndex((furnitureId) => furnitureId === roomFurniture.model.id) ?? -1;
 
                 if(index === -1) {
                     return false;
                 }
 
-                const expectedState = this.roomFurniture.model.data.common?.triggerState?.furnitureTriggerStates.at(index);
+                const expectedState = triggerState.furnitureTriggerStates.at(index);
 
                 if(expectedState !== undefined) {
                     if(options.roomFurniture.model.animation === expectedState) {

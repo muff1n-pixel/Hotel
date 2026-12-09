@@ -30,11 +30,9 @@ export default class WiredTriggerAtGivenTimeLogic extends WiredTriggerLogic {
             return false;
         }
 
-        if(!this.roomFurniture.model.data?.common?.time?.atSeconds) {
-            return false;
-        }
+        const timeData = this.getTimeData();
 
-        if(performance.now() < this.readyAtTimestamp + (this.roomFurniture.model.data.common?.time.atSeconds * 1000)) {
+        if(performance.now() < this.readyAtTimestamp + (timeData.atSeconds * 1000)) {
             return false;
         }
 

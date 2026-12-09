@@ -15,7 +15,9 @@ export default class WiredTriggerPeriodicallyLogic extends WiredTriggerLogic {
     public shouldTrigger() {
         const elapsed = performance.now() - this.lastTriggered;
 
-        if(elapsed < (this.roomFurniture.model.data?.common?.time?.seconds ?? 5) * 1000) {
+        const timeData = this.getTimeData();
+
+        if(elapsed < timeData.seconds * 1000) {
             return false;
         }
 

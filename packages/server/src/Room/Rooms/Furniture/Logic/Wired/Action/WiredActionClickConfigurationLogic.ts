@@ -9,14 +9,12 @@ export default class WiredActionClickConfigurationLogic extends WiredActionLogic
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.clickConfiguration) {
-            return;
-        }
+        const clickConfigurationData = this.getClickConfigurationData();
 
         this.roomFurniture.room.clickConfiguration = RoomClickConfigurationData.create({
             enabled: true,
-            userBehaviour: this.roomFurniture.model.data.common?.clickConfiguration.userBehaviour,
-            furnitureBehaviour: this.roomFurniture.model.data.common?.clickConfiguration.furnitureBehaviour,
+            userBehaviour: clickConfigurationData.userBehaviour,
+            furnitureBehaviour: clickConfigurationData.furnitureBehaviour,
         });
 
         this.roomFurniture.room.sendProtobuff(RoomClickConfigurationData, this.roomFurniture.room.clickConfiguration);

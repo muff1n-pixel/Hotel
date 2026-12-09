@@ -1,7 +1,7 @@
 import RoomFurniture from "../../../RoomFurniture";
 import { WiredTriggerOptions } from "../WiredLogic";
 import WiredActionLogic from "../WiredActionLogic";
-import { RoomFurnitureMovedData, RoomPositionData, RoomPositionOffsetData } from "@pixel63/events";
+import { RoomPositionData, RoomPositionOffsetData } from "@pixel63/events";
 import RoomUser from "../../../../Users/RoomUser";
 import Directions from "../../../../../../Helpers/Directions";
 import WiredTriggerCollisionLogic from "../Trigger/WiredTriggerCollisionLogic";
@@ -18,18 +18,15 @@ export default class WiredActionMoveToDirectionLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.direction) {
-            return;
-        }
-
         const furnitureSelection = this.getFurnitureSelection();
+        const directionData = this.getDirectionData();
 
         let executed = false;
 
         for(const roomFurniture of furnitureSelection) {
             executed = true;
 
-            let direction: number | null = this.furnitureDirections.get(roomFurniture.model.id) ?? this.roomFurniture.model.data.common?.direction.startDirection;
+            let direction: number | null = this.furnitureDirections.get(roomFurniture.model.id) ?? directionData.startDirection;
 
             let nextPosition = this.getFurniturePosition(roomFurniture, direction);
 
@@ -49,7 +46,7 @@ export default class WiredActionMoveToDirectionLogic extends WiredActionLogic {
                 }
             }
 
-            if(this.roomFurniture.model.data.common?.direction.blockCollidingWithUsers) {
+            if(directionData.blockCollidingWithUsers) {
                 const blockingUser = this.roomFurniture.room.getRoomUserAtPosition(RoomPositionOffsetData.fromJSON(nextPosition));
                 
                 if(blockingUser) {

@@ -9,15 +9,13 @@ export default class WiredActionFreezeLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.freeze) {
-            return;
-        }
+        const freezeData = this.getFreezeData();
 
         if(!options?.roomUser) {
             return;
         }
 
-        options.roomUser.setFrozen(true, this.getFrozenEffect(), this.roomFurniture.model.data.common?.freeze.unfreezeWhenTeleporting);
+        options.roomUser.setFrozen(true, this.getFrozenEffect(), freezeData.unfreezeWhenTeleporting);
 
         await this.setActive();
     }

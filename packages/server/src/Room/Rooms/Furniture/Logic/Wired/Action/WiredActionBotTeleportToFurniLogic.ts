@@ -13,15 +13,10 @@ export default class WiredActionBotTeleportToFurniLogic extends WiredActionLogic
             return;
         }
 
+        const bot = this.getBot();
         const furnitureSelection = this.getFurnitureSelection();
 
         await this.setActive();
-
-        const bot = this.roomFurniture.room.bots.find((bot) => bot.model.name.toLowerCase() === this.roomFurniture.model.data?.common?.bot?.botName?.toLowerCase());
-
-        if(!bot) {
-            return;
-        }
 
         const targetFurniture = furnitureSelection[Math.floor(Math.random() * furnitureSelection.length)];
 

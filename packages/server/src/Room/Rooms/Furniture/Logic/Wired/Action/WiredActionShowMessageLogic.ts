@@ -10,30 +10,30 @@ export default class WiredActionShowMessageLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(this.roomFurniture.model.data?.common?.userMessage?.message.length) {
-            const roomUsers = this.getRoomUsersForMessage(options?.roomUser?.user.model.id);
+        const userMessageData = this.getUserMessageData();
 
-            if(!roomUsers.length) {
-                return;
-            }
+        const roomUsers = this.getRoomUsersForMessage(options?.roomUser?.user.model.id);
 
-            await this.setActive();
+        if(!roomUsers.length) {
+            return;
+        }
 
-            for(const roomUser of roomUsers) {
-                roomUser.user.sendProtobuff(RoomActorChatData, RoomActorChatData.create({
-                    actor: {
-                        user: {
-                            userId: roomUser.user.model.id
-                        }
-                    },
+        await this.setActive();
 
-                    message: this.roomFurniture.model.data.common.userMessage.message,
-                    roomChatStyleId: "notification",
-                    options: {
-                        hideUsername: true
+        for(const roomUser of roomUsers) {
+            roomUser.user.sendProtobuff(RoomActorChatData, RoomActorChatData.create({
+                actor: {
+                    user: {
+                        userId: roomUser.user.model.id
                     }
-                }));
-            }
+                },
+
+                message: userMessageData.message,
+                roomChatStyleId: "notification",
+                options: {
+                    hideUsername: true
+                }
+            }));
         }
     }
 

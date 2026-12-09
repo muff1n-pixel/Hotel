@@ -1,7 +1,7 @@
 import RoomFurniture from "../../../RoomFurniture";
 import { WiredTriggerOptions } from "../WiredLogic";
 import WiredActionLogic from "../WiredActionLogic";
-import { RoomFurnitureMovedData, RoomPositionData, RoomPositionOffsetData } from "@pixel63/events";
+import { RoomPositionData, RoomPositionOffsetData, WiredCommonMovementData } from "@pixel63/events";
 
 export default class WiredActionMoveRotateLogic extends WiredActionLogic {
     constructor(roomFurniture: RoomFurniture) {
@@ -9,15 +9,12 @@ export default class WiredActionMoveRotateLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.movement) {
-            return;
-        }
-
         const furnitureSelection = this.getFurnitureSelection();
+        const movementData = this.getMovementData();
 
         for(const furniture of furnitureSelection) {
-            await this.handleFurnitureRotation(furniture);
-            await this.handleFurnitureMovement(furniture);
+            await this.handleFurnitureRotation(furniture, movementData);
+            await this.handleFurnitureMovement(furniture, movementData);
         }
 
         if(furnitureSelection.length > 0) {
@@ -25,10 +22,10 @@ export default class WiredActionMoveRotateLogic extends WiredActionLogic {
         }
     }
 
-    private async handleFurnitureMovement(roomFurniture: RoomFurniture) {
+    private async handleFurnitureMovement(roomFurniture: RoomFurniture, movementData: WiredCommonMovementData) {
         let offsetPosition: RoomPositionOffsetData | null = null;
 
-        switch(this.roomFurniture.model.data?.common?.movement?.movement) {
+        switch(movementData.movement) {
             case "0":
             case "1":
             case "2":
@@ -37,7 +34,7 @@ export default class WiredActionMoveRotateLogic extends WiredActionLogic {
             case "5":
             case "6":
             case "7": {
-                offsetPosition = roomFurniture.getOffsetPosition(1, parseInt(this.roomFurniture.model.data.common?.movement.movement));
+                offsetPosition = roomFurniture.getOffsetPosition(1, parseInt(movementData.movement));
                 
                 break;
             }
@@ -91,10 +88,10 @@ export default class WiredActionMoveRotateLogic extends WiredActionLogic {
         await roomFurniture.movePosition(position);
     }
 
-    private async handleFurnitureRotation(roomFurniture: RoomFurniture) {
+    private async handleFurnitureRotation(roomFurniture: RoomFurniture, movementData: WiredCommonMovementData) {
         let direction: number | null = null;
 
-        switch(this.roomFurniture.model.data?.common?.movement?.rotation) {
+        switch(movementData.rotation) {
             case "clockwise": {
                 direction = roomFurniture.getNextDirection();
                 

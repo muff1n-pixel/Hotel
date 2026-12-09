@@ -10,9 +10,7 @@ export default class WiredActionControlClockLogic extends WiredActionLogic {
     }
 
     public async handleAction(options?: WiredTriggerOptions): Promise<void> {
-        if(!this.roomFurniture.model.data?.common?.clock) {
-            return;
-        }
+        const clockData = this.getClockData();
 
         let executed = false;
 
@@ -25,7 +23,7 @@ export default class WiredActionControlClockLogic extends WiredActionLogic {
 
             executed = true;
 
-            switch(this.roomFurniture.model.data.common?.clock.action) {
+            switch(clockData.action) {
                 case "start": {
                     await roomFurniture.logic.start();
                     
